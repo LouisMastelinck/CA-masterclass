@@ -11,7 +11,7 @@ Use this path to implement and test the user risk control:
 5. Under **Conditions**, locate and select **User risk**.
 6. Include **Medium and above** or **High** (configure according to your organization's risk tolerance).
 7. Under **Access controls** > **Grant**, select **Grant access** and **Require risk remediation** (Microsoft's recommended adaptive approach).
-8. Enable the policy (or use report-only mode first to validate behavior).
+8. Enable the policy.
 
 **About Require risk remediation (adaptive approach):**
 

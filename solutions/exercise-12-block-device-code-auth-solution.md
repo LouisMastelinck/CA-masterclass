@@ -18,7 +18,7 @@ az login --use-device-code
 6. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 7. Under **Conditions** > **Authentication flows**, select **Device code flow**.
 8. Under **Access controls** > **Grant**, select **Block access**.
-9. Enable the policy (or use report-only first, then enable after validation).
+9. Enable the policy.
 10. Retest Azure CLI device code sign-in:
 
 ```powershell

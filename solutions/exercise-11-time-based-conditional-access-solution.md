@@ -9,7 +9,7 @@ Work through the full lab like this:
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
 5. Target one test application.
-6. Leave the policy disabled or in report-only mode for now.
+6. Enable the policy.
 
 Get the policy ID:
 

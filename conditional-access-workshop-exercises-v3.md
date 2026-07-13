@@ -258,14 +258,16 @@ Create two different policy designs that both result in access being granted onl
 
 1. Create a second policy named `CA - Block Noncompliant Windows`.
 2. Include the same users.
-3. Target the same cloud apps.
+3. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 4. Under **Conditions** > **Device platforms**, include **Windows**.
-5. Build the logic so noncompliant Windows devices cannot satisfy the grant requirements.
-6. Validate that only compliant Windows devices succeed.
+5. Under **Conditions** > **Filter for devices**, set **Configure** to **Yes**, **Devices matching the rule** to **Include filtered devices**, and use rule `device.isCompliant -ne True`.
+6. Under **Grant**, select **Block access**.
+7. Enable the policy.
+8. Validate the result from the Conditional Access block message and sign-in logs (trial tenants might not have a compliant device available for positive testing). A common indicator is `AADSTS53003`.
 
 ### Expected result
 
-Both policy designs produce the same effective outcome.
+Both policy designs produce the same effective outcome, and in trial tenants this can be proven through block message and sign-in log evidence.
 
 ### Solution check
 
@@ -350,7 +352,7 @@ Require strong phishing-resistant authentication for a privileged role.
 2. Make sure `superman` has a registered passkey or FIDO2 security key.
 3. Create or use an authentication strength that requires passkey/FIDO2 methods.
 4. Create a new CA policy targeting users with the **Exchange Administrator** role.
-5. Select the required cloud apps or privileged workflows.
+5. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 6. Under **Grant**, require the selected authentication strength that enforces FIDO2 or passkey usage.
 7. Enable the policy and test sign-in.
 
@@ -416,7 +418,7 @@ Build a time-based Conditional Access policy and learn how to edit the policy JS
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
 5. Target one test application.
-6. Leave the policy disabled or report-only for now.
+6. Enable the policy.
 
 ### Step 2 – Get the policy ID
 

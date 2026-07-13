@@ -2,14 +2,23 @@
 
 ## Solution
 
-Implement the policy like this:
+Implement the sync protection policy with this flow:
 
-1. Make sure the test user has the required license.
-2. Create a new CA policy named `CA - O365 Sync - Require Managed or Compliant`.
-3. Include the target test users.
+1. Confirm test users have required licensing for Conditional Access and device compliance evaluation.
+2. Create policy `CA - O365 Sync - Require Managed or Compliant`.
+3. Include target test users and exclude break-glass.
 4. Under **Target resources**, select **Office 365**.
-5. Under **Grant**, require device compliance or the management state used in your lab.
-6. Enable the policy.
-7. Add the account to Outlook and observe the sync behavior.
-8. Confirm that Office 365 sync is blocked on devices that do not meet the configured device trust requirement.
-9. Compare the outcome on a compliant device versus a noncompliant or unmanaged device.
+5. Under **Conditions** > **Client apps**, include mobile apps and desktop clients used for sync.
+6. Under **Grant**, require device compliance or management state according to your lab design.
+7. Enable the policy.
+
+Validate behavior:
+
+8. Add the account to Outlook on a noncompliant or unmanaged device and observe sync failure.
+9. Repeat on a compliant/managed device and confirm sync succeeds.
+10. Review sign-in logs to confirm the policy decided the result.
+
+Expected outcome:
+
+- Office 365 sync is blocked when device trust requirements are not met.
+- Sync works when the device satisfies the configured compliance/management requirement.

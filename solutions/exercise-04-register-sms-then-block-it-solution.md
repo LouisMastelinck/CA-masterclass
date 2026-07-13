@@ -2,14 +2,18 @@
 
 ## Solution
 
-Work through the scenario like this:
+Work through the behavior change like this:
 
-1. Make sure Exercise 3 is complete and that `batman` has an SMS method registered.
-2. Go back to **Authentication methods** > **Policies**.
-3. Disable SMS or remove its assignment for the relevant user scope.
-4. Save the change.
-5. Sign out as `batman`.
-6. Sign back in as `batman` to a cloud app protected by MFA.
-7. Confirm that the phone number is still visible in **Security info**.
-8. Confirm that SMS can no longer be used as a valid MFA method for sign-in.
-9. Write down your conclusion: registration data can still exist even when the method is no longer allowed for authentication.
+1. Confirm Exercise 3 is complete and `batman` has SMS registered in **Security info**.
+2. Go to **Protection** > **Authentication methods** > **Policies** > **SMS**.
+3. Disable SMS for the user scope that contains `batman` (or remove that scope from SMS assignment).
+4. Save the configuration.
+5. Sign out `batman` and start a fresh sign-in to an app where MFA is required.
+6. When prompted for MFA, verify SMS is no longer offered as an allowed method.
+7. Open **Security info** for `batman` and confirm the phone number registration may still be present.
+
+Expected outcome:
+
+- SMS registration data can remain visible in profile/security info.
+- SMS is no longer accepted by policy as an authentication method for sign-in.
+- Method registration and method allowance are separate controls.

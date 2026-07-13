@@ -30,7 +30,7 @@ az login --use-device-code
 6. Under **Target resources**, include **All resources (formerly All cloud apps)**.
 7. Under **Conditions** > **Authentication flows**, include **Device code flow**.
 8. Under **Grant**, choose **Block access**.
-9. Enable the policy (start in report-only if your instructor asks).
+9. Enable the policy.
 10. Run again:
 
 ```powershell

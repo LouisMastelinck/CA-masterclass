@@ -2,15 +2,19 @@
 
 ## Solution
 
-Complete the registration flow like this:
+Complete the passkey enablement and registration flow like this:
 
-1. Go to **Authentication methods** > **Policies** > **Passkeys (FIDO2)**.
-2. Enable the method for **All users**.
-3. Review configuration options such as attestation behavior.
-4. On a supported mobile device, confirm that Microsoft Authenticator is updated and that passkey-related settings are enabled.
-5. Browse to [Security info](https://aka.ms/mysecurityinfo).
+1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)**.
+2. Enable Passkey (FIDO2) for **All users**.
+3. Review method settings (for example attestation or key restrictions used in your tenant baseline).
+4. On a supported device, confirm Microsoft Authenticator and OS are updated for passkey support.
+5. Open [Security info](https://aka.ms/mysecurityinfo) as the test user.
 6. Select **Add sign-in method** > **Passkey** > **Add**.
-7. Complete the sign-in challenge and store the passkey using Microsoft Authenticator.
-8. Finish the browser verification.
-9. Confirm that the passkey now appears in **Security info**.
-10. Record that a passkey is stronger than SMS because it provides phishing-resistant authentication.
+7. Complete the challenge and save the passkey (for example in Authenticator or platform credential store).
+8. Finish verification and return to **Security info**.
+
+Validate behavior:
+
+9. Confirm a passkey entry is present in **Security info**.
+10. Perform a sign-in using passkey and confirm it succeeds.
+11. Record why this is stronger than SMS: passkeys are phishing-resistant and tied to cryptographic challenge-response rather than OTP replay.

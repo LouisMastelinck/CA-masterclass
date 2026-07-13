@@ -110,6 +110,8 @@ When you finish, test from the current network and explain why `/32` is used.
 
 Create two different Conditional Access policy designs that both result in access being granted only from compliant Windows devices.
 
+In a trial tenant, you might not have a compliant device available for positive testing. Validate your result by using the Conditional Access block message and sign-in logs.
+
 When you finish, explain why two different policy designs can still lead to the same access decision.
 
 ## Exercise 7 – No compliant or managed device, no sync
@@ -148,6 +150,7 @@ Your task is to:
 - Assign `superman` the Exchange Administrator role.
 - Register a passkey or FIDO2 key for `superman`.
 - Create a CA policy so Exchange Administrators must use FIDO2 authentication.
+- Scope **Target resources** to **All resources (formerly All cloud apps)**.
 
 When you finish, test a weaker method and explain why it is not enough.
 

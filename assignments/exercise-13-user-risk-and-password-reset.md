@@ -28,7 +28,7 @@ Important:
 3. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 4. Under **Conditions** > **User risk**, include **Medium and above** or **High only** (depending on your preference).
 5. Under **Access controls** > **Grant**, select **Grant access** and **Require risk remediation** (this is Microsoft's recommended adaptive approach that handles both password-based and passwordless users).
-6. Enable the policy (start in report-only if your instructor asks).
+6. Enable the policy.
 7. Mark `batman` as a compromised user using **Graph Explorer** with the POST endpoint `/identityProtection/riskyUsers/confirmCompromised` (v1.0, not beta), or through **Protection** > **Identity Protection** > **Risky users** if available in your portal.
 8. Wait a moment for the risk signal to propagate.
 9. Attempt to sign in as `batman`.

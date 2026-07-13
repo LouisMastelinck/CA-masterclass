@@ -4,60 +4,90 @@
 
 ### Solution
 
-Complete the exercise like this:
+Use this baseline configuration path:
 
 1. Open **Microsoft Entra admin center**.
 2. Go to **Protection** > **Authentication methods** > **Policies**.
-3. Open each authentication method one by one.
-4. Enable **Passkeys (FIDO2)**, **SMS**, **Microsoft Authenticator**, and **Temporary Access Pass** for **All users**.
-5. Disable **Voice call** and **Hardware OATH tokens**.
-6. Save your changes.
-7. Review the policy overview and confirm that each method matches the required state.
+3. Open **Passkey (FIDO2)** and set it to **Enable**, scoped to **All users**.
+4. Open **SMS** and set it to **Enable**, scoped to **All users**.
+5. Open **Microsoft Authenticator** and set it to **Enable**, scoped to **All users**.
+6. Open **Temporary Access Pass** and set it to **Enable**, scoped to **All users**.
+7. Open **Voice call** and set it to **Disable**.
+8. Open **Hardware OATH tokens** and set it to **Disable**.
+9. Save each method configuration and return to the policy overview.
+
+Validate the baseline:
+
+10. Confirm enabled methods: Passkey (FIDO2), SMS, Microsoft Authenticator, Temporary Access Pass.
+11. Confirm disabled methods: Voice call, Hardware OATH tokens.
+12. Record this as your tenant authentication baseline for the remaining exercises.
 
 ## Exercise 2 – Require MFA for Batman only
 
 ### Solution
 
-Build the policy like this:
+Use this exact policy build and validation flow:
 
-1. Go to **Protection** > **Conditional Access** > **Policies**.
-2. Create a new policy named `CA - Require MFA - Batman`.
+1. Go to **Protection** > **Conditional Access** > **Policies** and select **New policy**.
+2. Name the policy `CA - Require MFA - Batman`.
 3. Under **Users**, include `batman` and exclude your break-glass account.
-4. Under **Target resources**, select **All cloud apps**.
+4. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 5. Under **Grant**, select **Grant access** and **Require multifactor authentication**.
 6. Enable the policy.
-7. Sign in as `batman` and confirm that MFA is required.
-8. Sign in as the break-glass account and confirm that the policy does not apply.
+
+Validate behavior:
+
+7. Sign in as `batman` on `portal.office.com` and confirm MFA is required.
+8. Sign in as `batman` on `portal.azure.com` and confirm MFA is required there too.
+9. Sign in as the break-glass account on `portal.office.com` and confirm this CA policy is not applied.
+10. Sign in as the break-glass account on `portal.azure.com` and note the result.
+11. If break-glass is still prompted for MFA on `portal.azure.com`, this is expected due to Microsoft's mandatory MFA for Azure management sign-ins, which is independent of your tenant CA exclusion.
+
+Expected outcome:
+
+- `batman` is challenged with MFA on both portals due to your CA policy.
+- Break-glass is excluded from your CA policy, but can still face Microsoft-managed MFA requirements on Azure management portals.
 
 ## Exercise 3 – SSPR with one method
 
 ### Solution
 
-Use these steps:
+Use this setup and verification flow:
 
 1. Go to **Protection** > **Password reset**.
-2. Enable SSPR for the intended scope.
-3. Set **Number of methods required to reset** to **1**.
+2. In **Properties**, enable self-service password reset for the scope used in your lab.
+3. In **Authentication methods**, set **Number of methods required to reset** to **1**.
 4. Save the configuration.
-5. Sign in as `batman` and open **Security info**.
-6. Register a phone number for SMS.
-7. Verify that `batman` now has one registered method and that the tenant setting requires only one method.
+5. Sign in as `batman`.
+6. If prompted to register authentication info, register a phone number for SMS.
+7. If not prompted, open **Security info** and confirm at least one eligible method is already registered.
+8. Validate that `batman` can start password reset with one registered method in line with your tenant setting.
+
+Expected outcome:
+
+- SSPR is enabled for the intended scope.
+- Only one method is required for reset.
+- `batman` has at least one registered method that satisfies the reset requirement.
 
 ## Exercise 4 – Register SMS, then block SMS for Batman
 
 ### Solution
 
-Work through the scenario like this:
+Work through the behavior change like this:
 
-1. Make sure Exercise 3 is complete and that `batman` has an SMS method registered.
-2. Go back to **Authentication methods** > **Policies**.
-3. Disable SMS or remove its assignment for the relevant user scope.
-4. Save the change.
-5. Sign out as `batman`.
-6. Sign back in as `batman` to a cloud app protected by MFA.
-7. Confirm that the phone number is still visible in **Security info**.
-8. Confirm that SMS can no longer be used as a valid MFA method for sign-in.
-9. Write down your conclusion: registration data can still exist even when the method is no longer allowed for authentication.
+1. Confirm Exercise 3 is complete and `batman` has SMS registered in **Security info**.
+2. Go to **Protection** > **Authentication methods** > **Policies** > **SMS**.
+3. Disable SMS for the user scope that contains `batman` (or remove that scope from SMS assignment).
+4. Save the configuration.
+5. Sign out `batman` and start a fresh sign-in to an app where MFA is required.
+6. When prompted for MFA, verify SMS is no longer offered as an allowed method.
+7. Open **Security info** for `batman` and confirm the phone number registration may still be present.
+
+Expected outcome:
+
+- SMS registration data can remain visible in profile/security info.
+- SMS is no longer accepted by policy as an authentication method for sign-in.
+- Method registration and method allowance are separate controls.
 
 ## Exercise 4A – Discover and disable the administrator SSPR policy
 
@@ -98,106 +128,182 @@ Update-MgPolicyAuthorizationPolicy -BodyParameter $params
 
 ### Solution
 
-Create the solution like this:
+Create and validate the location-based block like this:
 
-1. Determine your current public IP address in a browser.
-2. In Entra admin center, go to **Protection** > **Conditional Access** > **Named locations**.
-3. Create a named location that contains your single public IP in CIDR format as `x.x.x.x/32`.
-4. Create a new CA policy named `CA - Block Superman from Current IP`.
-5. Under **Users**, include `superman`.
-6. Under **Target resources**, select **All cloud apps**.
-7. Under **Conditions** > **Locations**, include the named location you created.
-8. Under **Access controls**, choose **Block access**.
+1. Determine your current public WAN IP address (for example from a trusted "what is my IP" service).
+2. Go to **Protection** > **Conditional Access** > **Named locations**.
+3. Create a named location `Current-WAN-IP` with your address in CIDR format `x.x.x.x/32`.
+4. Go to **Policies** and create `CA - Block Superman from Current IP`.
+5. Under **Users**, include `superman` (exclude break-glass if needed by your lab standard).
+6. Under **Target resources**, select **All resources (formerly All cloud apps)**.
+7. Under **Conditions** > **Locations**, include `Current-WAN-IP`.
+8. Under **Grant**, select **Block access**.
 9. Enable the policy.
-10. Test sign-in as `superman` from the current network and confirm that access is blocked.
-11. Record that `/32` is used to represent exactly one public IP address.
+
+Validate behavior:
+
+10. Attempt sign-in as `superman` from the current network and confirm access is blocked.
+11. If available, test from a different network and confirm the location condition behavior changes as expected.
+12. Record why `/32` matters: it targets one exact public IP.
 
 ## Exercise 6 – Two ways to require compliant Windows devices
 
 ### Solution
 
-Build both designs and compare them:
+Build both designs and compare outcomes:
 
-1. Create the first policy named `CA - Windows - Require Compliant Device`.
-2. Include the intended users.
-3. Target **All cloud apps** or your selected app set.
+Design A - direct compliant-device requirement
+
+1. Create policy `CA - Windows - Require Compliant Device`.
+2. Include the intended users and exclude break-glass.
+3. Under **Target resources**, select **All resources (formerly All cloud apps)**.
 4. Under **Conditions** > **Device platforms**, include **Windows**.
-5. Under **Grant**, select **Grant access** and **Require device to be marked as compliant**.
+5. Under **Grant**, select **Grant access** + **Require device to be marked as compliant**.
 6. Enable the policy.
 
-Create a second design:
+Design B - equivalent control with different construction
 
-1. Create a second policy named `CA - Block Noncompliant Windows`.
-2. Include the same users.
-3. Target the same cloud apps.
-4. Under **Conditions** > **Device platforms**, include **Windows**.
-5. Build the logic so that noncompliant Windows devices cannot satisfy the grant requirements.
-6. Enable the policy.
-7. Test both designs and confirm that only compliant Windows devices succeed.
-8. Document your conclusion: different CA constructions can still produce the same effective control outcome.
+7. Create policy `CA - Block Noncompliant Windows` with the same user scope.
+8. Under **Target resources**, select **All resources (formerly All cloud apps)**.
+9. Under **Conditions** > **Device platforms**, include **Windows**.
+10. Under **Conditions** > **Filter for devices**, set **Configure** to **Yes**, **Devices matching the rule** to **Include filtered devices**, and use rule `device.isCompliant -ne True`.
+11. Under **Grant**, select **Block access**.
+12. Enable the policy.
+
+Validate and compare:
+
+13. Test sign-in from your lab device and trigger the policy.
+14. Confirm the Conditional Access block message indicates device trust/compliance requirements were not met (commonly `AADSTS53003` with policy-enforced block details).
+15. Review sign-in logs and confirm the policy result and applied controls.
+16. Compare logs for both policy designs and record your conclusion.
+
+Expected outcome:
+
+- In a trial tenant where compliant-device testing is limited, students can still prove policy behavior from the block message and sign-in log evidence.
+- Different Conditional Access constructions can enforce the same effective security control.
 
 ## Exercise 7 – No compliant or managed device, no sync
 
 ### Solution
 
-Implement the policy like this:
+Implement the sync protection policy with this flow:
 
-1. Make sure the test user has the required license.
-2. Create a new CA policy named `CA - O365 Sync - Require Managed or Compliant`.
-3. Include the target test users.
+1. Confirm test users have required licensing for Conditional Access and device compliance evaluation.
+2. Create policy `CA - O365 Sync - Require Managed or Compliant`.
+3. Include target test users and exclude break-glass.
 4. Under **Target resources**, select **Office 365**.
-5. Under **Grant**, require device compliance or the management state used in your lab.
-6. Enable the policy.
-7. Add the account to Outlook and observe the sync behavior.
-8. Confirm that Office 365 sync is blocked on devices that do not meet the configured device trust requirement.
-9. Compare the outcome on a compliant device versus a noncompliant or unmanaged device.
+5. Under **Conditions** > **Client apps**, include mobile apps and desktop clients used for sync.
+6. Under **Grant**, require device compliance or management state according to your lab design.
+7. Enable the policy.
+
+Validate behavior:
+
+8. Add the account to Outlook on a noncompliant or unmanaged device and observe sync failure.
+9. Repeat on a compliant/managed device and confirm sync succeeds.
+10. Review sign-in logs to confirm the policy decided the result.
+
+Expected outcome:
+
+- Office 365 sync is blocked when device trust requirements are not met.
+- Sync works when the device satisfies the configured compliance/management requirement.
 
 ## Exercise 8 – Enable and register passkeys
 
 ### Solution
 
-Complete the registration flow like this:
+Complete the passkey enablement and registration flow like this:
 
-1. Go to **Authentication methods** > **Policies** > **Passkeys (FIDO2)**.
-2. Enable the method for **All users**.
-3. Review configuration options such as attestation behavior.
-4. On a supported mobile device, confirm that Microsoft Authenticator is updated and that passkey-related settings are enabled.
-5. Browse to [Security info](https://aka.ms/mysecurityinfo).
+1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)**.
+2. Enable Passkey (FIDO2) for **All users**.
+3. Review method settings (for example attestation or key restrictions used in your tenant baseline).
+4. On a supported device, confirm Microsoft Authenticator and OS are updated for passkey support.
+5. Open [Security info](https://aka.ms/mysecurityinfo) as the test user.
 6. Select **Add sign-in method** > **Passkey** > **Add**.
-7. Complete the sign-in challenge and store the passkey using Microsoft Authenticator.
-8. Finish the browser verification.
-9. Confirm that the passkey now appears in **Security info**.
-10. Record that a passkey is stronger than SMS because it provides phishing-resistant authentication.
+7. Complete the challenge and save the passkey (for example in Authenticator or platform credential store).
+8. Finish verification and return to **Security info**.
+
+Validate behavior:
+
+9. Confirm a passkey entry is present in **Security info**.
+10. Perform a sign-in using passkey and confirm it succeeds.
+11. Record why this is stronger than SMS: passkeys are phishing-resistant and tied to cryptographic challenge-response rather than OTP replay.
 
 ## Exercise 9 – Require passkey for Exchange Administrators
 
 ### Solution
 
-Build the control like this:
+Use this path to implement and verify the control:
 
-1. Assign `superman` the **Exchange Administrator** role.
-2. Make sure `superman` has a registered passkey or FIDO2 security key.
-3. Create or use an authentication strength that requires passkey or FIDO2 methods.
-4. Create a new CA policy targeting users with the **Exchange Administrator** role.
-5. Select the required cloud apps or privileged workflows.
-6. Under **Grant**, require the selected authentication strength that enforces FIDO2 or passkey usage.
-7. Enable the policy and test sign-in.
-8. Try a weaker method and confirm that it does not satisfy the configured authentication strength.
+1. Assign `superman` the **Exchange Administrator** role:
+  - Go to **Identity** > **Roles and admins**.
+  - Open **Exchange Administrator**.
+  - Select **Add assignments**.
+  - Search for and select `superman`, then choose **Add**.
+  - Confirm that `superman` appears under active assignments for the role.
+2. Confirm that `superman` has a registered **passkey** or **FIDO2 security key** in **Security info**.
+3. Go to **Protection** > **Conditional Access** > **Policies** and create a policy named `CA - Exchange Admins - Require Passkey`.
+4. Under **Users**, include **Directory roles** and select **Exchange Administrator**.
+5. Exclude your break-glass account.
+6. Under **Target resources**, select **All resources (formerly All cloud apps)**.
+7. Under **Grant**, select **Grant access** and **Require authentication strength**.
+8. Select an authentication strength that allows only phishing-resistant methods (for example passkey/FIDO2).
+9. Enable the policy.
+
+Validate behavior:
+
+10. Sign in as `superman` to an Exchange-related admin workflow.
+11. Confirm that passkey/FIDO2 is accepted and the sign-in succeeds.
+12. Repeat sign-in with a weaker method (for example SMS or standard password plus weaker MFA where applicable).
+13. Confirm that sign-in is blocked or challenged because the method does not satisfy the required authentication strength.
+
+Why weaker methods fail:
+
+- This policy enforces an **authentication strength**, not just "any MFA".
+- Authentication strength evaluates the exact method used at sign-in.
+- Methods outside the configured strength (for example non-phishing-resistant options) are rejected even if they are valid MFA methods.
+
+Expected outcome:
+
+- Exchange Administrators can complete sign-in only with approved phishing-resistant methods.
+- Weaker methods are denied by Conditional Access because they do not meet the configured authentication strength requirements.
 
 ## Exercise 10 – Authentication context for PIM elevation
 
 ### Solution
 
-Set up the step-up flow like this:
+Use this path to implement and verify step-up protection for PIM elevation:
 
 1. Go to **Protection** > **Conditional Access** > **Authentication context**.
-2. Create a new authentication context for privileged role activation.
-3. Create a CA policy targeting that authentication context and require the desired control.
-4. Open **Privileged Identity Management** role settings for **Security Administrator**.
-5. Configure the role activation settings to use the authentication context you created.
-6. Test activation with an eligible account.
-7. Confirm that reauthentication is triggered when the role is activated through PIM.
-8. Record your explanation of how PIM step-up differs from normal sign-in protection.
+2. Create a new authentication context:
+  - Name: `PIM-StepUp-SecAdmin`
+  - Description: `Step-up required for Security Administrator role activation`
+  - Publish the context so it can be selected in Conditional Access.
+3. Go to **Protection** > **Conditional Access** > **Policies** and create a policy named `CA - PIM Activation - Security Administrator`.
+4. Under **Users**, include your eligible test user and exclude your break-glass account.
+5. Under **Target resources**, choose **Authentication context** and select `PIM-StepUp-SecAdmin`.
+6. Under **Grant**, select **Grant access** and require the control your lab uses for step-up (for example **Require multifactor authentication** or a stronger **authentication strength**).
+7. Enable the policy.
+
+Bind the context to PIM role activation:
+
+8. Go to **Identity Governance** > **Privileged Identity Management** > **Microsoft Entra roles**.
+9. Open **Roles**, select **Security Administrator**, then open **Role settings**.
+10. In activation settings, require Conditional Access authentication context and select `PIM-StepUp-SecAdmin`.
+11. Save the role settings.
+
+Validate behavior:
+
+12. Sign in as the eligible test user.
+13. Start role activation for **Security Administrator** in PIM.
+14. Confirm you are prompted for the configured step-up control during activation.
+15. Complete the challenge and verify activation succeeds.
+16. Review sign-in logs and confirm the Conditional Access policy `CA - PIM Activation - Security Administrator` was applied.
+
+Why this matters:
+
+- Normal sign-in policies protect entry to apps and sessions.
+- PIM step-up with authentication context adds a second checkpoint specifically at privileged role activation time.
+- This reduces risk from users who are signed in but should still prove stronger assurance before elevation.
 
 ## Exercise 11 – Time-based Conditional Access
 
@@ -210,7 +316,7 @@ Work through the full lab like this:
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
 5. Target one test application.
-6. Leave the policy disabled or in report-only mode for now.
+6. Enable the policy.
 
 Get the policy ID:
 
