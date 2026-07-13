@@ -334,6 +334,41 @@ The passkey appears in Security info and can be used later as a strong sign-in m
 
 Verify the passkey registration exists and explain why it is stronger than SMS.
 
+## Exercise 8A – Split passkey types by user group
+
+### Goal
+
+Configure passkey access so one group can use only device-bound passkeys while another group can use both device-bound and synced passkeys.
+
+### Task
+
+- Create one group for device-bound passkeys only.
+- Create one group for all passkey types.
+- Configure passkey profiles and assign them to the right groups.
+- Validate behavior with test users.
+
+### Steps
+
+1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)** > **Configure**.
+2. Make sure passkey profiles are enabled.
+3. Create groups `Passkey-DeviceBound-Only` and `Passkey-All-Types`.
+4. Add `superman` to `Passkey-DeviceBound-Only`.
+5. Add `batman` to `Passkey-All-Types`.
+6. Create profile `DeviceBoundOnly-Profile` and set **Passkey type** to **Device-bound** only.
+7. Assign `DeviceBoundOnly-Profile` to `Passkey-DeviceBound-Only`.
+8. Create profile `AllTypes-Profile` and set **Passkey type** to **Device-bound** and **Synced**.
+9. Assign `AllTypes-Profile` to `Passkey-All-Types`.
+10. Validate registration behavior at [Security info](https://aka.ms/mysecurityinfo) for both users.
+
+### Expected result
+
+- `superman` is limited to device-bound passkey options.
+- `batman` can use device-bound and synced passkey options.
+
+### Solution check
+
+Explain why admins and privileged users are often restricted to device-bound passkeys while standard users can use synced passkeys.
+
 ## Exercise 9 – Require passkey for Exchange Administrators
 
 ### Goal
