@@ -1,4 +1,4 @@
-# Exercise 9 – Require passkey for Exchange Administrators
+# Exercise 10 – Require passkey for Exchange Administrators
 
 ## Assignment
 

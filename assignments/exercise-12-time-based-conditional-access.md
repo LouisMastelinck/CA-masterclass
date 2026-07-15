@@ -1,4 +1,4 @@
-# Exercise 11 – Time-based Conditional Access
+# Exercise 12 – Time-based Conditional Access
 
 ## Assignment
 
@@ -10,6 +10,8 @@ Scenario:
 
 Your task is to:
 - Create a base Conditional Access policy in the portal.
+- Use **Office 365** as the test app under **Target resources**.
+- Use **Block access** under **Grant controls** for the base policy.
 - Retrieve the JSON for that policy.
 - Add a `time` condition to the JSON.
 - Update the policy through Graph beta.
@@ -18,7 +20,6 @@ Your task is to:
 Hints for fetching the JSON:
 - You need the policy object ID first. You can get it from the portal (if visible) or by querying Graph for the policy display name.
 - In Graph Explorer, use the `beta` endpoint and run a GET against Conditional Access policies, then filter by your policy name.
-- In PowerShell, connect to Microsoft Graph and select the `beta` profile before retrieving the policy.
 - In REST, call `GET /beta/identity/conditionalAccess/policies/{policyId}` after you know the ID.
 - If you cannot find your policy immediately, wait a moment and query again.
 

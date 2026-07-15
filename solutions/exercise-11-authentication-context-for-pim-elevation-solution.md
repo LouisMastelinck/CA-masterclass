@@ -1,4 +1,4 @@
-# Exercise 10 – Authentication context for PIM elevation
+# Exercise 11 – Authentication context for PIM elevation
 
 ## Solution
 

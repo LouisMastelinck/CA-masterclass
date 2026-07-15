@@ -13,13 +13,22 @@ Use this exact policy build and validation flow:
 
 Validate behavior:
 
-7. Sign in as `batman` on `portal.office.com` and confirm MFA is required.
-8. Sign in as `batman` on `portal.azure.com` and confirm MFA is required there too.
-9. Sign in as the break-glass account on `portal.office.com` and confirm this CA policy is not applied.
-10. Sign in as the break-glass account on `portal.azure.com` and note the result.
-11. If break-glass is still prompted for MFA on `portal.azure.com`, this is expected due to Microsoft's mandatory MFA for Azure management sign-ins, which is independent of your tenant CA exclusion.
+7. Scenario 1 - Batman to office.com:
+	- Sign in as `batman` at `https://portal.office.com`.
+	- Expected: MFA prompt appears because `batman` is in scope of `CA - Require MFA - Batman`.
+8. Scenario 2 - Batman to portal.azure.com:
+	- Sign in as `batman` at `https://portal.azure.com`.
+	- Expected: MFA prompt appears for the same policy reason.
+9. Scenario 3 - Break-glass to office.com:
+	- Sign in as break-glass at `https://portal.office.com`.
+	- Expected: This CA policy does not apply because break-glass is excluded.
+10. Scenario 4 - Break-glass to portal.azure.com:
+	- Sign in as break-glass at `https://portal.azure.com`.
+	- Expected: Your CA policy is excluded, but MFA can still be required by Microsoft's mandatory MFA for Azure management sign-ins.
+11. Compare sign-in log details with scope/exclusions to confirm what was enforced by your policy versus Microsoft-managed controls.
 
 Expected outcome:
 
 - `batman` is challenged with MFA on both portals due to your CA policy.
 - Break-glass is excluded from your CA policy, but can still face Microsoft-managed MFA requirements on Azure management portals.
+

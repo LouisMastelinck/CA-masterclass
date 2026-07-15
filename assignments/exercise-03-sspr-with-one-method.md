@@ -2,8 +2,12 @@
 
 ## Assignment
 
-Configure SSPR so that users need only one authentication method to reset their password.
+Configure SSPR so that users need two authentication methods to reset their password.
 
-Then sign in as `batman`. If you are prompted to register authentication information, register a phone number as SMS. If you are not prompted, open **Security info** and check whether a suitable method is already registered.
+Create a group named `SSPR-Enabled`, add `batman` to that group, and scope SSPR to this group.
 
-When you finish, confirm that one registered method is enough to meet the SSPR requirement.
+Then sign in as `batman`. If you are prompted to register authentication information, register enough methods to satisfy a two-method reset requirement (for example SMS and Microsoft Authenticator). If you are not prompted, open **Security info** and check whether at least two suitable methods are already registered.
+
+Note: SSPR configuration changes can take up to 60 minutes to propagate. If behavior does not match immediately, wait and test again.
+
+When you finish, confirm that two registered methods are required to meet the SSPR requirement.

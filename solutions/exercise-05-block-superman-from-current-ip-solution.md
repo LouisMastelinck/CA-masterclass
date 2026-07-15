@@ -5,6 +5,7 @@
 Create and validate the location-based block like this:
 
 1. Determine your current public WAN IP address (for example from a trusted "what is my IP" service).
+	Tip: tools like "WhatIsMyIP" can quickly show the public IP you should add to the named location.
 2. Go to **Protection** > **Conditional Access** > **Named locations**.
 3. Create a named location `Current-WAN-IP` with your address in CIDR format `x.x.x.x/32`.
 4. Go to **Policies** and create `CA - Block Superman from Current IP`.

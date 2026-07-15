@@ -1,4 +1,4 @@
-# Exercise 9 – Require passkey for Exchange Administrators
+# Exercise 10 – Require passkey for Exchange Administrators
 
 ## Solution
 
@@ -10,7 +10,7 @@ Use this path to implement and verify the control:
 	- Select **Add assignments**.
 	- Search for and select `superman`, then choose **Add**.
 	- Confirm that `superman` appears under active assignments for the role.
-2. Confirm that `superman` has a registered **passkey** or **FIDO2 security key** in **Security info**.
+2. Do not pre-check **Security info** for passkey registration in this lab. Let sign-in and policy enforcement drive registration behavior.
 3. Go to **Protection** > **Conditional Access** > **Policies** and create a policy named `CA - Exchange Admins - Require Passkey`.
 4. Under **Users**, include **Directory roles** and select **Exchange Administrator**.
 5. Exclude your break-glass account.
@@ -22,9 +22,10 @@ Use this path to implement and verify the control:
 Validate behavior:
 
 10. Sign in as `superman` to an Exchange-related admin workflow.
-11. Confirm that passkey/FIDO2 is accepted and the sign-in succeeds.
-12. Repeat sign-in with a weaker method (for example SMS or standard password plus weaker MFA where applicable).
-13. Confirm that sign-in is blocked or challenged because the method does not satisfy the required authentication strength.
+11. If prompted to register a phishing-resistant method, complete registration, then sign in again.
+12. Confirm that passkey/FIDO2 is accepted and the sign-in succeeds.
+13. Repeat sign-in with a weaker method (for example SMS or standard password plus weaker MFA where applicable).
+14. Confirm that sign-in is blocked or challenged because the method does not satisfy the required authentication strength.
 
 Why weaker methods fail:
 

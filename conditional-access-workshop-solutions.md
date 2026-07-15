@@ -37,11 +37,19 @@ Use this exact policy build and validation flow:
 
 Validate behavior:
 
-7. Sign in as `batman` on `portal.office.com` and confirm MFA is required.
-8. Sign in as `batman` on `portal.azure.com` and confirm MFA is required there too.
-9. Sign in as the break-glass account on `portal.office.com` and confirm this CA policy is not applied.
-10. Sign in as the break-glass account on `portal.azure.com` and note the result.
-11. If break-glass is still prompted for MFA on `portal.azure.com`, this is expected due to Microsoft's mandatory MFA for Azure management sign-ins, which is independent of your tenant CA exclusion.
+7. Scenario 1 - Batman to office.com:
+  - Sign in as `batman` at `https://portal.office.com`.
+  - Expected: MFA prompt appears because `batman` is in scope of `CA - Require MFA - Batman`.
+8. Scenario 2 - Batman to portal.azure.com:
+  - Sign in as `batman` at `https://portal.azure.com`.
+  - Expected: MFA prompt appears for the same policy reason.
+9. Scenario 3 - Break-glass to office.com:
+  - Sign in as break-glass at `https://portal.office.com`.
+  - Expected: This CA policy does not apply because break-glass is excluded.
+10. Scenario 4 - Break-glass to portal.azure.com:
+  - Sign in as break-glass at `https://portal.azure.com`.
+  - Expected: Your CA policy is excluded, but MFA can still be required by Microsoft's mandatory MFA for Azure management sign-ins.
+11. Compare sign-in log details with scope/exclusions to confirm what was enforced by your policy versus Microsoft-managed controls.
 
 Expected outcome:
 
@@ -54,20 +62,23 @@ Expected outcome:
 
 Use this setup and verification flow:
 
-1. Go to **Protection** > **Password reset**.
-2. In **Properties**, enable self-service password reset for the scope used in your lab.
-3. In **Authentication methods**, set **Number of methods required to reset** to **1**.
-4. Save the configuration.
-5. Sign in as `batman`.
-6. If prompted to register authentication info, register a phone number for SMS.
-7. If not prompted, open **Security info** and confirm at least one eligible method is already registered.
-8. Validate that `batman` can start password reset with one registered method in line with your tenant setting.
+1. Create a security group named `SSPR-Enabled`.
+2. Add `batman` to `SSPR-Enabled`.
+3. Go to **Protection** > **Password reset**.
+4. In **Properties**, enable self-service password reset for the intended scope and target group `SSPR-Enabled`.
+5. In **Authentication methods**, set **Number of methods required to reset** to **2**.
+6. Save the configuration.
+7. Sign in as `batman`.
+8. If prompted to register authentication info, register enough methods to satisfy the two-method requirement (for example SMS and Microsoft Authenticator).
+9. If not prompted, open **Security info** and confirm at least two eligible methods are already registered.
+10. Validate that `batman` needs two methods to complete password reset in line with your tenant setting.
 
 Expected outcome:
 
 - SSPR is enabled for the intended scope.
-- Only one method is required for reset.
-- `batman` has at least one registered method that satisfies the reset requirement.
+- Scope is limited to the `SSPR-Enabled` group.
+- Two methods are required for reset.
+- `batman` has at least two registered methods that satisfy the reset requirement.
 
 ## Exercise 4 – Register SMS, then block SMS for Batman
 
@@ -281,7 +292,40 @@ Expected outcome:
 - The split is enforced by passkey profiles mapped to different groups, not by separate Conditional Access policies.
 - Attestation settings align with passkey type support: enforced for device-bound profile, not enforced for profile that includes synced passkeys.
 
-## Exercise 9 – Require passkey for Exchange Administrators
+## Exercise 9 – Custom authentication strength
+
+### Solution
+
+Create the custom authentication strength like this:
+
+1. Open **Microsoft Entra admin center**.
+2. Go to **Protection** > **Conditional Access** > **Authentication strengths**.
+3. Select **New authentication strength**.
+4. Name it `CustomAuthStrength-Admins`.
+5. In allowed methods, select only:
+  - **Windows Hello for Business**
+  - **Temporary Access Pass (one-time use)**
+  - **Temporary Access Pass (multi-use)**
+  - **Passkey (FIDO2)**
+6. Remove other methods if they are preselected.
+7. Save the custom authentication strength.
+
+Validate creation:
+
+8. Reopen **Authentication strengths** and confirm `CustomAuthStrength-Admins` is listed.
+9. Open any Conditional Access policy (or start a new one), go to **Grant** > **Require authentication strength**, and confirm `CustomAuthStrength-Admins` appears in the selector.
+10. Do not enable a production-facing policy until you confirm test users have at least one of the allowed methods.
+
+Expected outcome:
+
+- A custom authentication strength exists with only these allowed methods:
+  - Windows Hello for Business
+  - TAP (one-time use)
+  - TAP (multi-use)
+  - Passkey (FIDO2)
+- The custom strength is selectable in Conditional Access grant controls.
+
+## Exercise 10 – Require passkey for Exchange Administrators
 
 ### Solution
 
@@ -320,7 +364,7 @@ Expected outcome:
 - Exchange Administrators can complete sign-in only with approved phishing-resistant methods.
 - Weaker methods are denied by Conditional Access because they do not meet the configured authentication strength requirements.
 
-## Exercise 10 – Authentication context for PIM elevation
+## Exercise 11 – Authentication context for PIM elevation
 
 ### Solution
 
@@ -358,7 +402,7 @@ Why this matters:
 - PIM step-up with authentication context adds a second checkpoint specifically at privileged role activation time.
 - This reduces risk from users who are signed in but should still prove stronger assurance before elevation.
 
-## Exercise 11 – Time-based Conditional Access
+## Exercise 12 – Time-based Conditional Access
 
 ### Solution
 
@@ -368,8 +412,12 @@ Work through the full lab like this:
 2. Go to **Protection** > **Conditional Access** > **Policies**.
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
-5. Target one test application.
-6. Enable the policy.
+5. Under **Target resources**, select **Office 365** as the test app for this lab.
+6. Under **Grant**, select **Block access**.
+7. Enable the policy.
+
+Note on grant control behavior:
+- In this lab design, the policy uses **Block access** and the `time` condition controls when that block is applied.
 
 Get the policy ID:
 

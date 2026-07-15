@@ -2,25 +2,26 @@
 
 ## Solution
 
-Follow this investigation path:
+This exercise is a configuration-only task.
 
-1. Open the SSPR experience with a normal user account.
-2. Repeat the same test with an account that has an administrator role.
-3. Compare the behavior and document the difference.[cite:70]
-4. Review the Microsoft Entra SSPR guidance for **administrator reset policy differences**.[cite:70]
-5. Connect to Microsoft Graph PowerShell:
+In this workshop trial tenant, admin SSPR behavior isn't a reliable measurement target, so do not use end-user testing as validation. The goal is only to disable admin SSPR and confirm the tenant setting value.
+
+Follow this path:
+
+1. Review Microsoft Entra SSPR guidance for **administrator reset policy differences**.[cite:70]
+2. Connect to Microsoft Graph PowerShell:
 
 ```powershell
 Connect-MgGraph -Scopes "Policy.ReadWrite.Authorization"
 ```
 
-6. Check the current admin SSPR setting:
+3. Check the current admin SSPR setting:
 
 ```powershell
 Get-MgPolicyAuthorizationPolicy | Select-Object AllowedToUseSspr
 ```
 
-7. Disable admin SSPR:
+4. Disable admin SSPR:
 
 ```powershell
 $params = @{
@@ -29,7 +30,9 @@ $params = @{
 Update-MgPolicyAuthorizationPolicy -BodyParameter $params
 ```
 
-8. Wait for propagation. Microsoft guidance and community references note this can take up to 60 minutes.[cite:20][cite:80]
-9. Retest the administrator account.
-10. If you want to validate the behavior more clearly, you might need to delete the registered MFA method from the administrator account, sign out, and sign in again. This helps you confirm whether the administrator SSPR registration behavior is still active.
-11. Confirm your conclusion: excluding admins from the normal user SSPR scope is not always enough because privileged accounts can be governed by separate administrator reset behavior.[cite:71]
+5. Wait for propagation. Microsoft guidance notes this can take up to 60 minutes.[cite:20][cite:80]
+6. Run the read command again and confirm `AllowedToUseSspr` is `False`.
+
+Conclusion for this lab:
+- Success criteria is the policy value change in Graph, not behavioral testing.
+- In this trial tenant, admin SSPR behavior can be exception-based and not reliably measurable via sign-in/reset experience.

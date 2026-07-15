@@ -10,4 +10,22 @@ Your policy must:
 - Require MFA.
 - Target all cloud apps.
 
-After you create the policy, try signing in on `portal.office.com` and `portal.azure.com` with both `batman` and your break-glass account, then compare the result.
+After you create the policy, run these explicit test scenarios and fill in your experience:
+
+Scenario 1 - Batman to office.com
+- Test: Sign in as `batman` at `https://portal.office.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 2 - Batman to portal.azure.com
+- Test: Sign in as `batman` at `https://portal.azure.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 3 - Break-glass to office.com
+- Test: Sign in as break-glass at `https://portal.office.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 4 - Break-glass to portal.azure.com
+- Test: Sign in as break-glass at `https://portal.azure.com`.
+- What was the experience? (fill in): ________________________________
+
+When you finish, compare your observations against policy scope and exclusions.

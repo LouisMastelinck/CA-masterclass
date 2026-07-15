@@ -89,29 +89,32 @@ Test both accounts and compare the difference.
 
 ### Goal
 
-Configure SSPR so users need only one authentication method to reset their password.
+Configure SSPR so users need two authentication methods to reset their password.
 
 ### Task
 
-- Configure SSPR to require 1 method.
+- Configure SSPR to require 2 methods.
+- Create a group named `SSPR-Enabled` and add `batman` to it.
 - Let `batman` register a phone number as SMS.
 
 ### Steps
 
-1. Go to **Protection** > **Password reset**.
-2. Enable SSPR for the intended scope.
-3. Set **Number of methods required to reset** to **1**.
-4. Save the configuration.
-5. Sign in as `batman` and go to **Security info**.
-6. Register a phone number for SMS.
+1. Create a security group named `SSPR-Enabled`.
+2. Add `batman` to `SSPR-Enabled`.
+3. Go to **Protection** > **Password reset**.
+4. Enable SSPR for the intended scope and target group `SSPR-Enabled`.
+5. Set **Number of methods required to reset** to **2**.
+6. Save the configuration.
+7. Sign in as `batman` and go to **Security info**.
+8. Register a phone number for SMS.
 
 ### Expected result
 
-`batman` can register a single method and that is enough for the SSPR requirement.
+`batman` must have at least two registered methods to satisfy the SSPR requirement, because he is in the `SSPR-Enabled` scope.
 
 ### Solution check
 
-Verify that `batman` has one method registered and the SSPR configuration shows one required method.
+Verify that `batman` has two methods registered and the SSPR configuration shows two required methods.
 
 ## Exercise 4 – Register SMS, then block SMS for Batman
 
@@ -369,7 +372,41 @@ Configure passkey access so one group can use only device-bound passkeys while a
 
 Explain why admins and privileged users are often restricted to device-bound passkeys while standard users can use synced passkeys.
 
-## Exercise 9 – Require passkey for Exchange Administrators
+## Exercise 9 – Custom authentication strength
+
+### Goal
+
+Create a custom authentication strength that allows only selected methods for stronger and controlled sign-in.
+
+### Task
+
+- Create a custom authentication strength.
+- Allow only Windows Hello for Business, TAP (one-time use), TAP (multi-use), and Passkey (FIDO2).
+- Confirm it is available in Conditional Access grant controls.
+
+### Steps
+
+1. Go to **Protection** > **Conditional Access** > **Authentication strengths**.
+2. Select **New authentication strength**.
+3. Name it `CustomAuthStrength-Admins`.
+4. Select only these methods:
+  - **Windows Hello for Business**
+  - **Temporary Access Pass (one-time use)**
+  - **Temporary Access Pass (multi-use)**
+  - **Passkey (FIDO2)**
+5. Remove any other selected methods.
+6. Save the custom authentication strength.
+7. Open a Conditional Access policy and verify this custom strength appears under **Grant** > **Require authentication strength**.
+
+### Expected result
+
+The custom authentication strength is created and can be selected in Conditional Access policies.
+
+### Solution check
+
+List the exact methods included and explain why other methods were excluded.
+
+## Exercise 10 – Require passkey for Exchange Administrators
 
 ### Goal
 
@@ -399,7 +436,7 @@ Users in scope for the targeted privileged role must satisfy the configured phis
 
 Test a weaker method and explain why it is not enough.
 
-## Exercise 10 – Authentication context for PIM elevation
+## Exercise 11 – Authentication context for PIM elevation
 
 ### Goal
 
@@ -428,7 +465,7 @@ When the role is activated through PIM, reauthentication is triggered.
 
 Describe the difference between standard sign-in protection and PIM step-up protection.
 
-## Exercise 11 – Time-based Conditional Access
+## Exercise 12 – Time-based Conditional Access
 
 ### Goal
 
@@ -441,6 +478,8 @@ Build a time-based Conditional Access policy and learn how to edit the policy JS
 ### Task
 
 - Create a base Conditional Access policy in the portal.
+- Use **Office 365** as the test app under **Target resources**.
+- Use **Block access** under **Grant controls** for the base policy.
 - Retrieve the JSON for that policy.
 - Add a `time` condition to the JSON.
 - Update the policy through Graph beta.
@@ -452,8 +491,9 @@ Build a time-based Conditional Access policy and learn how to edit the policy JS
 2. Go to **Protection** > **Conditional Access** > **Policies**.
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
-5. Target one test application.
-6. Enable the policy.
+5. Under **Target resources**, select **Office 365** as the test app for this lab.
+6. Under **Grant**, select **Block access**.
+7. Enable the policy.
 
 ### Step 2 – Get the policy ID
 

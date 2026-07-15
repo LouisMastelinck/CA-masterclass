@@ -46,17 +46,37 @@ Your policy must:
 - Require MFA.
 - Target all cloud apps.
 
-After you create the policy, test both accounts and compare the result.
+After you create the policy, run these explicit test scenarios and fill in your experience:
+
+Scenario 1 - Batman to office.com
+- Test: Sign in as `batman` at `https://portal.office.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 2 - Batman to portal.azure.com
+- Test: Sign in as `batman` at `https://portal.azure.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 3 - Break-glass to office.com
+- Test: Sign in as break-glass at `https://portal.office.com`.
+- What was the experience? (fill in): ________________________________
+
+Scenario 4 - Break-glass to portal.azure.com
+- Test: Sign in as break-glass at `https://portal.azure.com`.
+- What was the experience? (fill in): ________________________________
+
+When you finish, compare your observations against policy scope and exclusions.
 
 ## Exercise 3 – SSPR with one method
 
 ### Assignment
 
-Configure SSPR so that users need only one authentication method to reset their password.
+Configure SSPR so that users need two authentication methods to reset their password.
 
-Then sign in as `batman` and register a phone number as SMS.
+Create a group named `SSPR-Enabled`, add `batman` to that group, and scope SSPR to this group.
 
-When you finish, confirm that one registered method is enough to meet the SSPR requirement.
+Then sign in as `batman` and register enough methods to satisfy a two-method reset requirement (for example SMS and Microsoft Authenticator).
+
+When you finish, confirm that two registered methods are required to meet the SSPR requirement.
 
 ## Exercise 4 – Register SMS, then block SMS for Batman
 
@@ -158,7 +178,25 @@ Suggested test mapping:
 
 When you finish, explain why privileged users are often restricted to device-bound passkeys while standard users can be allowed synced passkeys.
 
-## Exercise 9 – Require passkey for Exchange Administrators
+## Exercise 9 – Custom authentication strength
+
+### Assignment
+
+Create a custom authentication strength that allows only selected phishing-resistant and bootstrap methods.
+
+Your task is to:
+- Go to **Protection** > **Conditional Access** > **Authentication strengths**.
+- Create a new custom authentication strength named `CustomAuthStrength-Admins`.
+- Allow only these methods:
+	- **Windows Hello for Business**
+	- **Temporary Access Pass (one-time use)**
+	- **Temporary Access Pass (multi-use)**
+	- **Passkey (FIDO2)**
+- Save the authentication strength.
+
+When you finish, confirm the custom strength is available to select in Conditional Access grant controls.
+
+## Exercise 10 – Require passkey for Exchange Administrators
 
 ### Assignment
 
@@ -172,7 +210,7 @@ Your task is to:
 
 When you finish, test a weaker method and explain why it is not enough.
 
-## Exercise 10 – Authentication context for PIM elevation
+## Exercise 11 – Authentication context for PIM elevation
 
 ### Assignment
 
@@ -185,7 +223,7 @@ Your task is to:
 
 When you finish, describe the difference between standard sign-in protection and PIM step-up protection.
 
-## Exercise 11 – Time-based Conditional Access
+## Exercise 12 – Time-based Conditional Access
 
 ### Assignment
 
@@ -197,6 +235,8 @@ Scenario:
 
 Your task is to:
 - Create a base Conditional Access policy in the portal.
+- Use **Office 365** as the test app under **Target resources**.
+- Use **Block access** under **Grant controls** for the base policy.
 - Retrieve the JSON for that policy.
 - Add a `time` condition to the JSON.
 - Update the policy through Graph beta.
