@@ -1,5 +1,5 @@
 # Edit this value before pasting into Cloud Shell
-$Domain = "mastelinck.onmicrosoft.com"
+$Domain = "xxxxxxxx.onmicrosoft.com" #<-- Replace with your domain name!!!!!!
 $Password = "TECtraining!987"
 
 az account show --output none 2>$null
