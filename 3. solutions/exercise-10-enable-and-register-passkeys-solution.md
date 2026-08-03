@@ -1,4 +1,4 @@
-# Exercise 8 – Enable and register passkeys
+﻿# Exercise 10 - Enable and register passkeys
 
 ## Solution
 
@@ -70,3 +70,5 @@ Expected outcome:
 - The user can explain which policy setting allows **device-bound** versus **synced** passkeys.
 - The user can intentionally register the passkey type they want to test instead of relying on whichever default prompt appears.
 - The user understands that **Microsoft Authenticator** and **security keys** create device-bound passkeys, while **iCloud Keychain** and **Google Password Manager** create synced passkeys.
+
+

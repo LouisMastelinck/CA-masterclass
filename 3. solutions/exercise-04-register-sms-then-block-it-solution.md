@@ -1,4 +1,4 @@
-# Exercise 4 – Register SMS, then block SMS for Batman
+﻿# Exercise 4 - Register SMS, then block SMS for Batman
 
 ## Solution
 
@@ -17,3 +17,4 @@ Expected outcome:
 - SMS registration data can remain visible in profile/security info.
 - SMS is no longer accepted by policy as an authentication method for sign-in.
 - Method registration and method allowance are separate controls.
+

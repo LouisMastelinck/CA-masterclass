@@ -1,4 +1,4 @@
-# Exercise 8A – Split passkey types by user group
+﻿# Exercise 10a - Split passkey types by user group
 
 ## Solution
 
@@ -50,3 +50,4 @@ Expected outcome:
 - `batman` can register/use both device-bound and synced passkeys.
 - The split is enforced by passkey profiles mapped to different groups, not by separate Conditional Access policies.
 - Attestation settings align with passkey type support: enforced for device-bound profile, not enforced for profile that includes synced passkeys.
+

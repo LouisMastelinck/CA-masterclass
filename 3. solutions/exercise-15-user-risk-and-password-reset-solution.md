@@ -1,4 +1,4 @@
-# Exercise 14 – User risk and password reset requirement
+﻿# Exercise 15 - User risk and password reset requirement
 
 ## Solution
 
@@ -17,8 +17,8 @@ Use this path to implement and test the user risk control:
 
 This exercise uses **Require risk remediation**, which is Microsoft's recommended adaptive grant control. It automatically adjusts the remediation flow based on the user's authentication method and the type of risk detected:
 
-- **Password-based users** (like batman with "Admin confirmed user compromised"): Prompted for secure password change → Sessions revoked → Sign in again with new password
-- **Passwordless users** (with risks like anomalous token or impossible travel): Sessions revoked → Prompted to sign in again (no password change needed)
+- **Password-based users** (like batman with "Admin confirmed user compromised"): Prompted for secure password change -> Sessions revoked -> Sign in again with new password
+- **Passwordless users** (with risks like anomalous token or impossible travel): Sessions revoked -> Prompted to sign in again (no password change needed)
 
 Both flows automatically revoke the user's session, force reauthentication with "Require authentication strength" and "Sign-in frequency - Every time" (automatically applied), and remediate the risk upon successful completion.
 
@@ -74,3 +74,5 @@ Expected outcome:
 - The policy is evaluated based on detected user risk signals.
 - After the user completes the required action (password change), the risk is automatically remediated.
 - Subsequent sign-ins no longer trigger the policy.
+
+

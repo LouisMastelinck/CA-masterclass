@@ -1,4 +1,4 @@
-# Exercise 13 – Block device code authentication
+﻿# Exercise 14 - Block device code authentication
 
 ## Assignment
 
@@ -44,3 +44,5 @@ az login --use-device-code
 ### Optional validation with a lab partner
 
 If your instructor allows partner testing, generate a device code from your own terminal and let your partner attempt sign-in with their own approved lab account. Confirm the policy blocks that attempt as well.
+
+

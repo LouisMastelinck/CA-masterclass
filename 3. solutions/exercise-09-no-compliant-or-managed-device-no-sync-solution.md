@@ -1,4 +1,4 @@
-# Exercise 7 – No compliant or managed device, no sync
+﻿# Exercise 9 - No compliant or managed device, no sync
 
 ## Solution
 
@@ -22,3 +22,5 @@ Expected outcome:
 
 - Office 365 sync is blocked when device trust requirements are not met.
 - Sync works when the device satisfies the configured compliance/management requirement.
+
+

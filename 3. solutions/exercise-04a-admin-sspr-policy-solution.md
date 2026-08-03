@@ -1,4 +1,4 @@
-# Exercise 4A – Discover and disable the administrator SSPR policy
+﻿# Exercise 4a - Discover and disable the administrator SSPR policy
 
 ## Solution
 
@@ -36,3 +36,4 @@ Update-MgPolicyAuthorizationPolicy -BodyParameter $params
 Conclusion for this lab:
 - Success criteria is the policy value change in Graph, not behavioral testing.
 - In this trial tenant, admin SSPR behavior can be exception-based and not reliably measurable via sign-in/reset experience.
+

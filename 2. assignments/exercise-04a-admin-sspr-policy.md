@@ -1,4 +1,4 @@
-# Exercise 4A – Discover and disable the administrator SSPR policy
+﻿# Exercise 4a - Discover and disable the administrator SSPR policy
 
 ## Assignment
 
@@ -15,3 +15,4 @@ Use these questions to guide your investigation:
 - Why does the admin account behave differently from the normal user?[cite:70]
 - Is there a separate administrator reset policy?[cite:70][cite:80]
 - Can this be disabled?[cite:20][cite:24]
+

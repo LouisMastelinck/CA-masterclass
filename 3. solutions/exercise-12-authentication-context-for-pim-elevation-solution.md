@@ -1,4 +1,4 @@
-# Exercise 11 – Authentication context for PIM elevation
+﻿# Exercise 12 - Authentication context for PIM elevation
 
 ## Solution
 
@@ -35,3 +35,5 @@ Why this matters:
 - Normal sign-in policies protect entry to apps and sessions.
 - PIM step-up with authentication context adds a second checkpoint specifically at privileged role activation time.
 - This reduces risk from users who are signed in but should still prove stronger assurance before elevation.
+
+

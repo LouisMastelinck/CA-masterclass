@@ -1,4 +1,4 @@
-# Exercise 2 – Require MFA for Batman only
+﻿# Exercise 2 - Require MFA for Batman only
 
 ## Assignment
 
@@ -29,3 +29,4 @@ Scenario 4 - Break-glass to portal.azure.com
 - What was the experience? (fill in): ________________________________
 
 When you finish, compare your observations against policy scope and exclusions.
+

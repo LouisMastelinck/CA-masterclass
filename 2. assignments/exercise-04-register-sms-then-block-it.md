@@ -1,4 +1,4 @@
-# Exercise 4 – Register SMS, then block SMS for Batman
+﻿# Exercise 4 - Register SMS, then block SMS for Batman
 
 ## Assignment
 
@@ -13,3 +13,4 @@ Your task is to:
 - Record what happens.
 
 At the end, explain the difference between a registered method and an allowed sign-in method.
+

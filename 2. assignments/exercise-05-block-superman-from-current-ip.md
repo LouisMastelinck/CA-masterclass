@@ -1,4 +1,4 @@
-# Exercise 5 – Block Superman only from the current WAN IP
+﻿# Exercise 5 - Block Superman only from the current WAN IP
 
 ## Assignment
 
@@ -11,3 +11,4 @@ Your task is to:
 - Allow sign-in from all other locations.
 
 When you finish, test from the current network and explain why `/32` is used.
+

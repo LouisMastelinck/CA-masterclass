@@ -1,4 +1,4 @@
-# Exercise 3 – SSPR with one method
+﻿# Exercise 3 - SSPR with one method
 
 ## Solution
 
@@ -23,3 +23,4 @@ Expected outcome:
 - Registration at sign-in is required for in-scope users.
 - Two methods are required for reset.
 - `batman` has at least two registered methods that satisfy the reset requirement.
+

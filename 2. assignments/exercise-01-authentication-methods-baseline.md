@@ -1,4 +1,4 @@
-# Exercise 1 – Authentication methods baseline
+﻿# Exercise 1 - Authentication methods baseline
 
 ## Assignment
 
@@ -13,3 +13,4 @@ Set the following authentication methods:
 - Hardware OATH tokens: disable.
 
 When you are done, verify that only the enabled methods are available for new registration and sign-in use.
+

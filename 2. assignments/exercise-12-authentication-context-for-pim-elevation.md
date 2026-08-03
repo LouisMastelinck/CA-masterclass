@@ -1,4 +1,4 @@
-# Exercise 11 – Authentication context for PIM elevation
+﻿# Exercise 12 - Authentication context for PIM elevation
 
 ## Assignment
 
@@ -10,3 +10,5 @@ Your task is to:
 - Apply it to PIM role activation for Security Administrator.
 
 When you finish, describe the difference between standard sign-in protection and PIM step-up protection.
+
+

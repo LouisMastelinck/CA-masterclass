@@ -1,4 +1,4 @@
-# Exercise 6 – Two ways to require compliant Windows devices
+﻿# Exercise 8 - Two ways to require compliant Windows devices
 
 ## Solution
 
@@ -33,3 +33,5 @@ Expected outcome:
 
 - In a trial tenant where compliant-device testing is limited, students can still prove policy behavior from the block message and sign-in log evidence.
 - Different Conditional Access constructions can enforce the same effective security control.
+
+

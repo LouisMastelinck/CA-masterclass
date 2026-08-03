@@ -1,4 +1,4 @@
-# Exercise 9 – Custom authentication strength
+﻿# Exercise 6 - Custom authentication strength
 
 ## Solution
 
@@ -30,3 +30,5 @@ Expected outcome:
   - TAP (multi-use)
   - Passkey (FIDO2)
 - The custom strength is selectable in Conditional Access grant controls.
+
+

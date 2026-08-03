@@ -1,4 +1,4 @@
-# Exercise 8A – Split passkey types by user group
+﻿# Exercise 10a - Split passkey types by user group
 
 ## Assignment
 
@@ -15,3 +15,4 @@ Suggested test mapping:
 - `batman` -> all passkey types
 
 When you finish, explain why privileged users are often restricted to device-bound passkeys while standard users can be allowed synced passkeys.
+

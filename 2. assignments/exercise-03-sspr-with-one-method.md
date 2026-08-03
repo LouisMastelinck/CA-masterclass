@@ -1,4 +1,4 @@
-# Exercise 3 – SSPR with one method
+﻿# Exercise 3 - SSPR with one method
 
 ## Assignment
 
@@ -11,3 +11,4 @@ Then sign in as `batman`. If you are prompted to register authentication informa
 Note: SSPR configuration changes can take up to 60 minutes to propagate. If behavior does not match immediately, wait and test again.
 
 When you finish, confirm that two registered methods are required to meet the SSPR requirement.
+

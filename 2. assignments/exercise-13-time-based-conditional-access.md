@@ -1,4 +1,4 @@
-# Exercise 12 – Time-based Conditional Access
+﻿# Exercise 13 - Time-based Conditional Access
 
 ## Assignment
 
@@ -28,3 +28,5 @@ When you finish, you should be able to explain:
 - Which section you edited.
 - Which values define the time window.
 - Why this is difficult to manage through the portal alone.
+
+

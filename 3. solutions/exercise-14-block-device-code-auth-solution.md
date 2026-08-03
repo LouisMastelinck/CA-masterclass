@@ -1,4 +1,4 @@
-# Exercise 13 – Block device code authentication
+﻿# Exercise 14 - Block device code authentication
 
 ## Solution
 
@@ -36,3 +36,5 @@ Optional partner validation (approved lab only):
 Expected outcome:
 - Device code authentication is blocked for users in scope.
 - Interactive sign-ins that do not use device code flow are evaluated separately by your other policies.
+
+

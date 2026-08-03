@@ -1,4 +1,4 @@
-# Exercise 8 – Enable and register passkeys
+﻿# Exercise 10 - Enable and register passkeys
 
 ## Assignment
 
@@ -10,3 +10,5 @@ Your task is to:
 - Register a passkey using `https://aka.ms/mysecurityinfo`.
 
 When you finish, verify that the passkey appears in Security info and explain why it is stronger than SMS.
+
+

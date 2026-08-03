@@ -1,4 +1,4 @@
-# Exercise 10 – Require passkey for Exchange Administrators
+﻿# Exercise 11 - Require passkey for Exchange Administrators
 
 ## Assignment
 
@@ -11,3 +11,5 @@ Your task is to:
 - Scope **Target resources** to **All resources (formerly All cloud apps)**.
 
 When you finish, test a weaker method and explain why it is not enough.
+
+

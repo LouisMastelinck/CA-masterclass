@@ -1,4 +1,4 @@
-# Exercise 9 – Custom authentication strength
+﻿# Exercise 6 - Custom authentication strength
 
 ## Assignment
 
@@ -15,3 +15,5 @@ Your task is to:
 - Save the authentication strength.
 
 When you finish, confirm the custom strength is available to select in Conditional Access grant controls.
+
+

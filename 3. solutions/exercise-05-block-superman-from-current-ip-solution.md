@@ -1,4 +1,4 @@
-# Exercise 5 – Block Superman only from the current WAN IP
+﻿# Exercise 5 - Block Superman only from the current WAN IP
 
 ## Solution
 
@@ -20,3 +20,4 @@ Validate behavior:
 10. Attempt sign-in as `superman` from the current network and confirm access is blocked.
 11. If available, test from a different network and confirm the location condition behavior changes as expected.
 12. Record why `/32` matters: it targets one exact public IP.
+

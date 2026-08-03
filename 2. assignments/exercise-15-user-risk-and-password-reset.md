@@ -1,4 +1,4 @@
-# Exercise 14 – User risk and password reset requirement
+﻿# Exercise 15 - User risk and password reset requirement
 
 ## Assignment
 
@@ -14,7 +14,7 @@ Your tasks:
 **Key concepts:**
 - **Require password change** forces password-based users to change their password after MFA to remediate risk
 - When triggered, the policy automatically **revokes the user's session** and prompts them to re-authenticate
-- Users self-remediate by completing the required action (password change) — admins do not manually dismiss the risk
+- Users self-remediate by completing the required action (password change) - admins do not manually dismiss the risk
 
 Important:
 - You must have at least **Security Administrator** role to mark users as compromised.
@@ -35,3 +35,5 @@ Important:
 10. Confirm that you are forced to change the password.
 11. Review the sign-in logs to see the policy decision and the user risk level that triggered it.
 12. After password change completes, verify that the next sign-in no longer triggers the policy (risk has been remediated).
+
+

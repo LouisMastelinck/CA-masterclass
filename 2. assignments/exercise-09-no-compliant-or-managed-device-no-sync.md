@@ -1,4 +1,4 @@
-# Exercise 7 – No compliant or managed device, no sync
+﻿# Exercise 9 - No compliant or managed device, no sync
 
 ## Assignment
 
@@ -10,3 +10,5 @@ Your task is to:
 - Validate the result with Outlook mobile or Outlook on Windows.
 
 When you finish, compare the behavior on a compliant device and a noncompliant or unmanaged device.
+
+

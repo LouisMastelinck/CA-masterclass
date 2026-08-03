@@ -1,4 +1,4 @@
-# Exercise 1 – Authentication methods baseline
+﻿# Exercise 1 - Authentication methods baseline
 
 ## Solution
 
@@ -19,3 +19,4 @@ Validate the baseline:
 10. Confirm enabled methods: Passkey (FIDO2), SMS, Microsoft Authenticator, Temporary Access Pass.
 11. Confirm disabled methods: Voice call, Hardware OATH tokens.
 12. Record this as your tenant authentication baseline for the remaining exercises.
+

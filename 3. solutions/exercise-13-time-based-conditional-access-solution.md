@@ -1,4 +1,4 @@
-# Exercise 12 – Time-based Conditional Access
+﻿# Exercise 13 - Time-based Conditional Access
 
 ## Solution
 
@@ -101,3 +101,5 @@ Validate the result:
 6. Test outside the configured time window, or temporarily change the hours during the lab.
 7. Record whether behavior actually changes; accepted PATCH requests may not always produce enforcement changes in practice.
 8. Review sign-in logs and confirm this policy and grant control were applied.
+
+

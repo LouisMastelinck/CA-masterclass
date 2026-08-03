@@ -1,4 +1,4 @@
-# Exercise 10 – Require passkey for Exchange Administrators
+﻿# Exercise 11 - Require passkey for Exchange Administrators
 
 ## Solution
 
@@ -37,3 +37,5 @@ Expected outcome:
 
 - Exchange Administrators can complete sign-in only with approved phishing-resistant methods.
 - Weaker methods are denied by Conditional Access because they do not meet the configured authentication strength requirements.
+
+

@@ -1,4 +1,4 @@
-# Exercise 2 – Require MFA for Batman only
+﻿# Exercise 2 - Require MFA for Batman only
 
 ## Solution
 
@@ -31,4 +31,5 @@ Expected outcome:
 
 - `batman` is challenged with MFA on both portals due to your CA policy.
 - Break-glass is excluded from your CA policy, but can still face Microsoft-managed MFA requirements on Azure management portals.
+
 
