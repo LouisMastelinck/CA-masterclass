@@ -13,11 +13,9 @@ Microsoft Learn uses the term **synced passkey** rather than **software-bound pa
 3. Review attestation settings before testing:
 	 - **Synced passkeys do not support attestation**.
 	 - **Passkeys in Microsoft Authenticator are device-bound**.
-	 - If you want to test a **Windows-local device-bound passkey**, attestation must not be enforced for that profile.
 4. On a supported device, confirm the platform is ready:
 	 - For **synced passkeys**, make sure a passkey provider is configured.
 	 - For **Authenticator passkeys**, make sure Microsoft Authenticator is installed and updated.
-	 - For **Windows-local passkeys**, make sure Windows Hello is available.
 5. Sign in as **Batman** (test user) and make sure the same Batman account is present in Microsoft Authenticator on the mobile device.
 6. Keep [Security info](https://aka.ms/mysecurityinfo) available for verification, but use the Authenticator-led flow below for device-bound registration.
 
