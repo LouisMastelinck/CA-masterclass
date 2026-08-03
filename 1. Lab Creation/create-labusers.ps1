@@ -1,3 +1,10 @@
+# Simple instructions:
+# 1. Open Azure portal -> Cloud Shell
+# 2. If asked, choose PowerShell as the shell type
+# 3. If prompted for storage, choose "No storage account required" 
+# 4. Replace your tenant domain in $Domain below
+# 5. Paste this script into Cloud Shell and run it
+
 # Edit this value before pasting into Cloud Shell
 $Domain = "xxxxxxxx.onmicrosoft.com" #<-- Replace with your domain name!!!!!!
 $Password = "TECtraining!987"
