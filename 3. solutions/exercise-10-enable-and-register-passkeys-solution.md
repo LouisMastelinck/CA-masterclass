@@ -7,20 +7,19 @@ Complete the passkey enablement and registration flow like this:
 Microsoft Learn uses the term **synced passkey** rather than **software-bound passkey**. In this lab, treat those as the same idea: a passkey saved in a passkey provider and available across the user's devices.
 
 1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)**.
-2. If your tenant has **passkey profiles**, open **Configure** and confirm **Allow self-service set up** is **Yes**.
-3. Make sure the profile assigned to your test user allows the passkey type you want to test:
+2. Make sure the profile assigned to your test user allows the passkey type you want to test:
 	 - **Device-bound** if you want a passkey that stays on one device.
 	 - **Synced** if you want a passkey stored in a passkey provider such as iCloud Keychain or Google Password Manager.
-4. Review attestation settings before testing:
+3. Review attestation settings before testing:
 	 - **Synced passkeys do not support attestation**.
 	 - **Passkeys in Microsoft Authenticator are device-bound**.
 	 - If you want to test a **Windows-local device-bound passkey**, attestation must not be enforced for that profile.
-5. On a supported device, confirm the platform is ready:
+4. On a supported device, confirm the platform is ready:
 	 - For **synced passkeys**, make sure a passkey provider is configured.
 	 - For **Authenticator passkeys**, make sure Microsoft Authenticator is installed and updated.
 	 - For **Windows-local passkeys**, make sure Windows Hello is available.
-6. Sign in as **Batman** (test user) and make sure the same Batman account is present in Microsoft Authenticator on the mobile device.
-7. Keep [Security info](https://aka.ms/mysecurityinfo) available for verification, but use the Authenticator-led flow below for device-bound registration.
+5. Sign in as **Batman** (test user) and make sure the same Batman account is present in Microsoft Authenticator on the mobile device.
+6. Keep [Security info](https://aka.ms/mysecurityinfo) available for verification, but use the Authenticator-led flow below for device-bound registration.
 
 Choose the registration path you want to demonstrate:
 
