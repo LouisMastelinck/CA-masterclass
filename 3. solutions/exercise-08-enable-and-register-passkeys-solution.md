@@ -19,8 +19,8 @@ Microsoft Learn uses the term **synced passkey** rather than **software-bound pa
 	 - For **synced passkeys**, make sure a passkey provider is configured.
 	 - For **Authenticator passkeys**, make sure Microsoft Authenticator is installed and updated.
 	 - For **Windows-local passkeys**, make sure Windows Hello is available.
-6. Open [Security info](https://aka.ms/mysecurityinfo) as the test user.
-7. Select **Add sign-in method** > **Passkey** > **Add** > **Next**.
+6. Sign in as **Batman** (test user) and make sure the same Batman account is present in Microsoft Authenticator on the mobile device.
+7. Keep [Security info](https://aka.ms/mysecurityinfo) available for verification, but use the Authenticator-led flow below for device-bound registration.
 
 Choose the registration path you want to demonstrate:
 
@@ -29,10 +29,11 @@ Choose the registration path you want to demonstrate:
 Use one of these supported device-bound paths:
 
 - **Microsoft Authenticator**:
-	1. Start registration from a browser, then choose the Authenticator path if offered.
-	2. Complete the handoff to Microsoft Authenticator on the mobile device.
-	3. Approve the registration with device biometric or PIN.
-	4. Finish and return to **Security info**.
+	1. On Batman's phone, open **Microsoft Authenticator** and select the Batman work account.
+	2. Start passkey setup from inside the app (label can vary, for example **Set up a passkey**).
+	3. Complete any one-time handoff prompt if shown (for some tenants this includes a QR or browser confirmation step).
+	4. In **Microsoft Authenticator**, complete device-bound passkey creation with biometric or device PIN.
+	5. Return to **Security info** and confirm the method is registered.
 - **This Windows device**:
 	1. On Windows, when prompted where to save the passkey, choose the current device.
 	2. Complete Windows Hello verification.
@@ -44,10 +45,15 @@ Use one of these supported device-bound paths:
 
 ### Option B - Create a synced passkey
 
-1. Make sure the assigned passkey profile allows **Synced** passkeys and does not require attestation.
-2. On iOS, save the passkey to **Passwords/iCloud Keychain**. On Android, save it to the configured passkey provider such as **Google Password Manager**.
-3. Complete provider verification and return to **Security info**.
-4. Record that this passkey can be available on other devices that use the same passkey provider account.
+1. Sign in as **Batman** and open [Security info](https://aka.ms/mysecurityinfo).
+2. Select **Add sign-in method** > **Passkey** > **Add** > **Next** (choose the generic **Passkey** option, not **Passkey in Microsoft Authenticator**).
+
+	![Synced passkey option in Add a sign-in method dialog](images/synced-passkey-option.png)
+3. When asked where to save the passkey, choose the synced provider path (for example iCloud Keychain on iOS or Google Password Manager on Android).
+4. Complete the provider verification prompt (biometric or device PIN) and approve passkey creation.
+5. Return to **Security info** and confirm the passkey method appears.
+6. Test sign-in from a second device that uses the same provider account to verify the passkey can roam.
+7. Record the result as a **synced** passkey and note why it can be available across multiple user devices.
 
 Validate behavior:
 
