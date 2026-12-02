@@ -19,7 +19,7 @@ Your task is to:
 - Check Fiona Carter's licenses before you change anything.
 - Assign your chosen license to `Finance Team`. After processing, check Fiona again and note where the portal says her license comes from.
 - Remove Frank Mitchell from `Finance Team` and watch what happens to his license.
-- Check whether the same license can be assigned to `All Employees`. Predict who would receive it if assignment were possible. If the portal blocks it because there aren't enough seats for the displayed member count, record that it could not be assigned; don't switch to a larger subscription just for this step.
+- Try assigning the same license to `All Employees`. If the portal blocks the assignment because the displayed member count exceeds the available seats (as in the screenshot: 26 members and 20 seats), record it as blocked; don't switch to a larger subscription just for this step. Inspect the group's direct members and note that the attempt did not create an assignment.
 - Assign the same license to Fiona **directly** as well. Then remove the license assignment from `Finance Team` and compare Fiona with Freya Bennett.
 
 | | Your prediction | Result |
