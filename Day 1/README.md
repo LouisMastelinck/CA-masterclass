@@ -6,7 +6,7 @@ Short assignments with separate solutions, following the CA masterclass format. 
 |---|---|---|
 | [1](<2. assignments/exercise-01-try-then-block.md>) | Try the defaults, block them, then retry | 35 min |
 | [2](<2. assignments/exercise-02-group-licensing.md>) | Let groups hand out licenses, including the lab mailboxes | 30 min |
-| [3](<2. assignments/exercise-03-delegated-consent.md>) | Test delegated consent in Graph Explorer | 15 min |
+| [3](<2. assignments/exercise-03-delegated-consent.md>) | Enable admin approval and test delegated consent | 15 min + up to 1 hr propagation |
 | [4](<2. assignments/exercise-04-admin-consent.md>) | Consent to another tenant's multitenant app | 30 min |
 | [5](<2. assignments/exercise-05-app-only-access.md>) | Cap secret lifetimes, then test an app with broad mailbox access | 25 min |
 | [6](<2. assignments/exercise-06-application-rbac.md>) | Give the app an AU-scoped RBAC role | 25 min |

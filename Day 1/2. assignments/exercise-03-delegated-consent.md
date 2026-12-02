@@ -1,14 +1,17 @@
 # Exercise 3 Test delegated consent
 
-## Assignment
+## Part A Enable admin consent requests
+
+As the lab admin (Global Administrator), open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the current setting, enable **Users can request admin consent to apps they are unable to consent to**, add the lab admin as a reviewer, and save. The setting can take up to an hour to become active.
+
+## Part B Request delegated Mail.Read
 
 Use Graph Explorer as Ethan to see how delegated permissions work.
 
-Your task is to:
-- Read Ethan's profile with `GET /v1.0/me`.
-- Request delegated `Mail.Read` for Graph Explorer. If Ethan gets **Need admin approval**, select **Have an admin account? Sign in with that account** and ask the lab admin to grant consent. This exercise uses direct admin consent; it doesn't require the optional admin consent request workflow.
-- Read Ethan's messages.
-- Try reading Sara's messages. Ethan must have no mailbox delegation.
+1. Read Ethan's profile with `GET /v1.0/me`.
+2. Request delegated `Mail.Read` for Graph Explorer. When **Need admin approval** appears, select **Request approval**, enter a short justification, and submit the request. If **Request approval** isn't shown, verify the workflow setting and allow up to an hour for it to become active.
+3. As the lab admin reviewer, review the Graph Explorer request and grant consent.
+4. Sign in to Graph Explorer as Ethan again, read his messages, and try reading Sara's. Ethan must have no mailbox delegation.
 
 Scenario 1 — `GET /v1.0/me/messages?$top=1&$select=subject`:
 - Status and result: ____________________
@@ -17,5 +20,7 @@ Scenario 2 — `GET /v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=su
 - Status and result: ____________________
 
 Did approving `Mail.Read` let Ethan read everyone's mailbox? Explain why.
+
+Restore the original admin consent request setting after the exercise.
 
 [Solution](<../3. solutions/exercise-03-delegated-consent-solution.md>)

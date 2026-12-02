@@ -1,15 +1,16 @@
 # Exercise 3 Test delegated consent
 
-1. Open [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer). Select the profile icon → **Sign in** and choose **Ethan** in the training tenant.
-2. Select **GET**. In the request box enter `https://graph.microsoft.com/v1.0/me` and select **Run query**. In **Response preview**, check Ethan's user principal name.
-3. Enter the first mailbox URL below. Open **Modify permissions**, find **Mail.Read**, and select **Consent → Accept**. If it already shows consent, continue. If Ethan sees **Need admin approval** as in the screenshot, select **Have an admin account? Sign in with that account**. Sign in as the lab admin and grant Graph Explorer delegated `Mail.Read` in the training tenant, then sign in again as Ethan. This is direct admin consent; the screen doesn't offer a user-submitted approval request. The optional admin consent request workflow is separate and isn't required. You can also find the permission under **profile icon → Consent to permissions**.
-4. Run each URL using **GET → Run query**. Replace `<domain>` with Sara's training domain. Record the HTTP status after each request.
+1. Sign in to the Microsoft Entra admin center as the lab **Global Administrator**. Open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the current setting, set **Users can request admin consent to apps they are unable to consent to** to **Yes**, add the lab admin as a reviewer, and save. It can take up to an hour for the workflow to become active.
+2. Open [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), sign in as **Ethan**, and run `GET https://graph.microsoft.com/v1.0/me`. Check Ethan's user principal name in **Response preview**.
+3. Run `GET https://graph.microsoft.com/v1.0/me/messages?$top=1&$select=subject`. Under **Modify permissions**, find **Mail.Read** and select **Consent**. When **Need admin approval** appears, select **Request approval**, enter a short justification, and submit. If **Request approval** isn't shown, verify the workflow setting and allow up to an hour for it to become active. You can also find permissions under **profile avatar → Consent to permissions**.
+4. As the lab admin reviewer, open **Entra ID → Enterprise apps → Activity → Admin consent requests → My Pending**. Select **Graph Explorer**, choose **Review permissions and consent**, check the requested permission and requester, then approve by granting admin consent.
+5. Sign back in to Graph Explorer as Ethan and run the two message requests below. Replace `<domain>` with Sara's training domain and record each HTTP status.
 
 | Request URL | Expected |
 |---|---|
 | `https://graph.microsoft.com/v1.0/me/messages?$top=1&$select=subject` | **200** and an entry from Ethan's mailbox |
 | `https://graph.microsoft.com/v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=subject` | **403** because Ethan has no access to Sara's mailbox |
 
-Graph Explorer uses Ethan's delegated permission. A **401** means sign-in needs attention. A **404** calls for checking the address and mailbox.
+Graph Explorer uses Ethan's delegated permission. The approval grants the app permission to act for signed-in users; it doesn't grant app-only access to every mailbox. A **401** means sign-in needs attention. A **404** calls for checking the address and mailbox.
 
-[Graph Explorer controls](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-features) · [Admin consent workflow](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) · [List messages](https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0)
+[Graph Explorer controls](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-features) · [Configure the admin consent workflow](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) · [Review admin consent requests](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/review-admin-consent-requests) · [List messages](https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0)
