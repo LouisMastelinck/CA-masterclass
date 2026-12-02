@@ -26,7 +26,7 @@ Before exercise 14, in the isolated host open **ID Governance → Entitlement ma
 
 ## Lab population
 
-Run [create-lab-population.ps1](create-lab-population.ps1) with PowerShell 7 and Azure CLI, signed in as the lab admin (`az login --allow-no-subscriptions`). It creates 20 synthetic users with metadata (job title, department, office, usage location) and 10 security groups: seven department teams, IT Helpdesk nested inside IT Team, Department Managers, and an All Employees group that nests every department team. One user (Legal) stays outside all groups on purpose. The script is safe to re-run; it skips anything that already exists. Users must change the shared initial password at first sign-in.
+Run [create-lab-population.ps1](create-lab-population.ps1) with PowerShell 7 and Azure CLI, signed in as the lab admin (`az login --allow-no-subscriptions`). It creates 20 synthetic users with metadata (job title, department, office, usage location) and 10 security groups: seven department teams, IT Helpdesk nested inside IT Team, Department Managers, and an All Employees group that nests every department team. One user (Legal) stays outside all groups on purpose. The script is safe to re-run; it skips anything that already exists. Users keep the shared starting password all day; no reset is forced at first sign-in, so share it only with the class and rotate or delete the accounts afterwards.
 
 Run the script before class: exercise 2 uses these users and groups.
 

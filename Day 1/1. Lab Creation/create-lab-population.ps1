@@ -10,7 +10,7 @@ param(
     [string]$Domain,
 
     # Initial password for every lab user. Prompted securely when omitted.
-    # Users must change it at first sign-in.
+    # Users keep this password; no reset is forced at first sign-in.
     [securestring]$InitialPassword
 )
 
@@ -153,7 +153,7 @@ foreach ($u in $users) {
         employeeId        = $u.EmployeeId
         passwordProfile   = @{
             password                      = $plainPassword
-            forceChangePasswordNextSignIn = $true
+            forceChangePasswordNextSignIn = $false
         }
     }
 

@@ -22,7 +22,7 @@
 <div class="card blue">
 <p class="chip blue">4</p>
 <p class="tb">Choose a password</p>
-<p class="t">One starting password for all 20 users. At least 8 characters, mixed. Write it down: users must change it at first sign-in.</p>
+<p class="t">One starting password for all 20 users. At least 8 characters, mixed. Write it down: everyone signs in with it all day, no reset is forced.</p>
 </div>
 </div>
 <div class="row" style="gap:24px; align-items:flex-start">
@@ -34,5 +34,5 @@
 </div>
 <p class="t"><b>You get</b> 20 users with job title, department and office, and 10 security groups. IT Helpdesk sits inside IT Team, and every team sits inside All Employees. Larry Dawson (Legal) is in no group on purpose. Safe to run again: it skips what already exists.</p>
 <div class="foot"><span class="lab">Setup: create-lab-population.ps1</span><span class="pg"></span></div>
-<aside>Do this before lab 1, in the training tenant only. Cloud Shell is already signed in as the portal user and has PowerShell 7 and the Azure CLI, so there is nothing to install. Choose PowerShell, not Bash: the script is PowerShell. An ephemeral session needs no storage account, but files disappear when the session ends, and an idle session times out after 20 minutes. Cloud Shell asks for a subscription when it starts; a tenant with only a Microsoft 365 trial may have none, so those attendees run the script locally with PowerShell 7 and the Azure CLI after az login --allow-no-subscriptions. The script prompts once for the starting password, hidden as you type. It must meet the tenant password policy. Every user has to change it at first sign-in. If the script stops halfway, run it again: it reuses users and groups that already exist.</aside>
+<aside>Do this before lab 1, in the training tenant only. Cloud Shell is already signed in as the portal user and has PowerShell 7 and the Azure CLI, so there is nothing to install. Choose PowerShell, not Bash: the script is PowerShell. An ephemeral session needs no storage account, but files disappear when the session ends, and an idle session times out after 20 minutes. Cloud Shell asks for a subscription when it starts; a tenant with only a Microsoft 365 trial may have none, so those attendees run the script locally with PowerShell 7 and the Azure CLI after az login --allow-no-subscriptions. The script prompts once for the starting password, hidden as you type. It must meet the tenant password policy. No password change is forced at first sign-in, so keep the password inside the class. If the script stops halfway, run it again: it reuses users and groups that already exist.</aside>
 </section>
