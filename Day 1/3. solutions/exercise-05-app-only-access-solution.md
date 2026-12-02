@@ -4,29 +4,19 @@
 2. Open **Entra ID → App registrations → New registration**. Enter **Mail Reader**, choose accounts in this directory only, and select **Register**. In **Overview**, copy **Application (client) ID** and **Directory (tenant) ID**.
 3. Open **API permissions**. On the delegated **User.Read** row, select **… → Remove permission** and confirm. Choose **Add a permission → Microsoft Graph → Application permissions**. Search for **Mail.Read**, select that exact permission, then **Add permissions**. Select **Grant admin consent for [training tenant] → Yes**. Refresh. Check the **Mail.Read** row shows **Application** and **Granted**.
 4. Open **Certificates & secrets → Client secrets → New client secret**. Enter **Mailbox lab**, keep the default expiry (**180 days**), and select **Add**. Entra refuses the secret and points to the tenant policy. Open **New client secret** again, choose **Custom**, set the end date within 7 days, and select **Add**. Copy the **Value** while it is visible. Keep it private for the token prompt.
-5. Load the helper in PowerShell 7:
-   - **Azure Cloud Shell:** Select **PowerShell** and upload `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. Then run:
+5. In **Azure Cloud Shell**, select **PowerShell** and upload `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. Replace the three placeholders and paste the whole block. The first line loads the helper and produces no output; `Request-MailToken` then prompts for the secret.
 
-     ```powershell
-     . ./mail-test.ps1
-     ```
+   ```powershell
+   . ./mail-test.ps1
+   $tenantId = '<tenant-id>'
+   $clientId = '<mail-reader-client-id>'
+   $domain = '<training-domain>'
+   $token = Request-MailToken -TenantId $tenantId -ClientId $clientId
+   Test-MailboxAccess -Token $token -Mailbox "ethan.reed@$domain"
+   Test-MailboxAccess -Token $token -Mailbox "sara.jenkins@$domain"
+   ```
 
-   - **Local PowerShell:** Open the course folder containing `1. Lab Creation`, then run:
-
-     ```powershell
-     . './1. Lab Creation/mail-test.ps1'
-     ```
-
-   Replace the three placeholders below and run the commands. Enter the secret value when prompted.
-
-```powershell
-$tenantId = '<tenant-id>'
-$clientId = '<mail-reader-client-id>'
-$domain = '<training-domain>'
-$token = Request-MailToken -TenantId $tenantId -ClientId $clientId
-Test-MailboxAccess -Token $token -Mailbox "ethan.reed@$domain"
-Test-MailboxAccess -Token $token -Mailbox "sara.jenkins@$domain"
-```
+   For local PowerShell 7, open the course folder containing `1. Lab Creation` and replace the first line with `. './1. Lab Creation/mail-test.ps1'`.
 
 | | Result |
 |---|---|

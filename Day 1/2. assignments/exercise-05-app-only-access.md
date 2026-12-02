@@ -13,17 +13,10 @@ Your task is to:
 
 ### Run the mailbox test
 
-In **Azure Cloud Shell**, select **PowerShell** and upload `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. Then run:
+In **Azure Cloud Shell**, select **PowerShell** and upload `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. Replace the placeholders and paste the whole block. The first line loads the helper and produces no output; the remaining lines request the token and test both mailboxes.
 
 ```powershell
 . ./mail-test.ps1
-```
-
-In local PowerShell 7, open the course folder containing `1. Lab Creation` and load the helper with `. './1. Lab Creation/mail-test.ps1'`.
-
-Once the helper is loaded, replace the placeholders and run:
-
-```powershell
 $tenantId = '<tenant-id>'
 $clientId = '<mail-reader-client-id>'
 $domain = '<training-domain>'
@@ -31,6 +24,8 @@ $token = Request-MailToken -TenantId $tenantId -ClientId $clientId
 Test-MailboxAccess -Token $token -Mailbox "ethan.reed@$domain"
 Test-MailboxAccess -Token $token -Mailbox "sara.jenkins@$domain"
 ```
+
+For local PowerShell 7, open the course folder containing `1. Lab Creation` and replace the first line with `. './1. Lab Creation/mail-test.ps1'`.
 
 | | Your prediction | Result |
 |---|---|---|
