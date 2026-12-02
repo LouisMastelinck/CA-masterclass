@@ -10,7 +10,7 @@ Work in pairs. You publish an app, and your partner consents to it in their tena
 
 ## Part A Publish a multitenant app
 
-1. As lab admin, register `Profile Viewer - <your first name>` as a **multitenant** app. Under **Supported account types**, choose **Accounts in any organizational directory (Any Microsoft Entra ID tenant – Multitenant)**. The default, *this organizational directory only*, blocks your partner's admin. Under **Redirect URI**, choose **Web** and enter `http://localhost/consent`.
+1. As lab admin, register `Profile Viewer - <your first name>` as a **multitenant** app. Under **Supported account types**, choose **Multiple Entra ID tenants**, then select **Allow all tenants**. This lets your partner's admin sign in from their tenant. Under **Redirect URI**, choose **Web** and enter `http://localhost/consent`.
 2. Under **API permissions**, keep only Microsoft Graph → **Delegated** → `User.Read`. Select **Grant admin consent for <your tenant>** so `User.Read` is approved in your own tenant.
 3. On **Overview**, copy the **Application (client) ID**. Note the **Object ID** too.
 4. Replace `CLIENT-ID` in this link and post the link in the chat for your partner.

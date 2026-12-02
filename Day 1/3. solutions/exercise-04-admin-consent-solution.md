@@ -2,7 +2,7 @@
 
 ## Part A Publish a multitenant app
 
-1. As **lab admin**, open **Entra ID → App registrations → New registration**. Under **Name**, enter `Profile Viewer - <your first name>`, so your partner recognises it. Under **Supported account types**, choose **Accounts in any organizational directory (Any Microsoft Entra ID tenant – Multitenant)**. Under **Redirect URI**, choose **Web**, enter `http://localhost/consent`, then select **Register**.
+1. As **lab admin**, open **Entra ID → App registrations → New registration**. Under **Name**, enter `Profile Viewer - <your first name>`, so your partner recognises it. Under **Supported account types**, choose **Multiple Entra ID tenants**, then select **Allow all tenants**. Under **Redirect URI**, choose **Web**, enter `http://localhost/consent`, then select **Register**.
 2. Under **API permissions**, check for Microsoft Graph **User.Read** (Delegated). If it's missing, select **Add a permission → Microsoft Graph → Delegated permissions**, search for `User.Read`, and add it. Then select **Grant admin consent for <your tenant>** and confirm with **Yes**. The **Status** column changes to a green check, **Granted for <your tenant>**. This approves `User.Read` in your home tenant only. Your partner's tenant still needs its own consent through the link.
 3. On **Overview**, copy the **Application (client) ID**. Note the **Object ID** too. That ID belongs to the registration, not to the app in other tenants.
 4. Put your client ID into the link and post it in the chat:
@@ -48,7 +48,7 @@ The link writes `:` as `%3A` and `/` as `%2F` inside parameter values.
 
 | Symptom | Cause |
 |---|---|
-| AADSTS50020 | The publisher's app is still single-tenant. The publisher sets **Authentication → Supported account types** to Multitenant |
+| AADSTS50020 | The publisher's app is not configured for all tenants. The publisher sets **Supported account types** to **Multiple Entra ID tenants** and selects **Allow all tenants** |
 | No **Accept** button, or **Need admin approval** | You signed in with an account that isn't an admin, often your own work account. Use InPrivate and your lab admin |
 | `tenant=` in the address bar isn't your lab tenant | You consented in the wrong tenant, for example your work tenant. Delete the enterprise app there, or ask its admin to |
 | AADSTS50011 | The redirect URI in the link doesn't match the registration exactly |
