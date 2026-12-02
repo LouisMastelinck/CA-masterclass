@@ -1,0 +1,24 @@
+<section id="au" class="alt">
+<div class="head">
+<p class="eyebrow">Administrative units</p>
+<h2>An AU is a scope for an admin role</h2>
+</div>
+<!-- host 1664x560; helpdesk 40,200,420,180 (mid y 290); AU 600,90,520,400; Alex 680,250,360; Beth 1240,250,380 -->
+<div style="position:relative; width:1664px; height:560px; border:2px dashed #8C88A0; border-radius:24px; box-sizing:border-box">
+<p class="tb" style="position:absolute; left:32px; top:24px; width:300px; color:#4D4766">Tenant</p>
+<div style="position:absolute; left:600px; top:90px; width:520px; height:400px; background:#E7E0FA; border:3px solid #5A2CC0; border-radius:20px; box-sizing:border-box"></div>
+<p class="tb" style="position:absolute; left:632px; top:114px; width:460px; color:#5A2CC0">AU Finance Support</p>
+<div class="card" style="position:absolute; left:40px; top:200px; width:420px; height:180px; box-sizing:border-box; gap:6px">
+<p class="tb">helpdesk</p>
+<p class="t">User Administrator, scoped to Finance Support</p>
+</div>
+<p class="node blue" style="position:absolute; left:680px; top:250px; width:360px; box-sizing:border-box; text-align:center"><b>Alex</b></p>
+<p class="t" style="position:absolute; left:680px; top:350px; width:360px; text-align:center"><span class="yes">Can edit</span> — inside the scope</p>
+<p class="node" style="position:absolute; left:1240px; top:250px; width:380px; box-sizing:border-box; text-align:center"><b>Beth</b></p>
+<p class="t" style="position:absolute; left:1240px; top:350px; width:380px; text-align:center"><span class="no">Can’t edit</span> — but can still find her in search</p>
+<x-connector x1="460" y1="290" x2="600" y2="290" style="color:#5A2CC0; border-width:4px"></x-connector>
+</div>
+<p class="t">An AU holds users, groups and devices. It limits what an admin can <b>change</b>, not what they can <b>see</b>.</p>
+<div class="foot"><span class="lab">Lab 8 — let helpdesk manage Finance</span><span class="pg"></span></div>
+<aside>Helpdesk gets User Administrator scoped to the AU, not the tenant. Default member read permissions still let helpdesk see Beth, so a search result is not a failed AU. AU admins need Entra ID P1. Source: Microsoft Learn, Administrative units in Microsoft Entra ID.</aside>
+</section>

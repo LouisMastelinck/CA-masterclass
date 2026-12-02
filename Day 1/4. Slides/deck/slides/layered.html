@@ -1,0 +1,32 @@
+<section id="layered" class="alt">
+<div class="head">
+<p class="eyebrow">PIM for Groups: both patterns on one group</p>
+<h2>One activation, two kinds of access</h2>
+</div>
+<div class="row" style="gap:16px; align-items:center">
+<p class="node in" style="--i:0; width:220px; text-align:center"><b>helpdesk</b><br>eligible member</p>
+<div class="col in" style="--i:1; width:260px; gap:6px; align-items:center">
+<p class="t" style="text-align:center"><b>Activation 1</b><br>MFA + reason, no approval</p>
+<x-connector style="width:240px; color:#5A2CC0; border-width:4px"></x-connector>
+</div>
+<p class="node blue in" style="--i:2; width:240px; text-align:center"><b>Tier-1 Ops</b><br>role-assignable</p>
+<div class="col grow" style="gap:40px">
+<div class="row in" style="--i:3; gap:12px; align-items:center">
+<div class="col" style="width:200px; gap:6px; align-items:center"><p class="t">Active role</p><x-connector style="width:180px; color:#8C88A0; border-width:4px"></x-connector></div>
+<p class="node fill" style="width:280px"><b>Helpdesk Administrator</b></p>
+<p class="t grow"><span class="yes">At once:</span> reset Beth’s password</p>
+</div>
+<div class="row in" style="--i:4; gap:12px; align-items:center">
+<div class="col" style="width:200px; gap:6px; align-items:center"><p class="t" style="text-align:center"><b>Activation 2</b><br>+ approval</p><x-connector style="width:180px; color:#C40C55; border-width:4px"></x-connector></div>
+<p class="node orange" style="width:280px"><b>User Administrator</b><br>eligible role</p>
+<p class="t grow"><span class="yes">After approval:</span> change job title</p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="card orange"><p class="tb">The trap</p><p class="t">The approval on User Administrator doesn’t protect Helpdesk Administrator. That role arrives with the membership, which nobody approved.</p></div>
+<div class="card blue"><p class="tb">The fix</p><p class="t">Require approval on <b>member activation</b>, or make every role on the group eligible. Microsoft recommends approval for groups that elevate into Entra roles.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 15 — layered PIM</span><span class="pg"></span></div>
+<aside>Microsoft calls this activating twice: first the group, then the role. The eligible role only shows under My roles once membership is active, and Graph's filterByCurrentUser for role eligibility doesn't return eligibilities that come through a group. Ask learners to predict moment 2 of the exercise before they try it: most expect nothing to work without approval.</aside>
+</section>

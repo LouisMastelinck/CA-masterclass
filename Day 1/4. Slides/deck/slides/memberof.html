@@ -1,0 +1,27 @@
+<section id="memberof" class="alt">
+<div class="head">
+<p class="eyebrow">Dynamic groups: MemberOf</p>
+<h2>MemberOf Next replaces the retired preview</h2>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<table class="grow" style="font-size:24px">
+<tr><th style="width:30%"></th><th style="width:33%">First preview</th><th>MemberOf Next</th></tr>
+<tr><td>Status</td><td class="no">Ended 3 November 2026</td><td>Public preview</td></tr>
+<tr><td>Updates</td><td>Unpredictable, slowed the tenant</td><td>Twice a day, on its own</td></tr>
+<tr><td>Combine with other rules</td><td>No</td><td>Yes, for example <span class="mono">-and user.city</span></td></tr>
+<tr><td>Licence</td><td>Entra ID P1</td><td>Entra ID Governance</td></tr>
+<tr><td>Group priority</td><td>Default</td><td>Must be <b>Standard</b></td></tr>
+</table>
+<div class="col" style="width:600px; gap:24px">
+<p class="code">user.memberOf -any<br>&#160;&#160;(group.objectId -in ['&lt;id&gt;'])</p>
+<p class="t">Same syntax as before. Old groups stopped updating on 3 November. Set them to <b>Standard</b> priority to move them over.</p>
+</div>
+</div>
+<div class="row">
+<div class="card orange"><p class="tb">Only direct members count</p><p class="t">All Employees holds seven groups and no users, so a MemberOf rule on it stays empty.</p></div>
+<div class="card orange"><p class="tb">Twice a day is slow</p><p class="t">Never rely on it to remove access on someone’s last day.</p></div>
+<div class="card"><p class="tb">Sources must be assigned</p><p class="t">A dynamic group can’t feed another MemberOf group.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 16 part B: MemberOf</span><span class="pg"></span></div>
+<aside>Microsoft retired the first memberOf preview because it shared processing with every other dynamic group and could slow the whole tenant. Groups that still used it on 3 November 2026 kept their last members and stopped updating. MemberOf Next keeps the name and the rule syntax, but runs separately on Standard priority, twice a day, and needs Entra ID Governance. A new Standard group is processed once right away, which is why learners see a result in class. Transitive Reports To, which follows a manager's whole reporting line, uses the same engine; the lab users have no managers set, so the lab skips it. Source: Microsoft Learn, Use MemberOf Next and Transitive Reports To in dynamic membership groups; Deprecated memberOf preview.</aside>
+</section>

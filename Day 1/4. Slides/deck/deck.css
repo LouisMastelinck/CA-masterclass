@@ -1,0 +1,132 @@
+/* "Decoded token": colours borrowed from a decoded JWT — violet claims, magenta header/risk, cyan signature */
+:root {
+  --ink: #1A1033;
+  --paper: #FFFFFF;
+  --paper2: #EEF0F5;
+  --blue: #5A2CC0;      /* claims: the main accent, "recommended" */
+  --orange: #C40C55;    /* risk and traps */
+  --cyan: #0B7FA8;
+  --soft: #4D4766;
+  --line: #CFCBDC;
+  --onink: #FFFFFF;
+  --onink-soft: #C9C3DE;
+  --blue-l: #C3AEFF;
+  --orange-l: #FF7AA8;
+  --ok: #0A7A5C;
+  --no: #C40C55;
+}
+body { font-family: 'Archivo', Arial, sans-serif; color: var(--ink); }
+section {
+  background: var(--paper);
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  counter-increment: page;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--onink); }
+
+h1, h2, h3 { font-family: 'Archivo', Arial, sans-serif; font-stretch: 72%; }
+h1 { font-size: 124px; font-weight: 800; line-height: 0.98; letter-spacing: -1px; }
+h2 { font-size: 68px; font-weight: 800; line-height: 1.04; letter-spacing: -0.5px; color: var(--ink); }
+h3 { font-size: 38px; font-weight: 700; line-height: 1.12; color: var(--ink); }
+.dark h2, .dark h3, .dark h1 { color: var(--onink); }
+
+.eyebrow { font-size: 26px; font-weight: 600; color: var(--blue); }
+.dark .eyebrow { color: var(--blue-l); }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.lead { font-size: 30px; line-height: 1.4; color: var(--soft); }
+.dark .lead { color: var(--onink-soft); }
+.t { font-size: 26px; line-height: 1.4; color: var(--soft); }
+.dark .t { color: var(--onink-soft); }
+.tb { font-size: 26px; line-height: 1.4; color: var(--ink); font-weight: 700; }
+.dark .tb { color: var(--onink); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.row { display: flex; gap: 28px; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.grow { flex: 1; }
+
+/* cards are open columns under a heavy rule; the rule colour carries the meaning */
+.card {
+  border-top: 8px solid var(--ink);
+  padding: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.card.blue { border-top-color: var(--blue); }
+.card.orange { border-top-color: var(--orange); }
+.card.muted { border-top: 8px dotted var(--line); }
+.dark .card { border-top-color: var(--onink-soft); }
+.dark .card.blue { border-top-color: var(--blue-l); }
+.dark .card.orange { border-top-color: var(--orange-l); }
+.tight .card { padding: 20px 0 0; }
+
+.chip {
+  font-size: 24px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: var(--paper2);
+  color: var(--ink);
+  align-self: flex-start;
+}
+.chip.blue { background: var(--blue); color: var(--onink); }
+.chip.orange { background: var(--orange); color: var(--onink); }
+.chip.line { background: transparent; border: 2px solid var(--line); }
+.dark .chip { background: #2E2352; color: var(--onink); }
+.dark .chip.line { background: transparent; border-color: #4A3E73; }
+
+/* nodes are directory objects, so they stay boxes */
+.node {
+  font-size: 26px;
+  line-height: 1.3;
+  padding: 20px 24px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+}
+.alt .node { background: var(--paper); }
+.node.blue { border-color: var(--blue); }
+.node.orange { border-color: var(--orange); }
+.node.fill { background: var(--blue); border-color: var(--blue); color: var(--onink); }
+
+.code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 24px;
+  line-height: 1.5;
+  background: var(--ink);
+  color: var(--onink);
+  padding: 20px 28px;
+  border-left: 8px solid var(--cyan);
+}
+
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: var(--no); font-weight: 700; }
+
+table { font-size: 26px; color: var(--ink); width: 100%; }
+
+.foot {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  font-size: 24px;
+  color: var(--soft);
+  display: flex;
+  justify-content: space-between;
+}
+.dark .foot { color: var(--onink-soft); }
+.foot .lab { color: var(--blue); font-weight: 700; }
+.dark .foot .lab { color: var(--blue-l); }
+.pg::after { content: counter(page); }
+
+/* the one signature mark: a header.payload.signature strip on the cover */
+.token { display: flex; height: 16px; width: 100%; }
+.token span:nth-child(1) { flex: 1; background: var(--orange-l); }
+.token span:nth-child(2) { flex: 3; background: var(--blue-l); }
+.token span:nth-child(3) { flex: 1; background: #5FD3F3; }

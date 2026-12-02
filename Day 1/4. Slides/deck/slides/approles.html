@@ -1,0 +1,22 @@
+<section id="approles" class="alt">
+<div class="head">
+<p class="eyebrow">RBAC for Applications: every role name starts with “Application”</p>
+<h2>One role per permission, one scope per job</h2>
+</div>
+<div class="row" style="gap:32px">
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; width:1040px">
+<div class="card"><p class="tb">Mail</p><p class="t mono" style="font-size:24px">Mail.Read<br>Mail.ReadBasic<br>Mail.ReadWrite<br>Mail.Send</p></div>
+<div class="card"><p class="tb">Calendars &amp; contacts</p><p class="t mono" style="font-size:24px">Calendars.Read<br>Calendars.ReadWrite<br>Contacts.Read<br>Contacts.ReadWrite</p></div>
+<div class="card"><p class="tb">Mailbox</p><p class="t mono" style="font-size:24px">MailboxSettings.Read / .ReadWrite<br>MailboxFolder.Read / .ReadWrite<br>MailboxItem.Read / .ImportExport</p></div>
+<div class="card orange"><p class="tb">Bundles — use sparingly</p><p class="t mono" style="font-size:24px">Mail Full Access<br>Exchange Full Access</p></div>
+</div>
+<div class="card blue">
+<p class="chip blue">Example: room-booking app</p>
+<p class="t">Needs Mail.Send, Mail.ReadWrite and Calendars.ReadWrite on <b>one</b> room mailbox.</p>
+<p class="tb">= 3 role assignments, 1 AU holding the room.</p>
+<p class="t"><b>Scope choice:</b> an AU is a container you fill; a management scope is a filter on attributes, such as department.</p>
+</div>
+</div>
+<div class="foot"><span class="lab">Lab 6: inspired by appgovscore.com: “RBAC for applications in Entra”</span><span class="pg"></span></div>
+<aside>New-ManagementRoleAssignment takes one role per call, so an app that needs three permissions gets three assignments, each with the same scope. Pick the narrowest role: Mail.ReadBasic for metadata only, rather than Mail.Read. The bundles are convenient and almost always too much.</aside>
+</section>

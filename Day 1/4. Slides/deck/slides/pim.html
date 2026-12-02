@@ -1,0 +1,28 @@
+<section id="pim">
+<div class="head">
+<p class="eyebrow">Privileged Identity Management</p>
+<h2>Eligible is a promise. Active is power.</h2>
+</div>
+<div class="row" style="gap:12px; align-items:center">
+<p class="node grow in" style="--i:0"><b>Eligible</b><br>for 1 day</p>
+<x-connector style="width:44px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:1"><b>Request</b><br>MFA + reason</p>
+<x-connector style="width:44px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:2"><b>Approve</b><br>by approver</p>
+<x-connector style="width:44px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow fill in" style="--i:3"><b>Active</b><br>1 hour max</p>
+<x-connector style="width:44px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:4"><b>Expire</b><br>or deactivate</p>
+</div>
+<div class="row">
+<div class="card"><h3>Eligible</h3><p class="t">You <i>may</i> activate the role. Until then you can’t use it — the password reset fails.</p></div>
+<div class="card blue"><h3>Active</h3><p class="t">You can use the role right now, until the activation ends.</p></div>
+</div>
+<div class="row">
+<div class="card muted"><p class="t"><b>Two clocks:</b> assignment length (1 day) and activation length (1 hour).</p></div>
+<div class="card muted"><p class="t"><b>Evidence:</b> every request and approval lands in PIM audit history.</p></div>
+<div class="card muted"><p class="t"><b>Licence:</b> Entra ID P2 or ID Governance.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 11 — activate Helpdesk Administrator</span><span class="pg"></span></div>
+<aside>Standing access is what attackers want. PIM turns a permanent role into a time-boxed one with MFA, justification and approval. Existing MFA in the session may satisfy the MFA requirement. After deactivation, test with a fresh sign-in.</aside>
+</section>

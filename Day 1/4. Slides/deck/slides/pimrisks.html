@@ -1,0 +1,16 @@
+<section id="pimrisks" class="dark">
+<div class="head">
+<p class="eyebrow">PIM for Groups: know the risks</p>
+<h2>Group-based eligibility moves the gate to the group</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px">
+<div class="card in" style="--i:0"><p class="tb" style="color:#FF7AA8">Owners skip PIM</p><p class="t">An owner can add members directly — permanent, no activation, no approval.</p><p class="t" style="color:#C3AEFF">Fix: no standing owners; role-assignable groups only.</p></div>
+<div class="card in" style="--i:1"><p class="tb" style="color:#FF7AA8">Reset, then activate</p><p class="t">A lower admin resets an eligible member’s password and activates as them.</p><p class="t" style="color:#C3AEFF">Fix: approval on member activation.</p></div>
+<div class="card in" style="--i:2"><p class="tb" style="color:#FF7AA8">Approval on the wrong layer</p><p class="t">Active roles on the group arrive with membership. The weaker policy wins.</p><p class="t" style="color:#C3AEFF">Fix: align member and role settings.</p></div>
+<div class="card in" style="--i:3"><p class="tb" style="color:#FF7AA8">One activation, many roles</p><p class="t">Groups collect assignments over time. Just-in-time becomes just-in-time for everything.</p><p class="t" style="color:#C3AEFF">Fix: one purpose per group.</p></div>
+<div class="card in" style="--i:4"><p class="tb" style="color:#FF7AA8">Hidden eligibility</p><p class="t">User-centric reports and Graph’s filterByCurrentUser miss group-derived eligibility. Nesting hides more.</p><p class="t" style="color:#C3AEFF">Fix: expand groups in reviews.</p></div>
+<div class="card in" style="--i:5"><p class="tb" style="color:#FF7AA8">Slow on, slow off</p><p class="t">Membership flows through tokens and caches. Access can outlast the deactivation.</p><p class="t" style="color:#C3AEFF">Fix: retest with a fresh sign-in.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 15 — part B: the owner bypass</span><span class="pg"></span></div>
+<aside>Microsoft Learn: for groups used to elevate into Entra roles, require approval for eligible member assignments, because less-privileged admins might reset a member's credentials and activate on their behalf. Changing credentials of role-assignable group members needs Privileged Authentication Administrator, so ordinary security groups used for Azure roles or apps are weaker. Groups in restricted management AUs can't be managed with PIM, and access-package expiry longer than the PIM eligibility setting causes mismatches.</aside>
+</section>

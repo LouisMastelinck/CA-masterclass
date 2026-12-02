@@ -1,0 +1,22 @@
+<section id="rag" class="alt">
+<div class="head">
+<p class="eyebrow">Role-assignable groups</p>
+<h2>Give the role to a group, not a person</h2>
+</div>
+<div class="row" style="gap:16px; align-items:center">
+<p class="node grow in" style="--i:0"><b>helpdesk</b><br>a user</p>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow blue in" style="--i:1"><b>Support Team</b><br>role-assignable, assigned</p>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow fill in" style="--i:2"><b>Helpdesk Administrator</b><br>Active on the group</p>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:3"><b>Reset Beth’s password</b></p>
+</div>
+<div class="row">
+<div class="card blue"><p class="tb">helpdesk is a member</p><p class="t"><span class="yes">Reset works.</span> The role comes through the group.</p></div>
+<div class="card"><p class="tb">helpdesk is removed</p><p class="t"><span class="no">Reset fails</span> — after propagation and a new sign-in.</p></div>
+</div>
+<div class="card orange" style="flex:0"><p class="t"><b>Whoever controls the members controls the role.</b> That’s why only Global Admin, Privileged Role Admin or the group owner can change membership, and why the flag must be set when the group is created.</p></div>
+<div class="foot"><span class="lab">Lab 12 — give a group an admin role</span><span class="pg"></span></div>
+<aside>Role-assignable groups need Entra ID P1. No nested groups and no dynamic membership. A normal group can't be converted afterwards, so create a new one with the flag on.</aside>
+</section>

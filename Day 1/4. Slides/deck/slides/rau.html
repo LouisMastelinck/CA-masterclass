@@ -1,0 +1,19 @@
+<section id="rau" class="alt">
+<div class="head">
+<p class="eyebrow">AU vs restricted management AU</p>
+<h2>A normal AU delegates. A restricted AU protects.</h2>
+</div>
+<table style="font-size:24px">
+<tr><th style="width:26%"></th><th style="width:34%">Administrative unit</th><th>Restricted management AU</th></tr>
+<tr><td>Purpose</td><td>Give an admin a slice of the tenant</td><td>Keep tenant-wide admins out of a slice</td></tr>
+<tr><td>Global Admin, tenant-wide</td><td>Still edits members as usual</td><td>Can’t edit members’ properties</td></tr>
+<tr><td>Who edits members</td><td>Tenant roles + roles scoped to the AU</td><td>Only roles scoped to this AU</td></tr>
+<tr><td>Global Admin’s way back</td><td>Not needed</td><td>Assign themselves a role on the AU — audited</td></tr>
+<tr><td>Turn it on</td><td>Any time</td><td>Only when creating the AU; can’t change later</td></tr>
+<tr><td>Members</td><td>Users, devices, any group type</td><td>Users, devices, security groups</td></tr>
+<tr><td>Governance on members</td><td>PIM, access packages, reviews work</td><td>Not supported: PIM, entitlement, reviews</td></tr>
+</table>
+<p class="t"><b>Lab 10 — Emma:</b> Global Admin edits her before protection, is blocked after, and approver with a role on <b>Executive Support</b> succeeds.</p>
+<div class="foot"><span class="lab">Labs 8–10: keep PIM accounts out of Executive Support</span><span class="pg"></span></div>
+<aside>Restricted management AUs protect sensitive accounts, such as executives, from helpdesk or even Global Administrators. Global Administrators and Privileged Role Administrators can still manage the AU itself: add or remove members and assign roles scoped to it, including to themselves. That is logged in the audit log. Source: Microsoft Learn, Restricted management administrative units.</aside>
+</section>

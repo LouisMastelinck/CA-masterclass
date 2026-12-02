@@ -1,0 +1,25 @@
+<section id="consent" class="alt" style="gap:28px">
+<div class="head">
+<p class="eyebrow">Consent</p>
+<h2>Consent says who approved the access</h2>
+</div>
+<div class="row">
+<div class="card in" style="--i:0">
+<h3>User consent</h3>
+<p class="t">A user approves for <b>themselves only</b>. Delegated permissions that don’t need an admin, and only if tenant settings allow it.</p>
+</div>
+<div class="card blue in" style="--i:1">
+<h3>Admin consent</h3>
+<p class="t">An admin approves for <b>the whole tenant</b>. Required for application permissions and high-impact delegated ones.</p>
+</div>
+</div>
+<p class="tb">User consent settings — pick one:</p>
+<div class="row" style="gap:20px">
+<div class="card muted"><p class="tb">Do not allow</p><p class="t">Every new app needs an admin.</p></div>
+<div class="card blue"><p class="tb">Verified publishers, selected permissions</p><p class="t">Low-impact permissions only. Microsoft’s recommendation.</p></div>
+<div class="card muted"><p class="tb">Allow for all apps</p><p class="t">Legacy, most open.</p></div>
+</div>
+<p class="t">Add the <b>admin consent workflow</b> so blocked users can request approval. Changing settings doesn’t revoke existing grants.</p>
+<div class="foot"><span class="lab">Labs 3–4, 7</span><span class="pg"></span></div>
+<aside>Consent phishing is the reason this matters: a user can be tricked into granting a malicious app access to their mail. Restricting user consent plus the admin consent workflow is the balanced setup. Existing grants stay until you revoke them, which is exactly what lab 7 does for Mail Reader. Source: Microsoft Learn, Configure how users consent to applications.</aside>
+</section>

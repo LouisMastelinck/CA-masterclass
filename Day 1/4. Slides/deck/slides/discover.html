@@ -1,0 +1,19 @@
+<section id="discover" class="alt">
+<div class="head">
+<p class="eyebrow">Before you restrict</p>
+<h2>Find out what apps really use</h2>
+</div>
+<div class="row" style="gap:40px">
+<div class="col tight" style="width:620px; gap:16px">
+<div class="card in" style="--i:0; flex:0"><p class="chip blue">1. Inventory</p><p class="t">List apps and their granted permissions. Flag application Mail, Calendars, Contacts.</p></div>
+<div class="card in" style="--i:1; flex:0"><p class="chip blue">2. Log</p><p class="t">Send <b>MicrosoftGraphActivityLogs</b> to Log Analytics. Off by default.</p></div>
+<div class="card in" style="--i:2; flex:0"><p class="chip blue">3. Query</p><p class="t">Which apps send mail, and from which mailboxes?</p></div>
+</div>
+<div class="col grow" style="gap:20px">
+<p class="code in" style="--i:3">MicrosoftGraphActivityLogs<br>| where TimeGenerated &gt; ago(30d)<br>| where Roles has "Mail.Send"<br>| where RequestUri has "/sendMail"<br>| extend Sender =<br>&#160;&#160;tostring(split(RequestUri, "/")[-2])<br>| summarize Calls = count()<br>&#160;&#160;by AppId, Sender</p>
+<p class="t"><b>Caveats:</b> logs show only apps active in the window, and only an AppId — look up the name in Entra.</p>
+</div>
+</div>
+<div class="foot"><span class="lab">Inspired by appgovscore.com: “Restrict Microsoft Graph API access to mailboxes”</span><span class="pg"></span></div>
+<aside>The result of the query is your scope: the mailboxes that app really needs. Restrict to that list and nothing breaks. A dormant app won't show up in 30 days of logs, so combine the log with the inventory.</aside>
+</section>

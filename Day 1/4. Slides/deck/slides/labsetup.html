@@ -1,0 +1,38 @@
+<section id="labsetup">
+<div class="head">
+<p class="eyebrow">Before lab 1</p>
+<h2>Fill your lab tenant from Cloud Shell</h2>
+</div>
+<div class="row tight" style="gap:24px">
+<div class="card">
+<p class="chip line">1</p>
+<p class="tb">Open Cloud Shell</p>
+<p class="t">Sign in to portal.azure.com as your lab admin. Open Cloud Shell in the top bar, choose <b>PowerShell</b>, then <b>No storage account required</b>.</p>
+</div>
+<div class="card">
+<p class="chip line">2</p>
+<p class="tb">Upload the script</p>
+<p class="t"><b>Manage files → Upload</b>, then pick <span class="mono">create-lab-population.ps1</span> from the course files. It lands in your home folder.</p>
+</div>
+<div class="card">
+<p class="chip line">3</p>
+<p class="tb">Run it</p>
+<p class="t">Type the command below. Check that the tenant it prints is your lab tenant.</p>
+</div>
+<div class="card blue">
+<p class="chip blue">4</p>
+<p class="tb">Choose a password</p>
+<p class="t">One starting password for all 20 users. At least 8 characters, mixed. Write it down: users must change it at first sign-in.</p>
+</div>
+</div>
+<div class="row" style="gap:24px; align-items:flex-start">
+<p class="code grow">PS /home/admin&gt; ./create-lab-population.ps1<br>Signed in to tenant 1a2b… as admin@yourlab.onmicrosoft.com<br>Initial password for all lab users: ********</p>
+<div class="card orange" style="flex:0 0 520px">
+<p class="tb">No Azure subscription?</p>
+<p class="t">Cloud Shell needs one. Run the script locally with PowerShell 7 and Azure CLI, after:<br><span class="mono" style="white-space:nowrap">az login --allow-no-subscriptions</span></p>
+</div>
+</div>
+<p class="t"><b>You get</b> 20 users with job title, department and office, and 10 security groups. IT Helpdesk sits inside IT Team, and every team sits inside All Employees. Larry Dawson (Legal) is in no group on purpose. Safe to run again: it skips what already exists.</p>
+<div class="foot"><span class="lab">Setup: create-lab-population.ps1</span><span class="pg"></span></div>
+<aside>Do this before lab 1, in the training tenant only. Cloud Shell is already signed in as the portal user and has PowerShell 7 and the Azure CLI, so there is nothing to install. Choose PowerShell, not Bash: the script is PowerShell. An ephemeral session needs no storage account, but files disappear when the session ends, and an idle session times out after 20 minutes. Cloud Shell asks for a subscription when it starts; a tenant with only a Microsoft 365 trial may have none, so those attendees run the script locally with PowerShell 7 and the Azure CLI after az login --allow-no-subscriptions. The script prompts once for the starting password, hidden as you type. It must meet the tenant password policy. Every user has to change it at first sign-in. If the script stops halfway, run it again: it reuses users and groups that already exist.</aside>
+</section>

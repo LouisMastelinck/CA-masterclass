@@ -1,0 +1,18 @@
+<section id="defaults">
+<div class="head">
+<p class="eyebrow">Default user permissions</p>
+<h2>Out of the box, a member can create a lot</h2>
+</div>
+<table>
+<tr><th style="width:36%">Action as Alex (no admin role)</th><th style="width:16%">Default</th><th>Setting that controls it</th></tr>
+<tr><td>Register an application</td><td class="yes">Allowed</td><td>Users can register applications</td></tr>
+<tr><td>Create a security group</td><td class="yes">Allowed</td><td>Users can create security groups</td></tr>
+<tr><td>Create a Microsoft 365 group</td><td class="yes">Allowed</td><td>A separate setting: Users can create Microsoft 365 groups</td></tr>
+<tr><td>Invite a guest</td><td class="yes">Allowed</td><td>Guest invite restrictions (External collaboration settings)</td></tr>
+<tr><td>Create a new tenant</td><td class="yes">Allowed</td><td>Restrict non-admin users from creating tenants</td></tr>
+<tr><td>Read a colleague’s profile</td><td class="yes">Allowed</td><td>Member default — none of the settings above change it</td></tr>
+</table>
+<p class="t"><b>Trap:</b> “Restrict access to Microsoft Entra admin center” only hides the portal. Graph and PowerShell still work — it removes no permission.</p>
+<div class="foot"><span class="lab">Lab 1 — try the defaults, block them, retry</span><span class="pg"></span></div>
+<aside>This is the before column of exercise 1. Ask learners to predict which of these rows will change after the admin blocks app registration, security group creation and guest invitations. The profile lookup stays: it is a basic member permission. Maester checks such as CISA.MS.AAD.5.1 and MT.1069 are prompts to review, not universal answers. Source: Microsoft Learn, default user permissions.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="membership">
+<div class="head">
+<p class="eyebrow">Groups</p>
+<h2>How members get in: three kinds of group</h2>
+</div>
+<div class="row">
+<div class="card in" style="--i:0">
+<p class="chip line">Assigned</p>
+<h3>Someone adds them</h3>
+<p class="t">An owner or admin adds and removes members by hand.</p>
+<p class="t"><b>Lab:</b> Finance Access, Support Team.</p>
+</div>
+<div class="card in" style="--i:1">
+<p class="chip line">Dynamic</p>
+<h3>A rule adds them</h3>
+<p class="code">user.department -eq "Finance"</p>
+<p class="t">Members join and leave as attributes change. Users or devices, not both. Needs Entra ID P1.</p>
+</div>
+<div class="card blue in" style="--i:2">
+<p class="chip blue">Role-assignable</p>
+<h3>Can hold an admin role</h3>
+<p class="t">Switch on <b>at creation</b> — you can’t convert later. No dynamic rules, no nested groups.</p>
+<p class="t"><b>Lab:</b> Support Team (11–12).</p>
+</div>
+</div>
+<p class="t">Why so strict? Whoever can change a role-assignable group’s members can hand out its admin role.</p>
+<div class="foot"><span class="lab">Labs 9, 12, 13, 16</span><span class="pg"></span></div>
+<aside>Role-assignable groups: isAssignableToRole is set at creation and can't be changed. Membership can be managed by Global Administrator, Privileged Role Administrator or the group owner. That is why the lab warns: no nested groups or dynamic membership for Support Team. Source: Microsoft Learn, Use Microsoft Entra groups to manage role assignments.</aside>
+</section>

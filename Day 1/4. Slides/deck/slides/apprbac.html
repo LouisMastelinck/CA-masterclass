@@ -1,0 +1,23 @@
+<section id="apprbac">
+<div class="head">
+<p class="eyebrow">Exchange application RBAC</p>
+<h2>Scope the app to a set of mailboxes</h2>
+</div>
+<div class="row" style="gap:16px; align-items:center">
+<p class="node grow in" style="--i:0"><b>Service principal</b><br>no Graph grant needed</p>
+<x-connector style="width:48px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:1"><b>Exchange pointer</b><br>New-ServicePrincipal</p>
+<x-connector style="width:48px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow in" style="--i:2"><b>Role</b><br>Application Mail.Read</p>
+<x-connector style="width:48px; color:#5A2CC0; border-width:4px"></x-connector>
+<p class="node grow blue in" style="--i:3"><b>Scope</b><br>AU “App Mailboxes”</p>
+</div>
+<p class="code">New-ServicePrincipal -AppId &lt;appId&gt; -ObjectId &lt;spObjectId&gt; -DisplayName "Mail Reader"<br>New-ManagementRoleAssignment -Name "MailReader-Read" -App &lt;appId&gt;<br>&#160;&#160;-Role "Application Mail.Read" -RecipientAdministrativeUnitScope &lt;auId&gt;<br>Test-ServicePrincipalAuthorization -Identity &lt;appId&gt; -Resource beth@…</p>
+<div class="row">
+<div class="card blue"><p class="tb">Alex — inside the AU</p><p class="t">InScope <b>True</b></p></div>
+<div class="card orange"><p class="tb">Beth — outside the AU</p><p class="t">InScope <b>False</b></p></div>
+<div class="card muted" style="flex:2"><p class="t"><b>Timing:</b> Exchange caches app permissions for 30 minutes to 2 hours. The test cmdlet skips the cache; real Graph calls don’t. A new token doesn’t clear it.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 6 — AU-scoped RBAC role</span><span class="pg"></span></div>
+<aside>Exchange application RBAC replaces Application Access Policies. The AU here selects mailboxes for an app; in labs 8 to 9 an AU selects directory objects for a human admin. Same container, two different uses. Test-ServicePrincipalAuthorization checks Exchange RBAC only; it excludes Entra grants. Source: Microsoft Learn, Role Based Access Control for Applications in Exchange Online.</aside>
+</section>

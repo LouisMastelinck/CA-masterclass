@@ -1,0 +1,20 @@
+<section id="appthreat" class="dark">
+<div class="head">
+<p class="eyebrow">Why limit app permissions</p>
+<h2>One consent. Every mailbox.</h2>
+</div>
+<div class="row" style="gap:48px; align-items:center">
+<div class="col" style="width:640px; gap:16px">
+<p class="code in" style="--i:0; font-size:28px; background:#261A47">Mail.Send (Application)</p>
+<p style="font-family:'Space Grotesk',Arial,sans-serif; font-size:56px; font-weight:600; line-height:1.1; color:#FF7AA8">“Send mail as any user”</p>
+<p class="t">That is Microsoft’s own description of the permission. The Entra portal has no field to say <i>which</i> users.</p>
+</div>
+<div class="col grow" style="gap:20px">
+<div class="card in" style="--i:1"><p class="tb" style="color:#FFFFFF">Impersonation</p><p class="t">A leaked secret lets an attacker send as the CEO, from your own domain.</p></div>
+<div class="card in" style="--i:2"><p class="tb" style="color:#FFFFFF">Bulk reading</p><p class="t">Application Mail.Read reads every mailbox, with no user to stop it.</p></div>
+<div class="card in" style="--i:3"><p class="tb" style="color:#FFFFFF">It has happened</p><p class="t">Midnight Blizzard (2024) abused an OAuth app with broad Exchange access to reach corporate mailboxes.</p></div>
+</div>
+</div>
+<div class="foot"><span class="lab">Labs 5–7: inspired by appgovscore.com: “Restrict Microsoft Graph API access to mailboxes”</span><span class="pg"></span></div>
+<aside>Set up the problem before the fix. Application permissions to mail, calendars, contacts and mailbox settings apply to all mailboxes by default. Least privilege for apps means limiting which mailboxes, not only which actions.</aside>
+</section>

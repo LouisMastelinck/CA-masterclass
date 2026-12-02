@@ -1,0 +1,37 @@
+<section id="permtypes" class="alt">
+<div class="head">
+<p class="eyebrow">Permission types</p>
+<h2>The permission type says who the app acts as</h2>
+</div>
+<div class="row">
+<div class="card blue in" style="--i:0; gap:22px">
+<p class="chip blue">Delegated</p>
+<h3>The app acts as the signed-in user</h3>
+<div class="row" style="gap:12px; align-items:center">
+<p class="node grow">Alex signs in</p>
+<x-connector style="width:48px; color:#5A2CC0; border-width:3px"></x-connector>
+<p class="node grow">Graph Explorer</p>
+<x-connector style="width:48px; color:#5A2CC0; border-width:3px"></x-connector>
+<p class="node grow blue">Alex’s mailbox</p>
+</div>
+<p class="t">Token claim <span class="mono">scp</span>. A user may consent for themselves; an admin can consent for everyone.</p>
+<p class="tb">Lab 3: reads Alex’s mail, not Beth’s.</p>
+</div>
+<div class="card orange in" style="--i:1; gap:22px">
+<p class="chip orange">Application</p>
+<h3>The app acts as itself</h3>
+<div class="row" style="gap:12px; align-items:center">
+<p class="node grow">Secret or certificate</p>
+<x-connector style="width:48px; color:#C40C55; border-width:3px"></x-connector>
+<p class="node grow">Mail Reader</p>
+<x-connector style="width:48px; color:#C40C55; border-width:3px"></x-connector>
+<p class="node grow orange">Every mailbox</p>
+</div>
+<p class="t">Token claim <span class="mono">roles</span>. Only an admin can consent, and it applies tenant-wide.</p>
+<p class="tb">Lab 5: reads both mailboxes, nobody signed in.</p>
+</div>
+</div>
+<p class="t">Same name, different power: delegated <span class="mono">Mail.Read</span> and application <span class="mono">Mail.Read</span> are two separate permissions.</p>
+<div class="foot"><span class="lab">Labs 3–5</span><span class="pg"></span></div>
+<aside>Ask: which one would a malicious app prefer? Application permissions don't need a user and aren't limited by one. Source: Microsoft Learn, Overview of permissions and consent.</aside>
+</section>

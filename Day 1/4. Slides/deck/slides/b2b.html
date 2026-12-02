@@ -1,0 +1,20 @@
+<section id="b2b" class="alt">
+<div class="head">
+<p class="eyebrow">Partner access: B2B</p>
+<h2>Four gates between Sam and your data</h2>
+</div>
+<div class="row tight" style="gap:12px; align-items:stretch">
+<div class="card muted in" style="--i:0"><p class="chip line">Partner</p><p class="tb">Sam’s home account</p><p class="t" style="font-size:24px">Their outbound settings must let Sam out.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:1"><p class="chip blue">1</p><p class="tb">Cross-tenant access</p><p class="t" style="font-size:24px">Your inbound B2B: may this tenant’s users sign in to your apps?</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:2"><p class="chip blue">2</p><p class="tb">Trust settings</p><p class="t" style="font-size:24px">Accept their MFA or compliant device claims?</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:3"><p class="chip blue">3</p><p class="tb">Connected organization</p><p class="t" style="font-size:24px">The partner, as entitlement management knows it.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card blue in" style="--i:4"><p class="chip blue">4</p><p class="tb">Access package</p><p class="t" style="font-size:24px">Partner Reader: what Sam gets, and the rules for getting it.</p></div>
+</div>
+<div class="card orange" style="flex:0"><p class="t"><b>Trust isn’t a requirement.</b> Accepting a partner’s MFA claim lets Sam skip re-registering here — it doesn’t force MFA. Conditional Access does that.</p></div>
+<div class="foot"><span class="lab">Lab 14 — two tenants, one package</span><span class="pg"></span></div>
+<aside>Sam stays in their own tenant and signs in with their own work account. Your tenant represents Sam as a B2B guest. Inbound settings in the host and outbound settings in the partner tenant must both allow B2B collaboration. Source: Microsoft Learn, Cross-tenant access settings for B2B collaboration; Govern access for external users in entitlement management.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="who">
+<div class="head">
+<p class="eyebrow">Identities</p>
+<h2>Every account answers two separate questions</h2>
+</div>
+<div style="display:grid; grid-template-columns:300px 1fr 1fr; gap:20px">
+<p></p>
+<div class="col" style="gap:4px"><p class="tb">Member</p><p class="t">Member-level default permissions</p></div>
+<div class="col" style="gap:4px"><p class="tb">Guest</p><p class="t">Restricted default permissions</p></div>
+<div class="col" style="gap:4px; justify-content:center"><p class="tb">Internal</p><p class="t">Signs in with an account of this tenant</p></div>
+<div class="card blue in" style="--i:0"><h3>Internal member</h3><p class="t">Your employee. Example: Alex, Beth, helpdesk.</p></div>
+<div class="card muted in" style="--i:1"><h3>Internal guest</h3><p class="t">Legacy: a local account made for a partner. Better: convert to B2B.</p></div>
+<div class="col" style="gap:4px; justify-content:center"><p class="tb">External</p><p class="t">Signs in at their own tenant or provider</p></div>
+<div class="card muted in" style="--i:2"><h3>External member</h3><p class="t">A colleague from a sister tenant in a multitenant organization.</p></div>
+<div class="card orange in" style="--i:3"><h3>External guest</h3><p class="t">The classic B2B partner. Example: Sam in lab 14.</p></div>
+</div>
+<p class="t"><b>UserType</b> (Member/Guest) sets default permissions only — not how someone signs in, and not their roles. A B2B guest’s UPN looks like <span class="mono">sam_partner.com#EXT#@yourtenant…</span></p>
+<div class="foot"><span class="lab">Used in: Lab 1 (invite a guest), Lab 14 (partner access)</span><span class="pg"></span></div>
+<aside>Two independent axes. Internal versus external is about where authentication happens. Member versus guest is the UserType property, which drives default directory permissions. The two highlighted cells are what you will see 95% of the time. Source: Microsoft Learn, B2B collaboration user properties.</aside>
+</section>

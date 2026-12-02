@@ -1,0 +1,20 @@
+<section id="consentlink" style="gap:28px">
+<div class="head">
+<p class="eyebrow">Admin consent URL</p>
+<h2>Anatomy of a consent link</h2>
+</div>
+<div style="display:grid; grid-template-columns:940px 1fr; gap:20px 40px; align-items:center">
+<p class="code in" style="--i:0">https://login.microsoftonline.com/<br><b>organizations</b>/v2.0/adminconsent</p>
+<p class="t"><b>Whose tenant</b>: the admin who signs in. A tenant ID here limits the link to one tenant.</p>
+<p class="code in" style="--i:1">?client_id=<b>{client-id}</b></p>
+<p class="t"><b>Which app</b>: the publisher’s client ID, the same in every tenant.</p>
+<p class="code in" style="--i:2">&amp;scope=https://graph.microsoft.com/<b>User.Read</b></p>
+<p class="t"><b>Which permissions</b>. They must already be on the registration.</p>
+<p class="code in" style="--i:3">&amp;redirect_uri=http://localhost/consent</p>
+<p class="t"><b>Where the browser returns</b>. Must match a registered redirect URI.</p>
+</div>
+<p class="t">The real link URL-encodes both addresses. Nothing runs on localhost: read <span class="mono">admin_consent=True&amp;tenant=</span> in the address bar.</p>
+<div class="card blue" style="flex:0"><p class="tb">Result: Enterprise app → Permissions → Admin consent lists User.Read — still a <u>Delegated</u> permission, now approved for every user.</p></div>
+<div class="foot"><span class="lab">Lab 4 — swap consent links with your partner</span><span class="pg"></span></div>
+<aside>This link is how a vendor asks a customer admin for consent. With organizations in the path, the link works for any work or school tenant and the grant lands in the tenant of the admin who signs in; the redirect returns that tenant's ID. The app must be registered as multitenant, or a user from another tenant gets AADSTS50020. The admin's approval changes who approved, not the permission type. Source: Microsoft Learn, Admin consent on the Microsoft identity platform.</aside>
+</section>

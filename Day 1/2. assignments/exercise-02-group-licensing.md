@@ -1,0 +1,39 @@
+# Exercise 2 Let the group hand out licenses
+
+Use the users and groups that `create-lab-population.ps1` created. None of the lab users start with a license, and neither do `alex` and `beth`. Group-based licensing needs Entra ID P1 for every user who receives a license through a group.
+
+## Part A License the mailbox users
+
+Exercises 3 to 7 read Alex's and Beth's mailboxes, so their licenses come first.
+
+Your task is to:
+- Create a security group `Mailbox Users` with `alex` and `beth` as members.
+- Assign a license that includes Exchange Online, for example **Microsoft 365 E5**, to `Mailbox Users`.
+- Confirm both users show the license, and note where the portal says it comes from. Mailbox provisioning continues in the background while you do part B.
+
+## Part B Groups and license paths
+
+Pick a license with at least five free seats, for example **Microsoft Entra ID P2**.
+
+Your task is to:
+- Check Fiona Carter's licenses before you change anything.
+- Assign your chosen license to `Finance Team`. After processing, check Fiona again and note where the portal says her license comes from.
+- Remove Frank Mitchell from `Finance Team` and watch what happens to his license.
+- Assign the same license to `All Employees`. Predict who gets licensed before you open the group.
+- Assign the same license to Fiona **directly** as well. Then remove the license assignment from `Finance Team` and compare Fiona with Freya Bennett.
+
+| | Your prediction | Result |
+|---|---|---|
+| Fiona after the `Finance Team` assignment | ______ | ______ |
+| Frank after leaving `Finance Team` | ______ | ______ |
+| Users licensed through `All Employees` | ______ | ______ |
+| Fiona and Freya after the group license is removed | ______ | ______ |
+
+1. Nobody got a license from `All Employees`, even though every department team is a member of it. Why?
+2. The portal refuses a **direct** license for a user without a usage location, yet a **group** assignment still works for that user. What happens instead, and why does the lab script set `usageLocation` anyway?
+3. While Fiona held the same license directly and through `Finance Team`, how many seats did she use?
+4. HR wants every new hire licensed on day one without tickets. Exercise 16 builds groups whose members come from a rule on user attributes. Sketch how you would combine the two.
+
+Re-add Frank to `Finance Team`, remove every license assignment from part B, and check that no lab user keeps a license when you've finished. Keep the `Mailbox Users` assignment from part A: the next exercises need those mailboxes. Before you start exercise 3, send a test message to Alex's and Beth's mailboxes and confirm each user can open their own.
+
+[Solution](<../3. solutions/exercise-02-group-licensing-solution.md>)

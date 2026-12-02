@@ -1,0 +1,33 @@
+<section id="objects">
+<div class="head">
+<p class="eyebrow">Apps</p>
+<h2>One app, two objects</h2>
+</div>
+<!-- A 0,60,600,400  B 1024,0,640,250  C 1024,270,640,250 -->
+<div style="position:relative; width:1664px; height:520px">
+<div class="card blue" style="position:absolute; left:0; top:60px; width:600px; height:400px; box-sizing:border-box">
+<p class="chip blue">App registration</p>
+<h3>The blueprint</h3>
+<p class="t">Application object, kept in the app’s home tenant. Name, redirect URIs, secrets and certificates, the API permissions it <i>requests</i>.</p>
+</div>
+<div class="card orange" style="position:absolute; left:1024px; top:0; width:640px; height:250px; box-sizing:border-box">
+<p class="chip orange">Enterprise application</p>
+<h3>Its account in your tenant</h3>
+<p class="t">Service principal: assigned users, <i>granted</i> consent, sign-in logs.</p>
+</div>
+<div class="card muted" style="position:absolute; left:1024px; top:270px; width:640px; height:250px; box-sizing:border-box">
+<p class="chip line">Multitenant apps only</p>
+<h3>Another tenant’s copy</h3>
+<p class="t">One service principal per tenant that consents to the app.</p>
+</div>
+<x-connector x1="600" y1="220" x2="1024" y2="125" route="elbow" style="color:#5A2CC0; border-width:4px"></x-connector>
+<x-connector x1="600" y1="300" x2="1024" y2="395" route="elbow" style="color:#8C88A0; border-width:4px; border-style:dashed"></x-connector>
+</div>
+<div class="row" style="align-items:center">
+<p class="chip">Same Application (client) ID on both</p>
+<p class="chip">Different Object IDs</p>
+<p class="t">Lab 4: your partner’s app arrives as another tenant’s copy.</p>
+</div>
+<div class="foot"><span class="lab">Labs 4–7</span><span class="pg"></span></div>
+<aside>Registration is what the developer defines. The service principal is what the tenant controls and what gets permissions. Exchange application RBAC in lab 6 binds to the service principal, not the registration. Source: Microsoft Learn, Application and service principal objects.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="aapvsrbac">
+<div class="head">
+<p class="eyebrow">Two ways to limit mailbox access</p>
+<h2>A policy narrows a grant. An RBAC role is a grant.</h2>
+</div>
+<table style="font-size:24px">
+<tr><th style="width:20%"></th><th style="width:38%">Application Access Policy (legacy)</th><th>RBAC for Applications</th></tr>
+<tr><td>How it works</td><td>Filters the app’s Entra permission</td><td>Its own permission, with a scope</td></tr>
+<tr><td>Entra grant</td><td>Required — Mail.Send stays on the app</td><td>Not needed — remove it</td></tr>
+<tr><td>Scope</td><td>Mail-enabled security group</td><td>Administrative unit or management scope</td></tr>
+<tr><td>Create</td><td>New-ApplicationAccessPolicy</td><td>New-ManagementRoleAssignment</td></tr>
+<tr><td>Test</td><td>Test-ApplicationAccessPolicy</td><td>Test-ServicePrincipalAuthorization</td></tr>
+<tr><td>Status</td><td>Replaced — don’t build new ones</td><td>Microsoft’s way forward</td></tr>
+</table>
+<div class="card orange" style="flex:0"><p class="t"><b>The trap when migrating:</b> keep the Entra grant “because the policy needed it”, add an RBAC role, and the app is tenant-wide again. Remove the grant — that is lab 7.</p></div>
+<div class="foot"><span class="lab">Labs 6–7: appgovscore.com: 2024 policy post → 2026 RBAC post</span><span class="pg"></span></div>
+<aside>Microsoft Learn: Application Access Policies constrain only the permissions assigned in Microsoft Entra ID. RBAC for Applications is an alternate expression of authorization with its own resource scope, and permission consents are additive. Both cover mail, calendars, contacts and mailbox settings; RBAC adds roles for folders, items and full access. New configurations should use RBAC for Applications.</aside>
+</section>

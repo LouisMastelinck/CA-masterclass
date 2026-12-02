@@ -1,0 +1,22 @@
+<section id="apponly" class="alt">
+<div class="head">
+<p class="eyebrow">App-only access</p>
+<h2>Client credentials: no user anywhere in the flow</h2>
+</div>
+<div class="row" style="gap:16px; align-items:center">
+<div class="card in" style="--i:0"><p class="chip line">1</p><p class="tb">Mail Reader asks for a token</p><p class="t">Client ID + secret, scope <span class="mono">…/.default</span></p></div>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:1"><p class="chip line">2</p><p class="tb">Entra issues an app token</p><p class="t">Claim <span class="mono">roles: Mail.Read</span>, no user</p></div>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:2"><p class="chip line">3</p><p class="tb">The app calls Graph</p><p class="t">Reads Beth’s mail via <span class="mono">/users/beth</span></p></div>
+<x-connector style="width:56px; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card orange in" style="--i:3"><p class="chip orange">4</p><p class="tb">Exchange checks the app</p><p class="t">Tenant-wide grant → 200 for any mailbox</p></div>
+</div>
+<div class="row">
+<div class="card muted"><p class="t"><b>No user to limit it.</b> Application permissions aren’t capped by anyone’s own access.</p></div>
+<div class="card muted"><p class="t"><b>Graph Explorer can’t test this.</b> It always signs you in, so it’s always delegated.</p></div>
+<div class="card muted"><p class="t"><b>Guard the secret.</b> Short-lived in the lab; prefer certificates in production.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 5 — Mail Reader with application Mail.Read</span><span class="pg"></span></div>
+<aside>This is the OAuth 2.0 client credentials grant. The app proves its own identity with a secret or certificate and gets a token that represents the app. Delete the test secret at the end of lab 7. Source: Microsoft Learn, Client credentials flow.</aside>
+</section>

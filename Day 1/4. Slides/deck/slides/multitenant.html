@@ -1,0 +1,47 @@
+<section id="multitenant" class="alt">
+<div class="head">
+<p class="eyebrow">Multitenant apps</p>
+<h2>One app, two tenants</h2>
+</div>
+<!-- tenants: L 0..700, R 964..1664, h 580. nodes inset 50px -->
+<div style="position:relative; width:1664px; height:540px">
+<div style="position:absolute; left:0; top:0; width:700px; height:540px; box-sizing:border-box; background:#FFFFFF; border:4px solid #5A2CC0; border-radius:28px"></div>
+<div style="position:absolute; left:964px; top:0; width:700px; height:540px; box-sizing:border-box; background:#FFFFFF; border:4px solid #C40C55; border-radius:28px"></div>
+<p class="tb" style="position:absolute; left:50px; top:24px; width:600px; font-size:30px; color:#5A2CC0">Home tenant <span style="font-weight:400">· your partner, the publisher</span></p>
+<p class="tb" style="position:absolute; left:1014px; top:24px; width:600px; font-size:30px; color:#C40C55">Consenting tenant <span style="font-weight:400">· you</span></p>
+
+<div class="node fill" style="position:absolute; left:50px; top:100px; width:600px; height:150px; box-sizing:border-box">
+<p style="font-weight:700">App registration</p>
+<p style="font-size:24px">client ID 2222 · object ID aaaa<br>secrets, redirect URI, requests User.Read</p>
+</div>
+<div class="node blue" style="position:absolute; left:50px; top:360px; width:600px; height:150px; box-sizing:border-box">
+<p style="font-weight:700">Enterprise app (service principal)</p>
+<p style="font-size:24px">client ID 2222 · object ID bbbb<br>granted: User.Read, by you as publisher</p>
+</div>
+
+<div class="node" style="position:absolute; left:1014px; top:100px; width:280px; height:150px; box-sizing:border-box">
+<p style="font-weight:700">Your lab admin</p>
+<p style="font-size:24px">opens the link, Accept</p>
+</div>
+<div style="position:absolute; left:1334px; top:100px; width:280px; height:150px; box-sizing:border-box; padding:20px 24px; border:3px dashed #CFCBDC; border-radius:6px">
+<p style="font-size:24px; color:#4D4766"><b>No app registration</b><br>it never leaves home</p>
+</div>
+<div class="node orange" style="position:absolute; left:1014px; top:360px; width:600px; height:150px; box-sizing:border-box">
+<p style="font-weight:700">Enterprise app (service principal)</p>
+<p style="font-size:24px">client ID <b>2222</b> · object ID <b>cccc</b><br>granted: User.Read, Delegated</p>
+</div>
+
+<x-connector x1="350" y1="250" x2="350" y2="360" style="color:#5A2CC0; border-width:4px"></x-connector>
+<p class="t" style="position:absolute; left:370px; top:282px; width:260px; font-size:24px">registering creates</p>
+
+<x-connector x1="650" y1="175" x2="1014" y2="435" route="elbow" style="color:#5A2CC0; border-width:4px; border-style:dashed"></x-connector>
+<p class="t" style="position:absolute; left:712px; top:110px; width:240px; text-align:center; font-size:24px; font-weight:700; color:#5A2CC0">consent link</p>
+<p class="t" style="position:absolute; left:712px; top:450px; width:240px; text-align:center; font-size:24px">creates a copy here</p>
+
+<x-connector x1="1154" y1="250" x2="1154" y2="360" style="color:#C40C55; border-width:4px"></x-connector>
+<p class="t" style="position:absolute; left:1174px; top:282px; width:300px; font-size:24px">grants User.Read</p>
+</div>
+<p class="t"><b>Same client ID in every tenant, a new object ID in each.</b> The publisher owns the registration, you own the grant.</p>
+<div class="foot"><span class="lab">Lab 4 — consent to your partner’s app</span><span class="pg"></span></div>
+<aside>Walk through it left to right. The publisher registers a multitenant app in their home tenant. That creates the application object and, in the same tenant, a first service principal. The publisher sends a consent link. An admin in another tenant signs in and accepts. Entra then creates a service principal in that tenant only, with the same application (client) ID and a new object ID, and records the grant there. The registration never leaves the home tenant: the consenting admin can't see its secrets or change its redirect URIs, and the publisher can change both later without asking. New permissions need a new consent. Deleting the enterprise app removes the service principal and its grants from your tenant. In lab 4 every learner plays both sides: publisher of their own app, consenting admin for their partner's. Source: Microsoft Learn, Application and service principal objects in Microsoft Entra ID.</aside>
+</section>

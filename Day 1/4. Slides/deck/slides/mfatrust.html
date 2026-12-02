@@ -1,0 +1,29 @@
+<section id="mfatrust">
+<div class="head">
+<p class="eyebrow">Partner access: trust settings</p>
+<h2>Trust decides where Sam does MFA, not whether</h2>
+</div>
+<div class="row" style="gap:24px">
+<div class="card muted in" style="--i:0">
+<p class="chip line">No MFA policy for guests</p>
+<h3>Trust does nothing</h3>
+<p class="t">Nothing asks for MFA, so there is no claim to check. Sam signs in with a password.</p>
+</div>
+<div class="card in" style="--i:1">
+<p class="chip line">Policy on, trust off</p>
+<h3>MFA in <i>your</i> tenant</h3>
+<p class="t">Sam registers a second set of MFA methods with you and is challenged by your tenant.</p>
+</div>
+<div class="card blue in" style="--i:2">
+<p class="chip blue">Policy on, trust on</p>
+<h3>MFA at home</h3>
+<p class="t">You accept the MFA claim from Sam’s tenant. No claim yet? The challenge happens in Sam’s home tenant.</p>
+</div>
+</div>
+<div class="row">
+<div class="card orange"><p class="tb">Device trust</p><p class="t">You can’t manage a partner’s laptop. Without <b>Trust compliant devices</b>, a guest can never pass “require compliant device”. Trust only partners whose device policies you trust.</p></div>
+<div class="card"><p class="tb">B2B direct connect</p><p class="t">For Teams shared channels, MFA trust is <b>mandatory</b> if your policy requires MFA. Without it, the user is blocked.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 14 part B — trust off, then on</span><span class="pg"></span></div>
+<aside>Microsoft Learn: when you trust MFA, your MFA policies still apply to external users; users who already completed MFA in their home tenant don't have to do it again. Without trust, B2B collaboration users get an MFA challenge from the resource tenant. Trust settings are per partner or in the defaults, under External Identities, Cross-tenant access settings, Inbound access, Trust settings. Technicians signing in through GDAP always do MFA at home and it is always trusted. Source: Authentication and Conditional Access for External ID; Manage cross-tenant access settings for B2B collaboration.</aside>
+</section>

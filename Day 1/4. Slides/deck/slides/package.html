@@ -1,0 +1,24 @@
+<section id="package">
+<div class="head">
+<p class="eyebrow">Entitlement management</p>
+<h2>An access package is a policy with a lifecycle</h2>
+</div>
+<div class="row tight" style="gap:12px; align-items:stretch">
+<div class="card in" style="--i:0"><p class="chip line">Request</p><p class="t" style="font-size:24px">Sam opens the package link in My Access — no guest account needed yet.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:1"><p class="chip line">Approve</p><p class="t" style="font-size:24px">approver accepts or denies.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card blue in" style="--i:2"><p class="chip blue">Deliver</p><p class="t" style="font-size:24px">Guest account created; added to Project Readers.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:3"><p class="chip line">Live</p><p class="t" style="font-size:24px">Expires after 180 days. Reviewed every quarter.</p></div>
+<x-connector style="width:40px; align-self:center; color:#5A2CC0; border-width:4px"></x-connector>
+<div class="card in" style="--i:4"><p class="chip line">Remove</p><p class="t" style="font-size:24px">Assignment ends → Sam leaves the group.</p></div>
+</div>
+<div class="row">
+<div class="card orange"><p class="tb">Closing requests ≠ removing access</p><p class="t">Turning off self-service stops new requests. Existing assignments stay.</p></div>
+<div class="card"><p class="tb">Trust the group, not the status</p><p class="t">Delivery takes time. Check the group’s member list.</p></div>
+<div class="card"><p class="tb">Guest lifecycle settings</p><p class="t">Can block or delete a guest after their last assignment ends.</p></div>
+</div>
+<div class="foot"><span class="lab">Lab 14 — request, approve, remove, close, retry</span><span class="pg"></span></div>
+<aside>The policy on the package answers: who can request, who approves, how long it lasts, and who reviews it. In the lab, Sam retries the original link after requests are closed: Sam can still sign in, but no second request reaches the host. For the lab we clear the external user lifecycle options so Sam is not blocked or deleted; restore them afterwards.</aside>
+</section>

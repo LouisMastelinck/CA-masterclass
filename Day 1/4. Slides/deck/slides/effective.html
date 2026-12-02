@@ -1,0 +1,25 @@
+<section id="effective">
+<div class="head">
+<p class="eyebrow">Delegated access</p>
+<h2>Delegated access is the overlap, never more</h2>
+</div>
+<div class="row" style="gap:64px; align-items:center">
+<div style="position:relative; width:760px; height:520px">
+<svg aria-label="Two overlapping circles: the app's permissions and the user's own access. Only the overlap is effective access." style="position:absolute; left:0; top:0" width="760" height="520" viewBox="0 0 760 520">
+<circle cx="250" cy="260" r="230" fill="#5A2CC0" fill-opacity="0.14" stroke="#5A2CC0" stroke-width="4"/>
+<circle cx="510" cy="260" r="230" fill="#C40C55" fill-opacity="0.14" stroke="#C40C55" stroke-width="4"/>
+</svg>
+<p style="position:absolute; left:40px; top:222px; width:220px; font-size:26px; line-height:1.3; text-align:center; color:#5A2CC0; font-weight:600">What the app may do</p>
+<p style="position:absolute; left:500px; top:222px; width:220px; font-size:26px; line-height:1.3; text-align:center; color:#C40C55; font-weight:600">What Alex can reach</p>
+<p style="position:absolute; left:290px; top:222px; width:180px; font-size:26px; line-height:1.3; text-align:center; color:#1A1033; font-weight:700">Effective access</p>
+</div>
+<div class="col grow" style="gap:24px">
+<h3>Lab 3 in one picture</h3>
+<p class="code">GET /me/messages<br>→ 200, inside both circles</p>
+<p class="code">GET /users/beth@…/messages<br>→ 403, Alex can’t reach Beth</p>
+<p class="t">Admin consent for a delegated permission (lab 4) only skips the prompt for users. It never widens the overlap.</p>
+</div>
+</div>
+<div class="foot"><span class="lab">Labs 3–4</span><span class="pg"></span></div>
+<aside>The effective permissions of a delegated call are the intersection of what the app was granted and what the signed-in user can do. Beth's mailbox is outside Alex's circle, so no consent can make Graph Explorer read it as Alex.</aside>
+</section>
