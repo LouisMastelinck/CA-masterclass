@@ -39,6 +39,4 @@ https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=CLIE
 3. Your partner adds `Mail.Read` to their registration tomorrow. Does your tenant grant it automatically?
 4. Why does the link say `organizations` instead of a tenant ID?
 
-**Clean up.** Delete your partner's app in **Enterprise applications → Properties → Delete**. Delete your own registration.
-
 [Solution](<../3. solutions/exercise-04-admin-consent-solution.md>)

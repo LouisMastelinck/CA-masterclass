@@ -35,6 +35,6 @@ Your task is to:
 2. What would trust on do if the host had no MFA policy for guests?
 3. Trusting MFA means trusting the partner's MFA. What could you add to the policy to control *which* MFA you accept?
 
-Delete the lab policy and restore the recorded trust settings when you've finished.
+Leave the policy and trust settings in place for the remaining exercises. Restore the recorded values during course cleanup if the tenant will be reused.
 
 [Solution](<../3. solutions/exercise-14-partner-access-solution.md>)

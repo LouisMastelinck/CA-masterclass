@@ -20,6 +20,6 @@ Hannah with the AU role — result: ____________________
 
 How could a Global Administrator regain permission to edit Olivia?
 
-Remove Olivia and the test role assignment afterward. Keep PIM accounts and groups outside this AU.
+Keep PIM accounts and groups outside this AU for the later PIM exercises.
 
 [Solution](<../3. solutions/exercise-10-restricted-au-solution.md>)

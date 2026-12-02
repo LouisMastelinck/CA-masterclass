@@ -61,6 +61,4 @@ Work as **admin**, or as at least a Groups Administrator. Dynamic groups need En
 4. No. MemberOf groups update twice a day, so someone can keep access for up to half a day. Remove access directly, or use a group that updates as directory changes arrive.
 5. They stopped updating and stayed frozen with their last members. With ID Governance, setting each group's **Group priority** to **Standard** moves it to MemberOf Next with the same rule. Without it, rebuild the group another way.
 
-**Clean up.** Delete `Dyn Finance`, `Dyn Managers Central`, `Dyn All Staff` and `Dyn Chicago Finance and Sales`. Check that Larry Dawson's department is `Legal`.
-
 [Dynamic membership rules](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership) · [Create or update a dynamic group](https://learn.microsoft.com/en-us/entra/identity/users/groups-create-rule) · [MemberOf Next and Transitive Reports To](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-advanced) · [Deprecated memberOf preview](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-member-of)

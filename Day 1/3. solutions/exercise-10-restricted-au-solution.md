@@ -10,6 +10,4 @@
 
 A Global Administrator can grant an AU-scoped role, including to themselves. The assignment leaves an audit record.
 
-**Clean up:** As admin, open **Executive Support → Users**, select Olivia and **Remove**. Under **Roles and administrators → User Administrator**, remove Hannah's assignment. Restore Olivia's original title.
-
 [Restricted management AUs](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management) · [Assign an AU role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-assign-roles)

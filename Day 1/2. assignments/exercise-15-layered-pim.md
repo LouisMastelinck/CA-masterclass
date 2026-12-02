@@ -56,6 +56,5 @@ Your task is to:
 5. Why didn't the approval you just added stop Ivan?
 6. Name two settings or habits that would have prevented this.
 
-Remove Ivan as owner and as a direct member when you've finished.
 
 [Solution](<../3. solutions/exercise-15-layered-pim-solution.md>)

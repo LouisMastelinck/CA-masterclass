@@ -55,6 +55,4 @@ The link writes `:` as `%3A` and `/` as `%2F` inside parameter values.
 | AADSTS700016 | Wrong client ID, or the app was deleted |
 | Localhost refused to connect | Expected. Read the address bar |
 
-**Clean up.** In your tenant, open your partner's app in **Enterprise applications → Properties → Delete**. This removes the service principal and the grant from your tenant only. Delete your own registration under **App registrations**.
-
 [App registrations and enterprise applications](https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals) · [Admin consent URL](https://learn.microsoft.com/en-us/entra/identity-platform/v2-admin-consent) · [Convert a single-tenant app to multitenant](https://learn.microsoft.com/en-us/entra/identity-platform/howto-convert-app-to-be-multi-tenant)

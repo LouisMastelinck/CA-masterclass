@@ -27,6 +27,6 @@ With the same delegated `Mail.Read` permission, Ethan's request for Sara's mailb
 
 Graph Explorer uses Ethan's delegated permission. The approval grants the app permission to act for signed-in users; it doesn't grant app-only access to every mailbox. A **401** means sign-in needs attention. A **404** calls for checking the address and mailbox.
 
-**Cleanup.** Restore the original **User consent for applications** and **Admin consent requests** settings recorded in step 1.
+Leave both consent settings in place for the remaining exercises. Restore the recorded values during course cleanup if the tenant will be reused.
 
 [Graph Explorer controls](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-features) · [Configure the admin consent workflow](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) · [Review admin consent requests](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/review-admin-consent-requests) · [List messages](https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0)

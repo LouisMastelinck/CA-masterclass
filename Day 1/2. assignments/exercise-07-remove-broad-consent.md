@@ -16,6 +16,6 @@ Sara — expected denied; actual HTTP status: ____________________
 
 Allow for Exchange's permission cache. A new token alone does not clear it.
 
-Finish only when Ethan succeeds and Sara is denied. Then delete the test secret.
+Finish only when Ethan succeeds and Sara is denied.
 
 [Solution](<../3. solutions/exercise-07-remove-broad-consent-solution.md>)

@@ -65,8 +65,4 @@ Sam's guest account from part A is still in the host, because the lab's guest li
 2. **Nothing.** Trust only says which claims count when a policy asks for MFA. With no policy, nobody asks.
 3. Use an **authentication strength**, such as phishing-resistant MFA, instead of plain *Require multifactor authentication*. It works together with MFA trust and limits which home-tenant methods you accept.
 
-**Reset part B.** Delete `Lab - MFA for partner guests`. Restore the recorded trust settings on the partner's row.
-
-**Reset the lab.** Restore the original guest lifecycle and partner settings. Remove the lab package, catalog, group, connected organization, and lab-created guest when finished.
-
 [Request a package](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-access) · [Approve a request](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-approve)

@@ -11,6 +11,6 @@ Use three browser profiles: **admin** configures PIM, **Ivan** requests access, 
 7. As **Ivan**, verify the role under **My roles → Microsoft Entra roles → Active assignments**. Sign in again if needed and repeat Sara's reset. It should succeed. Keep the temporary password private.
 8. In **Active assignments**, select **Deactivate** on the role and confirm. Sign in again after deactivation and retry the reset. It should be unavailable or denied. As **admin**, open **PIM → Microsoft Entra roles → Resource audit** to find the activation. For the reset itself, check **Entra ID → Monitoring & health → Audit logs** for Sara.
 
-Keep the eligible assignment for removal in exercise 12. Restore the recorded role settings after the lab.
+Keep the eligible assignment for removal in Exercise 12. Restore the recorded role settings during course cleanup if the tenant will be reused.
 
 [Role settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings) · [Assign roles](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) · [Role audit](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log)

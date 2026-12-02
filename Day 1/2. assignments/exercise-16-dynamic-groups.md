@@ -1,6 +1,6 @@
 # Exercise 16 Let a rule pick the members
 
-Use the users and groups that `create-lab-population.ps1` created. Part A needs Entra ID P1. Part B needs Microsoft Entra ID Governance.
+Use the users and groups that `create-lab-population.ps1` created. Before starting, confirm `Finance Team` contains Fiona, Frank and Freya; add Frank back if needed. Part A needs Entra ID P1. Part B needs Microsoft Entra ID Governance.
 
 ## Part A Rules on user attributes
 
@@ -40,7 +40,5 @@ Your task is to:
 3. Why did `Dyn All Staff` stay empty the first time?
 4. Would you use a MemberOf group to remove someone's access on their last day? Why?
 5. What happened on 3 November 2026 to groups that still used the first `memberOf` preview?
-
-Delete the four `Dyn` groups and check that Larry's department is `Legal` again when you've finished.
 
 [Solution](<../3. solutions/exercise-16-dynamic-groups-solution.md>)

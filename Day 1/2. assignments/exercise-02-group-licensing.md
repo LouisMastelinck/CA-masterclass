@@ -31,6 +31,6 @@ Your task is to:
 2. The portal refuses a **direct** license for a user without a usage location, yet a **group** assignment still works for that user. What happens instead, and why does the lab script set `usageLocation` anyway?
 3. HR wants every new hire licensed on day one without tickets. Exercise 16 builds groups whose members come from a rule on user attributes. Sketch how you would combine the two.
 
-Re-add Frank to `Finance Team`, remove the `Finance Team` license assignment, and remove the `All Employees` assignment if it was accepted. Check that no lab user keeps a license when you've finished. Keep the `Mailbox Users` assignment from part A: the next exercises need those mailboxes. Before you start exercise 3, send a test message to Ethan's and Sara's mailboxes and confirm each user can open their own.
+Before Exercise 16, add Frank back to `Finance Team` if you removed him; its MemberOf test expects the original membership. Keep the `Mailbox Users` assignment from part A: exercises 3 to 7 need those mailboxes. Before you start exercise 3, send a test message to Ethan's and Sara's mailboxes and confirm each user can open their own.
 
 [Solution](<../3. solutions/exercise-02-group-licensing-solution.md>)

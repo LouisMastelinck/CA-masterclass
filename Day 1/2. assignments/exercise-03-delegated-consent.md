@@ -26,6 +26,6 @@ Scenario 2 — `GET /v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=su
 
 Did approving `Mail.Read` let Ethan read everyone's mailbox? Explain why.
 
-Restore both original consent settings after the exercise.
+Leave both settings in place for the remaining exercises. Restore the recorded values during course cleanup if the tenant will be reused.
 
 [Solution](<../3. solutions/exercise-03-delegated-consent-solution.md>)

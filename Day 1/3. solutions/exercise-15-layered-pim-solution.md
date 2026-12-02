@@ -7,7 +7,7 @@ Use three browser profiles: **admin**, **Ivan** and **Hannah**. PIM is under **I
 1. As **admin**, check that Ivan holds no roles. Open **PIM → Microsoft Entra roles → Assignments** and **PIM → Groups → Support Team → Assignments**, and remove any eligible or active assignment for Ivan. Check **Entra ID → Users → Ivan → Assigned roles** and **Groups**. Sara must still have no admin role.
 2. Open **Entra ID → Groups → New group**. Choose **Security**, name it `Tier-1 Ops`, set **Microsoft Entra roles can be assigned to the group** to **Yes** and **Membership type** to **Assigned**. Add no members. Select **Create**.
 3. Open **PIM → Microsoft Entra roles → Roles → User Administrator → Role settings**. **Record the current settings.** Choose **Edit**, then on **Activation** set the maximum to **1 hour** and require MFA, justification and **approval**, with **Hannah Brooks** as the approver. Choose **Update**.
-   These settings apply to *every* eligible User Administrator in the tenant, not just this group. That's why you restore them afterwards.
+   These settings apply to *every* eligible User Administrator in the tenant, not just this group. Record the original values and restore them during course cleanup if the tenant will be reused.
 4. Open **PIM → Microsoft Entra roles → Assignments → Add assignments**:
    - Role **Helpdesk Administrator**, scope **Directory**, member **Tier-1 Ops** → **Next → Active**, permanent or until tomorrow → **Assign**.
    - Role **User Administrator**, scope **Directory**, member **Tier-1 Ops** → **Next → Eligible**, end tomorrow → **Assign**.
@@ -64,9 +64,5 @@ Use three browser profiles: **admin**, **Ivan** and **Hannah**. PIM is under **I
    - Treat owners of role-assignable groups as admins of every role on the group: review them and alert on them.
    - Alert on *Add member to group* events for PIM-managed groups.
    - Include owners in access reviews of the group.
-
-## Clean up
-
-As **admin**, remove Ivan from **Owners** and from **Members** of `Tier-1 Ops`. Then remove Ivan's eligible membership. Remove both role assignments from `Tier-1 Ops`, then delete the group. Restore the recorded **User Administrator** role settings.
 
 [PIM for Groups and Entra roles](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups) · [Activate twice: group, then role](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-eligible-activate) · [Make a group eligible for a role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/groups-concept) · [Group member settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-role-settings) · [Activate a role, API notes](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role)

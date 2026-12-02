@@ -19,6 +19,4 @@ foreach ($mailbox in "ethan.reed@$domain", "sara.jenkins@$domain") {
 
 If Sara still returns **200**, confirm the broad grant is gone and check for another mail role. Exchange can cache access for 30 minutes to 2 hours. Continue with exercise 8 and repeat step 3 later. A **401** or **404** leaves the test inconclusive.
 
-4. Once both results match, open **App registrations → Mail Reader → Certificates & secrets → Client secrets**. Delete **Mailbox lab**, confirm, and clear the token variable with `$token = $null`.
-
 [Revoke an admin grant](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions) · [Exchange permissions and caching](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac)
