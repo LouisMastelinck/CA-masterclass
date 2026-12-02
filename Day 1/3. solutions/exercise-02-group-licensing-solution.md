@@ -14,7 +14,7 @@ Work as **admin**, or as a License Administrator together with a Groups Administ
 5. Back in **M365 admin center → Billing → Licenses**, select your chosen license, open the **Groups** tab, and choose **Assign licenses → Finance Team**. Before you confirm, expand **Turn apps and services on or off**; you could switch individual service plans off for the whole group here, but leave them on. Select **Assign**.
 6. Processing takes a moment in a small tenant. Open **Entra ID → Users → Fiona Carter → Licenses**: the license is there with **Assignment path: Inherited (Finance Team)**. Frank Mitchell and Freya Bennett show the same.
 7. Open **Entra ID → Groups → Finance Team → Members**, remove **Frank Mitchell**, and refresh his **Licenses** page. The inherited license disappears at the next processing run, usually within minutes.
-8. Assign the same license to **All Employees** and wait for processing. The picker may show **All Employees (26)** and warn that there aren't enough seats, as in the screenshot. If the portal lets you submit the assignment, continue and check the users after processing. No user gains a license: the group's seven direct members are department teams, and group-based licensing applies to **direct user members** only; it doesn't flow through nested groups.
+8. Check whether the same license can be assigned to **All Employees**. In the screenshot, the picker shows **All Employees (26)** but the subscription has only 20 available seats, so the portal blocks the assignment. Record **not assigned**; no license was applied. Separately, the group's seven direct members are department teams, not users. Group-based licensing doesn't flow through nested groups, so none of those users would receive the license even if assignment were possible.
 9. Open **M365 admin center → Users → Active users → Fiona Carter → Licenses and apps**, tick the same license, and **Save changes**. In Entra her license now lists both assignment paths: **Direct** and **Inherited (Finance Team)**.
 10. On the license's **Groups** tab, select **Finance Team** and choose **Unassign licenses**. After processing, Fiona keeps the license through the **Direct** path. Freya has lost hers: her only path was the group.
 
@@ -22,16 +22,16 @@ Work as **admin**, or as a License Administrator together with a Groups Administ
 |---|---|
 | Fiona after the `Finance Team` assignment | Licensed, assignment path **Inherited (Finance Team)** |
 | Frank after leaving `Finance Team` | License removed at the next processing run |
-| Users licensed through `All Employees` | Nobody: it has no direct user members |
+| Users licensed through `All Employees` | Not assigned: the portal blocks it with 20 seats available for 26 displayed; nested users wouldn't receive it even if assigned |
 | Fiona and Freya after the group license is removed | Fiona keeps her direct license; Freya loses hers |
 
 ## Answers
 
-1. Group-based licensing reads only the direct members of the group. `All Employees` holds seven groups and no users, and the license does not flow into nested groups. License the department teams themselves, or a dynamic user group as in exercise 16.
+1. `All Employees` has seven group members and no direct users. In the screenshot, the portal blocks the assignment because 20 seats are available for 26 displayed; record that no license was assigned. Separately, group-based licensing doesn't flow through nested groups, so those users wouldn't inherit a license even if the group assignment were possible.
 2. The group assignment still succeeds: the user inherits the **directory's** location. That default can put a user under the wrong country's service rules, so set the real usage location yourself, as the lab script does with `usageLocation`.
 3. One. A user consumes one seat per license, no matter how many assignment paths deliver it. The second path costs nothing and acts as a safety net.
 4. Let HR attributes drive a dynamic group, for example `user.department -eq "Finance"` from exercise 16, and assign the license to that group. A correct department value at creation then licenses the hire with no ticket, and a department change moves the license automatically.
 
-**Clean up.** Re-add Frank Mitchell to `Finance Team`. Remove the direct license from Fiona Carter and the group assignment from `All Employees`. Check **M365 admin center → Billing → Licenses**: apart from the two seats held by `Mailbox Users`, the free seat count is back where it started, and no lab user keeps a license. Keep the `Mailbox Users` assignment: exercises 3 to 7 need Ethan's and Sara's mailboxes. Before exercise 3, send each mailbox a test message and confirm both users can open their own.
+**Clean up.** Re-add Frank Mitchell to `Finance Team`. Remove the direct license from Fiona Carter. If the `All Employees` assignment was accepted, remove it too. Check **M365 admin center → Billing → Licenses**: apart from the two seats held by `Mailbox Users`, the free seat count is back where it started, and no lab user keeps a license. Keep the `Mailbox Users` assignment: exercises 3 to 7 need Ethan's and Sara's mailboxes. Before exercise 3, send each mailbox a test message and confirm both users can open their own.
 
 [Group-based licensing basics](https://learn.microsoft.com/en-us/entra/fundamentals/concept-group-based-licensing) · [Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign) · [Resolve license problems](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-resolve-problems) · [Change license paths](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-change-licenses)
