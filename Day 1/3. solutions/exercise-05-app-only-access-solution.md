@@ -8,7 +8,6 @@
    - **Azure Cloud Shell:** Select **PowerShell** and upload `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. Then run:
 
      ```powershell
-     Set-Location $HOME
      . ./mail-test.ps1
      ```
 
