@@ -12,6 +12,8 @@ New-ServicePrincipal -AppId $clientId -ObjectId $spId -DisplayName 'Mail Reader'
 New-ManagementRoleAssignment -Name 'Mail Reader Read' -App $spId -Role 'Application Mail.Read' -RecipientAdministrativeUnitScope $auId
 ```
 
+If `New-ServicePrincipal` reports that the object ID is already used, the Exchange service principal already exists; continue without recreating it. If `New-ManagementRoleAssignment` says to run `Enable-OrganizationCustomization`, run that command once in this Exchange organization, then retry the role assignment. This is a one-time organization setting.
+
 4. Run both tests for each mailbox. The first command asks Exchange whether its role covers that mailbox. The second makes a real Graph request as Mail Reader.
 
 ```powershell
