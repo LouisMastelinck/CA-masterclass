@@ -6,7 +6,7 @@ Use Graph Explorer as Ethan to see how delegated permissions work.
 
 Your task is to:
 - Read Ethan's profile with `GET /v1.0/me`.
-- Request delegated `Mail.Read` for Graph Explorer. If tenant policy requires admin approval, use that process.
+- Request delegated `Mail.Read` for Graph Explorer. If Ethan gets **Need admin approval**, ask the lab admin to grant the permission. The exercise does not require the optional admin consent workflow to be enabled.
 - Read Ethan's messages.
 - Try reading Sara's messages. Ethan must have no mailbox delegation.
 
