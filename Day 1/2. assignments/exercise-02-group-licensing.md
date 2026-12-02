@@ -19,7 +19,7 @@ Your task is to:
 - Check Fiona Carter's licenses before you change anything.
 - Assign your chosen license to `Finance Team`. After processing, check Fiona again and note where the portal says her license comes from.
 - Remove Frank Mitchell from `Finance Team` and watch what happens to his license.
-- Assign the same license to `All Employees`. Predict who gets licensed before you open the group.
+- Assign the same license to `All Employees`. Predict who gets licensed before you open the group. The portal may warn that there aren't enough seats for the displayed member count; note the warning and verify which users actually receive the license.
 - Assign the same license to Fiona **directly** as well. Then remove the license assignment from `Finance Team` and compare Fiona with Freya Bennett.
 
 | | Your prediction | Result |
