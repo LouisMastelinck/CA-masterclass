@@ -1,6 +1,6 @@
 # Exercise 3 Test delegated consent
 
-1. Sign in to the Microsoft Entra admin center as the lab **Global Administrator**. Open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the current setting, set **Users can request admin consent to apps they are unable to consent to** to **Yes**, add the lab admin as a reviewer, and save. It can take up to an hour for the workflow to become active.
+1. In the isolated training tenant, sign in to the Microsoft Entra admin center as the lab **Global Administrator**. Open **Identity → Applications → Enterprise apps → Consent and permissions → User consent settings**. Record the original **User consent for applications** setting, select **Do not allow user consent**, and save. Then open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the original setting, set **Users can request admin consent to apps they are unable to consent to** to **Yes**, add the lab admin as a reviewer, and save. It can take up to an hour for the workflow to become active.
 2. Open [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), sign in as **Ethan**, and run `GET https://graph.microsoft.com/v1.0/me`. Check Ethan's user principal name in **Response preview**.
 3. Run `GET https://graph.microsoft.com/v1.0/me/messages?$top=1&$select=subject`. Under **Modify permissions**, find **Mail.Read** and select **Consent**. When **Need admin approval** appears, select **Request approval**, enter a short justification, and submit. If **Request approval** isn't shown, verify the workflow setting and allow up to an hour for it to become active. You can also find permissions under **profile avatar → Consent to permissions**.
 4. As the lab admin reviewer, open **Entra ID → Enterprise apps → Activity → Admin consent requests → My Pending**. Select **Graph Explorer**, choose **Review permissions and consent**, check the requested permission and requester, then approve by granting admin consent.
@@ -12,5 +12,7 @@
 | `https://graph.microsoft.com/v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=subject` | **403** because Ethan has no access to Sara's mailbox |
 
 Graph Explorer uses Ethan's delegated permission. The approval grants the app permission to act for signed-in users; it doesn't grant app-only access to every mailbox. A **401** means sign-in needs attention. A **404** calls for checking the address and mailbox.
+
+**Cleanup.** Restore the original **User consent for applications** and **Admin consent requests** settings recorded in step 1.
 
 [Graph Explorer controls](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-features) · [Configure the admin consent workflow](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) · [Review admin consent requests](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/review-admin-consent-requests) · [List messages](https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0)

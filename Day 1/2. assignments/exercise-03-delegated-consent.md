@@ -1,8 +1,11 @@
 # Exercise 3 Test delegated consent
 
-## Part A Enable admin consent requests
+## Part A Block self-consent and enable approval requests
 
-As the lab admin (Global Administrator), open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the current setting, enable **Users can request admin consent to apps they are unable to consent to**, add the lab admin as a reviewer, and save. The setting can take up to an hour to become active.
+In the isolated training tenant, use the lab admin (Global Administrator) to:
+
+1. Open **Identity → Applications → Enterprise apps → Consent and permissions → User consent settings**. Record the original **User consent for applications** setting, select **Do not allow user consent**, and save.
+2. Open **Entra ID → Enterprise apps → Consent and permissions → Admin consent settings**. Record the original setting, enable **Users can request admin consent to apps they are unable to consent to**, add the lab admin as a reviewer, and save. The workflow can take up to an hour to become active.
 
 ## Part B Request delegated Mail.Read
 
@@ -21,6 +24,6 @@ Scenario 2 — `GET /v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=su
 
 Did approving `Mail.Read` let Ethan read everyone's mailbox? Explain why.
 
-Restore the original admin consent request setting after the exercise.
+Restore both original consent settings after the exercise.
 
 [Solution](<../3. solutions/exercise-03-delegated-consent-solution.md>)
