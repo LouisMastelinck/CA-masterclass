@@ -1,15 +1,15 @@
 # Exercise 1 Try the defaults, then block them
 
-Open the [Entra admin center](https://entra.microsoft.com) in separate browser profiles for Alex and admin. Use the training tenant in both.
+Open the [Entra admin center](https://entra.microsoft.com) in separate browser profiles for Ethan and admin. Use the training tenant in both.
 
-## Try it as Alex
+## Try it as Ethan
 
 | Action | Where to click | What to check |
 |---|---|---|
-| Register an app | **Entra ID → App registrations → New registration**. Name it **Alex Before**, select accounts in this directory only, then **Register**. | The app overview shows a client ID. |
-| Create a group | **Entra ID → Groups → All groups → New group**. Choose **Security**, name it **Alex Before**, choose **Assigned** membership, then **Create**. | Search **All groups** for the name. |
+| Register an app | **Entra ID → App registrations → New registration**. Name it **Ethan Before**, select accounts in this directory only, then **Register**. | The app overview shows a client ID. |
+| Create a group | **Entra ID → Groups → All groups → New group**. Choose **Security**, name it **Ethan Before**, choose **Assigned** membership, then **Create**. | Search **All groups** for the name. |
 | Invite a guest | **Entra ID → Users → All users → New user → Invite external user**. Enter the first test guest's email and display name. Select **Review + invite → Invite**. | Search **All users** for the guest. |
-| Read Beth's profile | **Entra ID → Users → All users → Beth → Properties**. Find **Job title**. | The prepared value is **Analyst**. |
+| Read Sara's profile | **Entra ID → Users → All users → Sara → Properties**. Find **Job title**. | The prepared value is **Sales Representative**. |
 
 ## Block three actions as admin
 
@@ -25,8 +25,8 @@ Reopen each page and confirm the saved value.
 
 ## Test again
 
-1. Sign out and back in as **Alex**. Repeat the four actions above using **Alex After** for the new app and group and the second test guest address.
-2. Expect app registration, group creation, and the invitation to be unavailable or denied. Beth's job title should still be visible. None of the three settings changes what a member can read about colleagues.
+1. Sign out and back in as **Ethan**. Repeat the four actions above using **Ethan After** for the new app and group and the second test guest address.
+2. Expect app registration, group creation, and the invitation to be unavailable or denied. Sara's job title should still be visible. None of the three settings changes what a member can read about colleagues.
 3. Repeat the first three actions as **admin**. Register **Admin Test**, create the **Finance Access** security group, and invite the second guest. All three should succeed.
 
 ## Check the other defaults as admin

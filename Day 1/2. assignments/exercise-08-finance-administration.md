@@ -1,21 +1,21 @@
-# Exercise 8 Let helpdesk manage Finance
+# Exercise 8 Let Ivan manage Finance
 
 ## Assignment
 
-Give helpdesk access to Finance users without giving access to Sales users.
+Give Ivan access to Finance users without giving access to Sales users.
 
 Your task is to:
 - Create a normal AU named `Finance Support`.
-- Add Alex directly. Leave Beth outside it.
-- Give `helpdesk` User Administrator in this AU only.
-- Test using the helpdesk account, not admin.
+- Add Ethan directly. Leave Sara outside it.
+- Give `ivan.price` User Administrator in this AU only.
+- Test using the Ivan account, not admin.
 
-Scenario 1 — Change Alex's job title:
+Scenario 1 — Change Ethan's job title:
 - What happened? ____________________
 
-Scenario 2 — Change Beth's job title:
+Scenario 2 — Change Sara's job title:
 - What happened? ____________________
 
-If helpdesk can find Beth in a search, does that mean the AU failed?
+If Ivan can find Sara in a search, does that mean the AU failed?
 
 [Solution](<../3. solutions/exercise-08-finance-administration-solution.md>)

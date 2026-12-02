@@ -11,7 +11,7 @@ Short assignments with separate solutions, following the CA masterclass format. 
 | [5](<2. assignments/exercise-05-app-only-access.md>) | Cap secret lifetimes, then test an app with broad mailbox access | 25 min |
 | [6](<2. assignments/exercise-06-application-rbac.md>) | Give the app an AU-scoped RBAC role | 25 min |
 | [7](<2. assignments/exercise-07-remove-broad-consent.md>) | Remove broad consent and prove the limit | 20 min |
-| [8](<2. assignments/exercise-08-finance-administration.md>) | Limit helpdesk to Finance users | 15 min |
+| [8](<2. assignments/exercise-08-finance-administration.md>) | Limit Ivan to Finance users | 15 min |
 | [9](<2. assignments/exercise-09-groups-in-an-au.md>) | Test what adding a group to an AU does | 10 min |
 | [10](<2. assignments/exercise-10-restricted-au.md>) | Protect an account with a restricted AU | 15 min |
 | [11](<2. assignments/exercise-11-pim-role.md>) | Activate an admin role with PIM | 25 min |

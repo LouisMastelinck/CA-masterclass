@@ -10,12 +10,12 @@ Your task is to:
 - Keep the Exchange role and AU unchanged.
 - Request a new app token and test both mailboxes again.
 
-Alex — expected allowed; actual HTTP status: ____________________
+Ethan — expected allowed; actual HTTP status: ____________________
 
-Beth — expected denied; actual HTTP status: ____________________
+Sara — expected denied; actual HTTP status: ____________________
 
 Allow for Exchange's permission cache. A new token alone does not clear it.
 
-Finish only when Alex succeeds and Beth is denied. Then delete the test secret.
+Finish only when Ethan succeeds and Sara is denied. Then delete the test secret.
 
 [Solution](<../3. solutions/exercise-07-remove-broad-consent-solution.md>)

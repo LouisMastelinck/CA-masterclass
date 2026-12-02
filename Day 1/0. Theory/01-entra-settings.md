@@ -3,14 +3,14 @@
 Users may be allowed to create apps, groups, or guest invitations without an admin role. Check these settings before deciding who should manage them.
 
 Use one before-and-after exercise:
-- Try creating an app, a security group, and a guest invitation as Alex.
+- Try creating an app, a security group, and a guest invitation as Ethan.
 - Block these actions as admin.
-- Sign in again as Alex and repeat the tests.
+- Sign in again as Ethan and repeat the tests.
 - Verify that admin can still do them.
 
 For tenant creation and guest directory visibility, check the saved settings only. Do not create another tenant.
 
-Alex can also look up Beth's job title. Members normally see basic profile details for colleagues. Repeat that lookup after blocking the three actions to see which access Alex keeps.
+Ethan can also look up Sara's job title. Members normally see basic profile details for colleagues. Repeat that lookup after blocking the three actions to see which access Ethan keeps.
 
 Guest settings answer three separate questions. Who can invite a guest? Which domains can receive invitations? What can a guest see in the directory once they join? [Microsoft Learn on invitation domains](https://learn.microsoft.com/en-us/entra/external-id/allow-deny-list)
 

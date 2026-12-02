@@ -4,10 +4,10 @@ The **permission type** tells you who the app acts as. **Consent** tells you who
 
 | Microsoft Graph permission | Who can approve it? | Try it in the lab |
 |---|---|---|
-| Delegated | A user can approve for themselves if the permission and tenant settings allow it. An admin can approve for everyone. | Alex signs in to Graph Explorer. With delegated `Mail.Read`, it reads Alex's mail. A request for Beth's mail is denied. |
-| Application | An authorized admin grants consent. | Mail Reader signs in with its own credential. With application `Mail.Read` granted across the tenant, it reads both mailboxes while Alex and Beth are signed out. |
+| Delegated | A user can approve for themselves if the permission and tenant settings allow it. An admin can approve for everyone. | Ethan signs in to Graph Explorer. With delegated `Mail.Read`, it reads Ethan's mail. A request for Sara's mail is denied. |
+| Application | An authorized admin grants consent. | Mail Reader signs in with its own credential. With application `Mail.Read` granted across the tenant, it reads both mailboxes while Ethan and Sara are signed out. |
 
-In exercise 4, an admin approves delegated `User.Read` for a partner's multitenant Profile Viewer. Consent creates a service principal in the admin's tenant; the app registration stays in the partner's home tenant. When Alex uses the app, it reads Alex's profile. The permission stays delegated after admin approval.
+In exercise 4, an admin approves delegated `User.Read` for a partner's multitenant Profile Viewer. Consent creates a service principal in the admin's tenant; the app registration stays in the partner's home tenant. When Ethan uses the app, it reads Ethan's profile. The permission stays delegated after admin approval.
 
 An app registration describes the app. Its service principal, shown under Enterprise applications, is its account in your tenant. They share a client ID but have different object IDs.
 
@@ -16,8 +16,8 @@ An application permission such as `Mail.Read` can give access to every mailbox. 
 **The permissions add together.** Giving an app a limited RBAC role does not narrow an existing tenant-wide Entra grant. Remove the broad grant if you want only the RBAC access.
 
 Test the app with its own token:
-- Alex is inside the AU: mailbox request should succeed.
-- Beth is outside the AU: mailbox request should fail once broad consent is removed and changes take effect.
+- Ethan is inside the AU: mailbox request should succeed.
+- Sara is outside the AU: mailbox request should fail once broad consent is removed and changes take effect.
 
 `Test-ServicePrincipalAuthorization` checks Exchange RBAC only. Real Graph calls also reveal other access paths. Graph Explorer cannot replace this app-only test because it uses its own delegated sign-in.
 

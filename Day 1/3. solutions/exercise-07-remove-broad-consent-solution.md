@@ -6,7 +6,7 @@
 
 ```powershell
 $token = Request-MailToken -TenantId $tenantId -ClientId $clientId
-foreach ($mailbox in "alex@$domain", "beth@$domain") {
+foreach ($mailbox in "ethan.reed@$domain", "sara.jenkins@$domain") {
     Test-ServicePrincipalAuthorization -Identity $spId -Resource $mailbox
     Test-MailboxAccess -Token $token -Mailbox $mailbox
 }
@@ -14,10 +14,10 @@ foreach ($mailbox in "alex@$domain", "beth@$domain") {
 
 | Mailbox | Exchange: InScope | Graph after the change takes effect |
 |---|---|---|
-| Alex | True | 200 / Allowed |
-| Beth | False | 403 / Denied |
+| Ethan | True | 200 / Allowed |
+| Sara | False | 403 / Denied |
 
-If Beth still returns **200**, confirm the broad grant is gone and check for another mail role. Exchange can cache access for 30 minutes to 2 hours. Continue with exercise 8 and repeat step 3 later. A **401** or **404** leaves the test inconclusive.
+If Sara still returns **200**, confirm the broad grant is gone and check for another mail role. Exchange can cache access for 30 minutes to 2 hours. Continue with exercise 8 and repeat step 3 later. A **401** or **404** leaves the test inconclusive.
 
 4. Once both results match, open **App registrations → Mail Reader → Certificates & secrets → Client secrets**. Delete **Mailbox lab**, confirm, and clear the token variable with `$token = $null`.
 

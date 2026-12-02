@@ -2,9 +2,9 @@
 
 An Administrative Unit, or AU, selects which users, groups, or devices an admin can manage.
 
-Example: give helpdesk User Administrator for the **Finance Support** AU. Helpdesk can change Alex inside it, but not Beth outside it. Helpdesk may still see Beth in a search.
+Example: give Ivan User Administrator for the **Finance Support** AU. Ivan can change Ethan inside it, but not Sara outside it. Ivan may still see Sara in a search.
 
-Adding a group to an AU includes the group itself, not each member's account. Add user accounts directly when helpdesk needs to manage them.
+Adding a group to an AU includes the group itself, not each member's account. Add user accounts directly when Ivan needs to manage them.
 
 A **restricted management AU** adds protection from other admins. Even a Global Administrator needs an appropriate role assigned to that AU to edit its protected users. Global Administrators can still manage the AU and grant that role; the action is logged.
 

@@ -5,12 +5,12 @@
 Give Helpdesk Administrator to a group instead of directly to a person.
 
 Your task is to:
-- Remove helpdesk's direct PIM role assignment from exercise 11.
+- Remove Ivan's direct PIM role assignment from exercise 11.
 - Create `Support Team` as a security group with Assigned membership.
 - Enable **Microsoft Entra roles can be assigned to the group** during creation.
 - Give the group an Active Helpdesk Administrator role for the lab.
-- Add helpdesk as a member and test a password reset for Beth.
-- Remove helpdesk from the group and retest after signing in again.
+- Add Ivan as a member and test a password reset for Sara.
+- Remove Ivan from the group and retest after signing in again.
 
 As a member — result: ____________________
 

@@ -4,16 +4,19 @@ Use a separate training tenant with synthetic data only.
 
 ## Accounts
 
-Prepare these accounts:
-- `admin`: configures Entra and Exchange. Use Global Administrator for the consent portal exercises and Exchange Administrator with the required Exchange role assignments for RBAC setup.
-- `alex` and `beth`: users without admin roles and without licenses at the start. Learners license them through a group in exercise 2, which provisions their Exchange Online mailboxes. Neither has access to the other's mailbox.
-- `approver`: approves PIM requests and temporarily receives an AU role in exercise 10.
-- `helpdesk`: starts without admin roles; used for AU and PIM exercises.
-- `emma`: a user without admin roles, used for the restricted AU test.
-- Two consenting partner test addresses for the before-and-after guest invitations.
-- Exercise 14 uses two Entra tenants. In the host, prepare admin and approver. In the partner tenant, prepare Sam with no existing guest in the host. Record the partner tenant ID and verified domain. Check that invitation rules, host inbound B2B, and partner outbound B2B permit Sam to reach My Access. Use separate browser profiles for each account. For part B, register MFA for Sam in the partner tenant, and check that admin can create Conditional Access policies in the host (P1 and Conditional Access Administrator or higher). Record the partner's inbound trust settings.
+Prepare `admin` yourself: it configures Entra and Exchange. Use Global Administrator for the consent portal exercises and Exchange Administrator with the required Exchange role assignments for RBAC setup.
 
-Keep backup admin accounts outside the exercises. Provide Entra ID P1 for AU administrators and role-assignable group features. Provide Entra ID P2 or ID Governance licensing for PIM participants, including eligible users and approvers as required. Admin needs Privileged Role Administrator or Global Administrator for the role and PIM setup. Register MFA for helpdesk and approver before class. Beth must have no admin roles or role-assignable group memberships.
+The other named parts are played by accounts that `create-lab-population.ps1` creates:
+- `ethan.reed` and `sara.jenkins`: users without admin roles and without licenses at the start. Learners license them through a group in exercise 2, which provisions their Exchange Online mailboxes. Neither has access to the other's mailbox.
+- `hannah.brooks`: approves PIM requests and temporarily receives an AU role in exercise 10.
+- `ivan.price`: starts without admin roles; used for AU and PIM exercises.
+- `olivia.baker`: a user without admin roles, used for the restricted AU test.
+
+Also prepare:
+- Two consenting partner test addresses for the before-and-after guest invitations.
+- Exercise 14 uses two Entra tenants. In the host, prepare admin and Hannah Brooks. In the partner tenant, prepare Sam with no existing guest in the host. Record the partner tenant ID and verified domain. Check that invitation rules, host inbound B2B, and partner outbound B2B permit Sam to reach My Access. Use separate browser profiles for each account. For part B, register MFA for Sam in the partner tenant, and check that admin can create Conditional Access policies in the host (P1 and Conditional Access Administrator or higher). Record the partner's inbound trust settings.
+
+Keep backup admin accounts outside the exercises. Provide Entra ID P1 for AU administrators and role-assignable group features. Provide Entra ID P2 or ID Governance licensing for PIM participants, including eligible users and approvers as required. Admin needs Privileged Role Administrator or Global Administrator for the role and PIM setup. Register MFA for Ivan Price and Hannah Brooks before class. Sara must have no admin roles or role-assignable group memberships.
 
 After exercise 2's licenses finish provisioning, each learner sends one test message to each mailbox and confirms both users can open their own mailbox before exercise 3 starts.
 
@@ -27,11 +30,11 @@ Run [create-lab-population.ps1](create-lab-population.ps1) with PowerShell 7 and
 
 Run the script before class: exercise 2 uses these users and groups.
 
-Exercise 2 assigns licenses through groups. Keep one license with at least five free seats, for example Microsoft Entra ID P2, plus two free seats of a license that includes Exchange Online, for example Microsoft 365 E5, for alex and beth. Group-based licensing itself needs Entra ID P1 for the receiving users. Mailbox provisioning after the exercise can take from minutes to a few hours; see the instructor notes for the fallback.
+Exercise 2 assigns licenses through groups. Keep one license with at least five free seats, for example Microsoft Entra ID P2, plus two free seats of a license that includes Exchange Online, for example Microsoft 365 E5, for Ethan and Sara. Group-based licensing itself needs Entra ID P1 for the receiving users. Mailbox provisioning after the exercise can take from minutes to a few hours; see the instructor notes for the fallback.
 
 ## Tools
 
-Use separate browser profiles for admin, Alex, helpdesk, and approver, [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), and PowerShell 7.
+Use separate browser profiles for admin, Ethan, Ivan, and Hannah, [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), and PowerShell 7.
 
 For exercise 16 part B, the tenant needs Microsoft Entra ID Governance licences, for example a trial. Without them, the instructor demonstrates part B.
 
@@ -44,9 +47,9 @@ Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 
 ## Starting state
 
-- Record the original settings. In this isolated training tenant, prepare exercise 1 so Alex can register apps, create security groups, and invite guests. Never prepare this baseline in a work or customer tenant. If a baseline action cannot be enabled, record its actual result and explain why.
-- Confirm Alex has no Application Developer role or mailbox delegation.
-- For exercise 1, give Beth the job title Analyst and confirm Alex can open her profile in the training portal. Use guest test addresses permitted by the tenant's domain settings.
+- Record the original settings. In this isolated training tenant, prepare exercise 1 so Ethan can register apps, create security groups, and invite guests. Never prepare this baseline in a work or customer tenant. If a baseline action cannot be enabled, record its actual result and explain why.
+- Confirm Ethan has no Application Developer role or mailbox delegation.
+- For exercise 1, confirm Ethan can open Sara's profile in the training portal; her job title **Sales Representative** comes from the lab script. Use guest test addresses permitted by the tenant's domain settings.
 - Create a fresh app for each app exercise as instructed. Do not reuse a production app.
 - In exercise 4 learners register a multitenant Profile Viewer and consent to a partner's copy in their own tenant. Register your own multitenant Profile Viewer before class and keep its consent link ready for anyone without a partner. No web server or client secret needed.
 - Exercise 5 creates a different app, `Mail Reader`. Only this app receives the temporary broad **application** `Mail.Read` grant.

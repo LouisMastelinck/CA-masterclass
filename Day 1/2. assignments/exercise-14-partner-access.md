@@ -3,8 +3,8 @@
 The host owns **Partner Reader**. Sam signs in from the partner tenant. Save the package link for both attempts.
 
 1. Configure B2B for the partner and add it as a connected organization.
-2. Create **Partner Reader** with **Member** access to **Project Readers**. Allow the partner to request it. Choose **approver**, a 180-day expiry, and quarterly reviews.
-3. As Sam, request access. As approver, approve it. Once delivered, find Sam in the group.
+2. Create **Partner Reader** with **Member** access to **Project Readers**. Allow the partner to request it. Choose **Hannah Brooks** as approver, a 180-day expiry, and quarterly reviews.
+3. As Sam, request access. As Hannah, approve it. Once delivered, find Sam in the group.
 4. Remove Sam's package assignment. Confirm Sam disappears from the group.
 5. Turn off self-service requests for the package. As Sam, sign in again and try the **original link**.
 6. Check the host's request history. How many requests did Sam submit successfully?

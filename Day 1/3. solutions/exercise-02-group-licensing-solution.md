@@ -4,9 +4,9 @@ Work as **admin**, or as a License Administrator together with a Groups Administ
 
 ## Part A License the mailbox users
 
-1. Open **Entra ID → Groups → All groups → New group**. Create a **Security** group named `Mailbox Users` with **Assigned** membership, and add **alex** and **beth** as members.
+1. Open **Entra ID → Groups → All groups → New group**. Create a **Security** group named `Mailbox Users` with **Assigned** membership, and add **Ethan** and **Sara** as members.
 2. Open **Mailbox Users → Licenses → + Assignments**, tick the Exchange-capable license, and select **Save**.
-3. Refresh **Users → alex → Licenses** until the license shows with **Assignment path: Inherited (Mailbox Users)**; beth shows the same. The license is assigned within minutes, but Exchange can take longer to finish the mailbox itself. Continue with part B and test the mailboxes at the end.
+3. Refresh **Users → Ethan → Licenses** until the license shows with **Assignment path: Inherited (Mailbox Users)**; Sara shows the same. The license is assigned within minutes, but Exchange can take longer to finish the mailbox itself. Continue with part B and test the mailboxes at the end.
 
 ## Part B Groups and license paths
 
@@ -32,6 +32,6 @@ Work as **admin**, or as a License Administrator together with a Groups Administ
 3. One. A user consumes one seat per license, no matter how many assignment paths deliver it. The second path costs nothing and acts as a safety net.
 4. Let HR attributes drive a dynamic group, for example `user.department -eq "Finance"` from exercise 16, and assign the license to that group. A correct department value at creation then licenses the hire with no ticket, and a department change moves the license automatically.
 
-**Clean up.** Re-add Frank Mitchell to `Finance Team`. Remove the direct license from Fiona Carter and the group assignment from `All Employees`. Check **Billing → Licenses → All products**: apart from the two seats held by `Mailbox Users`, the free seat count is back where it started, and no lab user keeps a license. Keep the `Mailbox Users` assignment: exercises 3 to 7 need Alex's and Beth's mailboxes. Before exercise 3, send each mailbox a test message and confirm both users can open their own.
+**Clean up.** Re-add Frank Mitchell to `Finance Team`. Remove the direct license from Fiona Carter and the group assignment from `All Employees`. Check **Billing → Licenses → All products**: apart from the two seats held by `Mailbox Users`, the free seat count is back where it started, and no lab user keeps a license. Keep the `Mailbox Users` assignment: exercises 3 to 7 need Ethan's and Sara's mailboxes. Before exercise 3, send each mailbox a test message and confirm both users can open their own.
 
 [Group-based licensing basics](https://learn.microsoft.com/en-us/entra/fundamentals/concept-group-based-licensing) · [Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign) · [Resolve license problems](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-resolve-problems) · [Change license paths](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-change-licenses)

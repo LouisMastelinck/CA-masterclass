@@ -15,13 +15,13 @@ Your task is to:
 |---|---|---|
 | Client secret with the default expiry | ______ | ______ |
 
-Alex's mailbox — HTTP status: ____________________
+Ethan's mailbox — HTTP status: ____________________
 
-Beth's mailbox — HTTP status: ____________________
+Sara's mailbox — HTTP status: ____________________
 
 Which user signed in for these mailbox requests? ____________________
 
-1. Why can the app read Beth's mail when Alex could not in Graph Explorer?
+1. Why can the app read Sara's mail when Ethan could not in Graph Explorer?
 2. Another app in the tenant got a two-year secret last year. Does the new rule affect it?
 3. **Block password addition** stops all new secrets. How does an app prove who it is then?
 4. A deployment pipeline must keep adding secrets while you move it to certificates. How do you let it, without switching the rule off?

@@ -11,13 +11,13 @@ A **role-assignable group** can receive an Entra admin role. Enable this when cr
 
 In these exercises:
 1. Support Team has an active Helpdesk Administrator role.
-2. Helpdesk is eligible to join that group through PIM.
-3. After approval, helpdesk becomes a member and gets the role.
+2. Ivan is eligible to join that group through PIM.
+3. After approval, Ivan becomes a member and gets the role.
 4. Deactivation removes that temporary membership.
 
 Another pattern gives permanent group members an eligible directory role to activate. That is different from activating group membership; the exercises use the first pattern.
 
-Exercise 15 combines both patterns on one group. **Tier-1 Ops** has an *active* Helpdesk Administrator role and an *eligible* User Administrator role. Helpdesk is an eligible member. Activating membership gives the active role immediately. It also makes the eligible role visible, and that role needs a second activation with its own approval. Microsoft calls this activating twice: first the group, then the role. An approval on the second step does not protect what the first step already gives. For groups used to elevate into Entra roles, Microsoft recommends requiring approval on member activation.
+Exercise 15 combines both patterns on one group. **Tier-1 Ops** has an *active* Helpdesk Administrator role and an *eligible* User Administrator role. Ivan is an eligible member. Activating membership gives the active role immediately. It also makes the eligible role visible, and that role needs a second activation with its own approval. Microsoft calls this activating twice: first the group, then the role. An approval on the second step does not protect what the first step already gives. For groups used to elevate into Entra roles, Microsoft recommends requiring approval on member activation.
 
 Group-based eligibility moves the gate to the group. The risks:
 - **Owners skip PIM.** An owner can add members directly, permanently, with no approval.

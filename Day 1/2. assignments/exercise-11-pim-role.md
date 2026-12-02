@@ -2,13 +2,13 @@
 
 ## Assignment
 
-Give helpdesk temporary password-reset access through PIM.
+Give Ivan temporary password-reset access through PIM.
 
 Your task is to:
-- Remove helpdesk's role from the Finance AU.
-- Make helpdesk Eligible for Helpdesk Administrator for one day.
-- Require MFA, a reason, approval by `approver`, and a maximum activation of one hour.
-- Reset Beth's password before activation, after approval, and after deactivation.
+- Remove Ivan's role from the Finance AU.
+- Make Ivan Eligible for Helpdesk Administrator for one day.
+- Require MFA, a reason, approval by `hannah.brooks`, and a maximum activation of one hour.
+- Reset Sara's password before activation, after approval, and after deactivation.
 - Find the activation in PIM's audit history.
 
 Before activation — result: ____________________

@@ -1,6 +1,6 @@
 # Exercise 14 Give a partner access, then close requests
 
-Use two tenants. In the host, admin builds the package and approver reviews requests. In the partner tenant, Sam uses a separate browser profile. Start with no guest account for Sam in the host.
+Use two tenants. In the host, admin builds the package and Hannah reviews requests. In the partner tenant, Sam uses a separate browser profile. Start with no guest account for Sam in the host.
 
 ## Set up the partner
 
@@ -15,13 +15,13 @@ Use two tenants. In the host, admin builds the package and approver reviews requ
 6. Open **Entra ID → Groups → All groups → New group**. Choose **Security**, name it **Project Readers**, choose **Assigned**, and **Create** with no members or directory roles.
 7. Under **ID Governance → Entitlement management → Catalogs → New catalog**, enter **Partner Projects**, add a description, set **Enabled** and **Enabled for external users** to **Yes**, then **Create**. Open the catalog → **Resources → Add resources → Groups and Teams**. Select **Project Readers**, then **Add**.
 8. Open **Entitlement management → Access packages → New access package**. Name it **Partner Reader**, describe the project access, and select **Partner Projects**. Under **Resource roles → Groups and Teams**, select **Project Readers** and choose **Member**.
-9. Under **Requests**, choose **For users not in your directory → Specific connected organizations → Add directories → Training Partner → Select**. Under **Who can request access**, select **Self**. Require a reason and one approval stage. Choose **Specific approvers → approver**.
-10. Under **Lifecycle**, set expiry to **Number of days → 180**. Enable access reviews, select **Quarterly**, set the review window to **30 days**, and choose **Specific reviewers → approver**. Select **Review + create → Create**. Open **Partner Reader → Overview** and copy the **My Access portal link**. Save this exact URL for the retry. [Request policy settings](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-request-policy) · [Access reviews](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-reviews-create)
+9. Under **Requests**, choose **For users not in your directory → Specific connected organizations → Add directories → Training Partner → Select**. Under **Who can request access**, select **Self**. Require a reason and one approval stage. Choose **Specific approvers → Hannah Brooks**.
+10. Under **Lifecycle**, set expiry to **Number of days → 180**. Enable access reviews, select **Quarterly**, set the review window to **30 days**, and choose **Specific reviewers → Hannah Brooks**. Select **Review + create → Create**. Open **Partner Reader → Overview** and copy the **My Access portal link**. Save this exact URL for the retry. [Request policy settings](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-request-policy) · [Access reviews](https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-reviews-create)
 
 ## Request access and prove it was delivered
 
 1. **Sam:** Open the saved link in the partner browser profile. Sign in, choose **Request access**, give a reason, and select **Submit request**. In **My Access → Request history**, check for **Pending approval**.
-2. **Approver:** Open **My Access → Approvals → Pending**, select Sam's request for **Partner Reader**, then **Approve** and confirm.
+2. **Hannah:** Open **My Access → Approvals → Pending**, select Sam's request for **Partner Reader**, then **Approve** and confirm.
 3. **Admin:** Open **Partner Reader → Assignments** and wait for **Delivered**. Sam can complete any redemption prompt. Under **Entra ID → Groups → Project Readers → Members**, refresh and find Sam. Record the first request's time under **Partner Reader → Requests**.
 
 ## Remove access, then block another request
