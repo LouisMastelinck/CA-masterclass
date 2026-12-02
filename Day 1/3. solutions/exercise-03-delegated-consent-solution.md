@@ -6,7 +6,10 @@
 
    ![Graph Explorer's approval-required prompt and justification field](images/exercise-03-approval-required.png)
 
-4. Switch to the account you used to create the training tenant (the lab Global Administrator selected as reviewer), then open **Entra ID → Enterprise apps → Activity → Admin consent requests → My Pending**. Select **Graph Explorer**, choose **Review permissions and consent**, check the requested permission and requester, then approve by granting admin consent.
+4. Switch to the account you used to create the training tenant (the lab Global Administrator selected as reviewer), then open **Entra ID → Enterprise apps → Activity → Admin consent requests**. The request is available under **My Pending** or **All (Preview)**. In **All (Preview)**, select **Graph Explorer**, then choose **Review permissions and consent** in the **Details** pane. Check the requested permission and requester, then approve by granting admin consent.
+
+   ![Admin consent requests page with the Graph Explorer request selected](images/exercise-03-admin-consent-request-review.png)
+
 5. Sign back in to Graph Explorer as Ethan and run the two message requests below. Replace `<domain>` with Sara's training domain and record each HTTP status.
 
 | Request URL | Expected |
