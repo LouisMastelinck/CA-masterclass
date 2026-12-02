@@ -2,10 +2,10 @@
 
 1. As lab admin, open **Entra ID → Roles & admins → Admin units → Add**. Enter **App Mailboxes**, leave **Restricted management administrative unit** at **No**, then select **Review + create → Create**.
 2. Open **App Mailboxes → Users → Add member**. Search for **Ethan**, select the user, then **Select**. Refresh **Users** and confirm only Ethan appears. In **Overview** or **Properties**, copy the administrative unit's **Object ID**.
-3. In the PowerShell session from exercise 5, enter the two object IDs below. For the service principal, use **Enterprise applications → Mail Reader → Overview → Object ID**. Sign in to Exchange as the prepared Exchange admin.
+3. In the PowerShell session from exercise 5, connect to Exchange Online and sign in as the prepared Exchange admin when prompted. Enter the two object IDs below. For the service principal, use **Enterprise applications → Mail Reader → Overview → Object ID**.
 
 ```powershell
-Connect-ExchangeOnline -UserPrincipalName "admin@$domain"
+Connect-ExchangeOnline
 $spId = '<mail-reader-enterprise-app-object-id>'
 $auId = '<app-mailboxes-object-id>'
 New-ServicePrincipal -AppId $clientId -ObjectId $spId -DisplayName 'Mail Reader'
