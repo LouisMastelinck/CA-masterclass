@@ -28,6 +28,8 @@ Before exercise 14, in the isolated host open **ID Governance → Entitlement ma
 
 Run [create-lab-population.ps1](create-lab-population.ps1) with PowerShell 7 and Azure CLI, signed in as the lab admin (`az login --allow-no-subscriptions`). It creates 20 synthetic users with metadata (job title, department, office, usage location) and 10 security groups: seven department teams, IT Helpdesk nested inside IT Team, Department Managers, and an All Employees group that nests every department team. One user (Legal) stays outside all groups on purpose. The script is safe to re-run; it skips anything that already exists. Users keep the shared starting password all day; no reset is forced at first sign-in, so share it only with the class and rotate or delete the accounts afterwards.
 
+At the end, the script prints four lines for the class chat: the signed-in account's email and display name, the UPN domain, and the tenant ID. Check that the email is the one used for registration and the name is your own; replace any placeholders. Never post the password.
+
 Run the script before class: exercise 2 uses these users and groups.
 
 Exercise 2 assigns licenses through groups. Keep one license with at least five free seats, for example Microsoft Entra ID P2, plus two free seats of a license that includes Exchange Online, for example Microsoft 365 E5, for Ethan and Sara. Group-based licensing itself needs Entra ID P1 for the receiving users. Mailbox provisioning after the exercise can take from minutes to a few hours; see the instructor notes for the fallback.

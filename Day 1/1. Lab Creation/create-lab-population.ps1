@@ -245,3 +245,22 @@ $plainPassword = $null
 Write-Host "`nDone. Created or verified $($users.Count) users and $($groups.Count) groups." -ForegroundColor Green
 Write-Host 'Nested: IT Helpdesk inside IT Team; all department teams inside All Employees.'
 Write-Host 'Larry Dawson (Legal) is intentionally in no group.'
+
+$contactEmail = '<your registration email>'
+$participantName = '<your first and last name>'
+try {
+    $profile = Invoke-Az @('rest', '--method', 'GET',
+        '--url', 'https://graph.microsoft.com/v1.0/me?$select=displayName,mail') | ConvertFrom-Json
+    if ($profile.mail) { $contactEmail = $profile.mail }
+    if ($profile.displayName) { $participantName = $profile.displayName }
+} catch {
+    Write-Warning "Could not read the signed-in user's profile: $_"
+}
+
+Write-Host "`nPost these four lines in the chat:"
+Write-Host 'Check that the email is the one you registered with and the name is yours; replace any placeholders.'
+Write-Host $contactEmail
+Write-Host $participantName
+Write-Host $Domain
+Write-Host $account.tenantId
+Write-Host 'Never post the password.'
