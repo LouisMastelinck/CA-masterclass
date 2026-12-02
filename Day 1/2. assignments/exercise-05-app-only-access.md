@@ -9,7 +9,30 @@ Your task is to:
 - Register `Mail Reader` as a single-tenant app with no delegated permissions.
 - Add Microsoft Graph **application** `Mail.Read` and grant admin consent.
 - Add a client secret with the default expiry. Note what happens, then create a secret that fits the rule.
-- Use the supplied helper to request an app token and test both mailboxes.
+- Use PowerShell 7 and the supplied helper to request an app token and test both mailboxes. These commands are for PowerShell, not the Azure CLI.
+
+### Run the mailbox test
+
+In **Azure Cloud Shell**, select **PowerShell**. Cloud Shell can't access the course folder on your computer, so upload the single file `mail-test.ps1` from `Day 1/1. Lab Creation` using **Manage files → Upload**. It uploads into your home directory. Load it and stop if the file is missing:
+
+```powershell
+$helperPath = Join-Path $HOME 'mail-test.ps1'
+if (-not (Test-Path $helperPath)) { throw "Upload mail-test.ps1 to $HOME first." }
+. $helperPath
+```
+
+In local PowerShell 7, open the course folder containing `1. Lab Creation` and load the helper with `. './1. Lab Creation/mail-test.ps1'`.
+
+Once the helper is loaded, replace the placeholders and run:
+
+```powershell
+$tenantId = '<tenant-id>'
+$clientId = '<mail-reader-client-id>'
+$domain = '<training-domain>'
+$token = Request-MailToken -TenantId $tenantId -ClientId $clientId
+Test-MailboxAccess -Token $token -Mailbox "ethan.reed@$domain"
+Test-MailboxAccess -Token $token -Mailbox "sara.jenkins@$domain"
+```
 
 | | Your prediction | Result |
 |---|---|---|

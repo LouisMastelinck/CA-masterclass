@@ -1,4 +1,5 @@
-# Load from the course folder with: . './1. Lab Creation/mail-test.ps1'
+# Local: from the course folder, . './1. Lab Creation/mail-test.ps1'
+# Azure Cloud Shell: after uploading this file to $HOME, . "$HOME/mail-test.ps1"
 # Requires PowerShell 7. Only use with the synthetic training mailboxes.
 # Loading this file makes no network requests.
 
