@@ -1,6 +1,6 @@
 # Exercise 2 Let the group hand out licenses
 
-Use the users and groups that `create-lab-population.ps1` created. None of the lab users start with a license, including `ethan.reed` and `sara.jenkins`. Group-based licensing needs Entra ID P1 for every user who receives a license through a group.
+Use the users and groups that `create-lab-population.ps1` created. None of the lab users start with a license, including `ethan.reed` and `sara.jenkins`. Group-based licensing needs Entra ID P1 for every user who receives a license through a group. Assign and remove licenses in the **Microsoft 365 admin center** ([admin.microsoft.com](https://admin.microsoft.com) → **Billing → Licenses**); the Entra portal only shows the result.
 
 ## Part A License the mailbox users
 
