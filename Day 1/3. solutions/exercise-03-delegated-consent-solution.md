@@ -17,6 +17,10 @@
 | `https://graph.microsoft.com/v1.0/me/messages?$top=1&$select=subject` | **200** and an entry from Ethan's mailbox |
 | `https://graph.microsoft.com/v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=subject` | **403** because Ethan has no access to Sara's mailbox |
 
+After approval, the request for Ethan's messages should return **200**, as in this example:
+
+![Successful Graph Explorer request returning a message from Ethan's mailbox](images/exercise-03-approved-mail-read.png)
+
 Graph Explorer uses Ethan's delegated permission. The approval grants the app permission to act for signed-in users; it doesn't grant app-only access to every mailbox. A **401** means sign-in needs attention. A **404** calls for checking the address and mailbox.
 
 **Cleanup.** Restore the original **User consent for applications** and **Admin consent requests** settings recorded in step 1.
