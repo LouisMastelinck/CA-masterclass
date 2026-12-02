@@ -20,20 +20,17 @@ Your task is to:
 - Assign your chosen license to `Finance Team`. After processing, check Fiona again and note where the portal says her license comes from.
 - Remove Frank Mitchell from `Finance Team` and watch what happens to his license.
 - Attempt to assign the same license to `All Employees`. If the portal prevents completion, record its exact warning and the available-seat count; don't switch to a larger subscription just for this step. Inspect the group's direct members.
-- Assign the same license to Fiona **directly** as well. Then remove the license assignment from `Finance Team` and compare Fiona with Freya Bennett.
 
 | | Your prediction | Result |
 |---|---|---|
 | Fiona after the `Finance Team` assignment | ______ | ______ |
 | Frank after leaving `Finance Team` | ______ | ______ |
 | Users licensed through `All Employees` | ______ | ______ |
-| Fiona and Freya after the group license is removed | ______ | ______ |
 
 1. What does Microsoft document about licensing nested groups? Did the blocked attempt show that behavior?
 2. The portal refuses a **direct** license for a user without a usage location, yet a **group** assignment still works for that user. What happens instead, and why does the lab script set `usageLocation` anyway?
-3. While Fiona held the same license directly and through `Finance Team`, how many seats did she use?
-4. HR wants every new hire licensed on day one without tickets. Exercise 16 builds groups whose members come from a rule on user attributes. Sketch how you would combine the two.
+3. HR wants every new hire licensed on day one without tickets. Exercise 16 builds groups whose members come from a rule on user attributes. Sketch how you would combine the two.
 
-Re-add Frank to `Finance Team`, remove every license assignment from part B, and check that no lab user keeps a license when you've finished. Keep the `Mailbox Users` assignment from part A: the next exercises need those mailboxes. Before you start exercise 3, send a test message to Ethan's and Sara's mailboxes and confirm each user can open their own.
+Re-add Frank to `Finance Team`, remove the `Finance Team` license assignment, and remove the `All Employees` assignment if it was accepted. Check that no lab user keeps a license when you've finished. Keep the `Mailbox Users` assignment from part A: the next exercises need those mailboxes. Before you start exercise 3, send a test message to Ethan's and Sara's mailboxes and confirm each user can open their own.
 
 [Solution](<../3. solutions/exercise-02-group-licensing-solution.md>)
