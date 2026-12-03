@@ -16,7 +16,7 @@ Keep Ethan free of admin roles. Keep Sara free of admin roles and mailbox delega
 
 | Exercise | What learners should prove |
 |---|---|
-| 1 | Three actions become blocked for Ethan. Reading Sara's job title still works. Admin can still perform all three actions. Learners also check tenant creation, guest visibility, and invitation domains. |
+| 1 | App registration, both group creation types, and guest invitations become blocked for Ethan. Reading Sara's job title still works. Admin can still register an app, create a security group, and invite a guest. If Microsoft 365 group creation already failed before the change, the after test is inconclusive. Learners also check tenant creation, guest visibility, and invitation domains. |
 | 2 | Ethan and Sara get their Exchange license through `Mailbox Users` and mailbox provisioning starts. The Finance Team assignment licenses its three members as inherited. Frank loses the license on leaving the group. In the screenshot, the All Employees attempt shows an insufficient-license warning, 20 of 25 available seats, and 26 displayed members. Record it as blocked; Microsoft docs establish the nested-group limitation, but this attempt doesn't demonstrate licensing behavior or explain the picker warning. Before Exercise 16, ensure Frank is back in Finance Team; its MemberOf test expects the original membership. |
 | 3 | Learners block user consent and enable the admin consent request workflow. Ethan submits a delegated `Mail.Read` request, the admin reviewer approves it, Graph Explorer reads Ethan's mailbox, and Sara's is denied. |
 | 4 | Pairs swap consent links. After Accept, the address bar shows `tenant=` with the consenting tenant. The partner's app appears under Enterprise applications only, with the same client ID and a different object ID, and Admin consent lists delegated User.Read. Post a fallback link from your own multitenant app for anyone without a partner. AADSTS50020 means the publisher kept the app single-tenant. A wrong browser account doesn't give 50020 with an `organizations` link: it consents in that account's tenant or asks for admin approval, so insist on InPrivate and check `tenant=` after Accept. |
@@ -37,6 +37,8 @@ Keep Ethan free of admin roles. Keep Sara free of admin roles and mailbox delega
 
 Microsoft documents an Exchange permission cache of **30 minutes to 2 hours**. The RBAC test command bypasses it; Graph requests do not. Prepare a working scoped app as a backup demonstration. Continue with AU and PIM exercises while waiting, then retest. A new token does not clear Exchange's cache. Sara's continued access is not a pass.
 
+For exercise 1, Microsoft says group creation settings can take up to 15 minutes to take effect.
+
 For PIM, existing MFA may satisfy the activation requirement. Check current membership or role status and use a fresh sign-in when testing removal. Allow at least five minutes before judging PIM group-membership removal.
 
 Exercise 2 licenses Ethan and Sara live. The license lands within minutes, but Exchange mailbox provisioning can take from minutes to a few hours. Rehearse the timing in your tenant. If you can't absorb a stall, license Ethan and Sara through the `Mailbox Users` group the day before class and let learners verify the inheritance instead of assigning it; part B is unaffected. Mailboxes must work before exercise 3.
@@ -49,7 +51,7 @@ Exercise 16 part B needs Microsoft Entra ID Governance, which Microsoft 365 E5 d
 
 ## Cleanup
 
-Turn off any application policies (Enterprise apps → Application policies) and the Exercise 14 Conditional Access policy. Remove app grants, Exchange role assignments and service-principal references, lab apps, AU role assignments, group license assignments, and PIM assignments. Remove Olivia from the restricted AU before deleting it. Remove the Exercise 14 access package, catalog, connected organization, and lab-created guest. Remove test users, groups, and other guests when no longer needed. Restore recorded consent, guest lifecycle, partner access and trust, and PIM role settings if reusing the tenant.
+Turn off any application policies (Enterprise apps → Application policies) and the Exercise 14 Conditional Access policy. Remove app grants, Exchange role assignments and service-principal references, lab apps, AU role assignments, group license assignments, and PIM assignments. Remove Olivia from the restricted AU before deleting it. Remove the Exercise 14 access package, catalog, connected organization, and lab-created guest. Remove test users, groups, and other guests when no longer needed. Restore recorded exercise 1 settings, consent, guest lifecycle, partner access and trust, and PIM role settings if reusing the tenant.
 
 For Graph Explorer, remove only grants added for this class. Preserve unrelated grants and apps.
 

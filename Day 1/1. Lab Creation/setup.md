@@ -49,7 +49,7 @@ Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 
 ## Starting state
 
-- Record the original settings. In this isolated training tenant, prepare exercise 1 so Ethan can register apps, create security groups, and invite guests. Never prepare this baseline in a work or customer tenant. If a baseline action cannot be enabled, record its actual result and explain why.
+- Record the original settings. In this isolated training tenant, prepare exercise 1 so Ethan can register apps, create security and Microsoft 365 groups, and invite guests. Never prepare this baseline in a work or customer tenant. If a baseline action cannot be enabled, record its actual result and explain why.
 - Confirm Ethan has no Application Developer role or mailbox delegation.
 - For exercise 1, confirm Ethan can open Sara's profile in the training portal; her job title **Sales Representative** comes from the lab script. Use guest test addresses permitted by the tenant's domain settings.
 - Do not preconfigure consent settings or pregrant Graph Explorer's delegated `Mail.Read`; learners set **User consent for applications** to **Do not allow user consent** and enable the admin consent request workflow during exercise 3. Record both original settings so they can be restored after class.

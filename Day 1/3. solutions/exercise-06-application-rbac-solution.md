@@ -12,7 +12,16 @@ New-ServicePrincipal -AppId $clientId -ObjectId $spId -DisplayName 'Mail Reader'
 New-ManagementRoleAssignment -Name 'Mail Reader Read' -App $spId -Role 'Application Mail.Read' -RecipientAdministrativeUnitScope $auId
 ```
 
-If `New-ServicePrincipal` reports that the object ID is already used, the Exchange service principal already exists; continue without recreating it. If `New-ManagementRoleAssignment` says to run `Enable-OrganizationCustomization`, run that command once in this Exchange organization, then retry the role assignment. This is a one-time organization setting.
+If `New-ServicePrincipal` reports that the object ID is already used, the Exchange service principal already exists; continue without recreating it.
+
+**If the role assignment asks for `Enable-OrganizationCustomization`:**
+
+- Check the connected account and tenant with `Get-ConnectionInformation | Format-List UserPrincipalName, TenantID, Organization`. Compare `TenantID` with the tenant ID in **Entra ID → Overview**. `Organization` can be blank for an interactive connection; that alone does not mean the tenant is wrong. If the tenant is wrong, disconnect and reconnect with the correct tenant account.
+- Check `Get-OrganizationConfig | Format-List IsDehydrated`. If it is `True`, run `Enable-OrganizationCustomization` once, then retry the assignment. If it is `False`, customization is already enabled; do not keep rerunning the command.
+- If customization is enabled but the assignment still fails, allow time and retry in a fresh Exchange session. Propagation is a possible cause, not a confirmed diagnosis. Reports of waiting up to 24 hours are unverified community guidance, not a Microsoft-documented guarantee.
+- If enabling customization returns an error, investigate that error. Also verify the signed-in account has an active Exchange Administrator role and the required Exchange delegating role assignment.
+
+You can revoke the broad Entra `Mail.Read` grant in exercise 7 while waiting, but the app may lose access to **both** mailboxes until the scoped Exchange assignment exists and takes effect. Do not expect the exercise 7 access results before then.
 
 4. Run both tests for each mailbox. The first command asks Exchange whether its role covers that mailbox. The second makes a real Graph request as Mail Reader.
 
@@ -30,4 +39,4 @@ foreach ($mailbox in "ethan.reed@$domain", "sara.jenkins@$domain") {
 
 Sara's **200** comes from the tenant-wide Entra grant. Keep both grants until exercise 7.
 
-[Exchange application RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac) · [Add AU members](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-members-add)
+[Exchange application RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac) · [Organization customization](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/enable-organizationcustomization?view=exchange-ps) · [Connection information](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-connectioninformation?view=exchange-ps) · [Add AU members](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-members-add)
