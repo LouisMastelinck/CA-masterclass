@@ -17,6 +17,10 @@ foreach ($mailbox in "ethan.reed@$domain", "sara.jenkins@$domain") {
 | Ethan | True | 200 / Allowed |
 | Sara | False | 403 / Denied |
 
+Example result after the change takes effect (the domain and administrative unit ID are anonymized):
+
+![Exchange RBAC and Graph results showing Ethan allowed and Sara denied](images/exercise-07-scoped-mail-results.png)
+
 If Sara still returns **200**, confirm the broad grant is gone and check for another mail role. Exchange can cache access for 30 minutes to 2 hours. Continue with exercise 8 and repeat step 3 later. A **401** or **404** leaves the test inconclusive.
 
 [Revoke an admin grant](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions) · [Exchange permissions and caching](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac)
