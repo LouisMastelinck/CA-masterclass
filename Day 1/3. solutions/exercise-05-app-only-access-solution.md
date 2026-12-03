@@ -31,7 +31,7 @@ Check the exact error text in rehearsal, and whether the expiry list already hid
 
 ## Answers
 
-1. `Mail.Read` as an **application** permission lets the app read every mailbox in the tenant. No user signs in, so there is no overlap with a user's own access to limit it. Ethan's delegated access in Graph Explorer only reached Ethan's own mail.
+1. `Mail.Read` as an **application** permission lets the app read every mailbox in the tenant. No user signs in, so there is no overlap with a user's own access to limit it. Delegated access in Graph Explorer as Ethan is limited by Ethan's own mailbox access.
 2. No. Application policies check a secret when it's **added**. Existing secrets keep working until they expire. Find and remove long-lived secrets yourself.
 3. With a certificate, where only the app holds the private key, or with a federated credential, where it trusts a token from another identity provider such as GitHub Actions. Neither leaves a shared secret in a script or config file.
 4. Set **Applies to** to **All applications with exclusions** and add the pipeline's service principal under **Excluded callers**. **Excluded apps** is different: it exempts the app being changed, not who changes it.
