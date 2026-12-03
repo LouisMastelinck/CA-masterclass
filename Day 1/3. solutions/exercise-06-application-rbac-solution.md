@@ -12,6 +12,18 @@ New-ServicePrincipal -AppId $clientId -ObjectId $spId -DisplayName 'Mail Reader'
 New-ManagementRoleAssignment -Name 'Mail Reader Read' -App $spId -Role 'Application Mail.Read' -RecipientAdministrativeUnitScope $auId
 ```
 
+**What these commands do:**
+
+| Command | Purpose |
+|---|---|
+| `Connect-ExchangeOnline` | Connects to Exchange Online. |
+| `$spId = ...` | Stores the Mail Reader **Object ID** from **Enterprise applications**. This identifies the existing Entra service principal, not the app registration's Object ID. |
+| `$auId = ...` | Stores the **App Mailboxes** administrative unit's Object ID. |
+| `New-ServicePrincipal` | Creates an Exchange-side reference to the existing Entra service principal. It does **not** create another app or another Entra service principal. `$clientId` is the Application (client) ID; `$spId` is the enterprise application's Object ID. |
+| `New-ManagementRoleAssignment` | Assigns Exchange's **Application Mail.Read** role to the app, scoped to mailboxes in **App Mailboxes**. |
+
+Think of it as: **existing app → Exchange reference → scoped permission**. This Exchange assignment does not limit a separate tenant-wide Entra grant; exercise 7 removes that broad grant.
+
 If `New-ServicePrincipal` reports that the object ID is already used, the Exchange service principal already exists; continue without recreating it.
 
 **If the role assignment asks for `Enable-OrganizationCustomization`:**
@@ -36,6 +48,12 @@ foreach ($mailbox in "ethan.reed@$domain", "sara.jenkins@$domain") {
 |---|---|---|
 | Ethan | True | 200 |
 | Sara | False | 200 |
+
+Example Exchange RBAC results: Ethan is in scope and Sara is outside the scope. The administrative unit object ID varies by tenant.
+
+![Exchange authorization test for Ethan showing InScope True](images/exercise-06-ethan-in-scope.png)
+
+![Exchange authorization test for Sara showing InScope False](images/exercise-06-sara-out-of-scope.png)
 
 Sara's **200** comes from the tenant-wide Entra grant. Keep both grants until exercise 7.
 
