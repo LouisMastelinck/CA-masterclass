@@ -6,7 +6,7 @@
 4. Still as **Global Administrator**, reopen Olivia's profile and try saving **Executive Coordinator**. Without a role in this AU, the edit should be unavailable or denied. Refresh and check that **Executive Assistant** remains.
 5. As **admin**, open **Executive Support → Roles and administrators → User Administrator → Add assignments**. Choose **Hannah Brooks → Select → Add**. If prompted for assignment type, choose **Active** and complete **Assign**.
 6. In **Hannah's** browser profile, sign in again. Repeat step 4 and refresh. This time the title should read **Executive Coordinator**.
-7. As **admin**, open **Entra ID → Monitoring & health → Audit logs**. Set the date to the lab period, select **RoleManagement** under category, and open the role assignment event. Check the target and the account that made the change.
+7. ~~As **admin**, open **Entra ID → Monitoring & health → Audit logs**. Set the date to the lab period, select **RoleManagement** under category, and open the role assignment event. Check the target and the account that made the change.~~
 
 A Global Administrator can grant an AU-scoped role, including to themselves. The assignment leaves an audit record.
 
