@@ -19,7 +19,7 @@ Short assignments with separate solutions, following the CA masterclass format. 
 | [13](<2. assignments/exercise-13-pim-group.md>) | Activate group membership through PIM | 25 min |
 | [14](<2. assignments/exercise-14-partner-access.md>) | Give a B2B partner access through a package, then test MFA trust | 65 min |
 | [15](<2. assignments/exercise-15-layered-pim.md>) | Layered PIM: active and eligible roles, then the owner bypass | 45 min |
-| [16](<2. assignments/exercise-16-dynamic-groups.md>) | Let a rule pick the members: dynamic groups and MemberOf | 30 min |
+| [16](<2. assignments/exercise-16-dynamic-groups.md>) | Let a rule pick the members: dynamic groups | 30 min |
 
 Allow 7 hours 5 minutes for exercises, plus explanations, breaks, and service delays. See the [instructor notes](<1. Lab Creation/instructor-notes.md>).
 

@@ -17,7 +17,7 @@ Technical documentation checked 29 November 2026. Maester supplies ideas for set
 | 13: PIM groups | [PIM for Groups](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups), [Group settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-role-settings), [Member assignments](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/groups-assign-member-owner) |
 | 14: Partner access | See the additional references below |
 | 15: Layered PIM | [Make a group eligible for a role](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/groups-concept), [Activate twice: group, then role](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-eligible-activate), [Activate a role](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role) |
-| 16: Dynamic groups | [Dynamic membership rules](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership), [MemberOf Next and Transitive Reports To](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-advanced), [Deprecated memberOf preview](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-member-of) |
+| 16: Dynamic groups | [Dynamic membership rules](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership) |
 
 Maester inspiration for exercise 1:
 

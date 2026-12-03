@@ -9,6 +9,8 @@ In the isolated training tenant, use the lab admin (Global Administrator) to:
 
    ![Admin consent request settings with the Global Administrator role selected as a reviewer](images/exercise-03-admin-consent-reviewers.png)
 
+3. Reopen **Admin consent settings** and confirm the request setting is **Yes** and **Global Administrator** is listed as a reviewer before starting Part B. If **Request approval** is not available during the test, wait for the workflow to become active and retry.
+
 ## Part B Request delegated Mail.Read
 
 Use Graph Explorer as Ethan to see how delegated permissions work.
@@ -25,6 +27,12 @@ Scenario 2 — `GET /v1.0/users/sara.jenkins@<domain>/messages?$top=1&$select=su
 - Status and result: ____________________
 
 Did approving `Mail.Read` let Ethan read everyone's mailbox? Explain why.
+
+## Optional variation: a real third-party app
+
+Sessionize offers Microsoft sign-in. In a private browser window, visit [Sessionize's sign-in page](https://sessionize.com/create-account), select **Microsoft**, and use **only Ethan's training account**. If a consent or approval prompt appears, read the publisher and requested permissions. Compare it with the Graph Explorer prompt; do not accept or submit an approval request.
+
+Sessionize is an external service. Signing in may share profile details or create a Sessionize account without a separate consent prompt if access was already granted. If no prompt appears, stop and record that result; don't assume which permissions were granted.
 
 Leave both settings in place for the remaining exercises. Restore the recorded values during course cleanup if the tenant will be reused.
 

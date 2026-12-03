@@ -14,7 +14,7 @@ Ethan can also look up Sara's job title. Members normally see basic profile deta
 
 Guest settings answer three separate questions. Who can invite a guest? Which domains can receive invitations? What can a guest see in the directory once they join? [Microsoft Learn on invitation domains](https://learn.microsoft.com/en-us/entra/external-id/allow-deny-list)
 
-A dynamic group takes its members from a rule on user or device attributes, such as `user.department -eq "Finance"`. Nobody can add members by hand, and the group is only as correct as the attributes. MemberOf rules build a group from the direct members of other assigned groups. Microsoft ended the first `memberOf` preview on 3 November 2026. Its replacement, MemberOf Next, needs ID Governance and updates twice a day, so don't use it to remove access quickly. [Microsoft Learn on MemberOf Next](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-advanced)
+A dynamic group takes its members from a rule on user or device attributes, such as `user.department -eq "Finance"`. Nobody can add members by hand, and the group is only as correct as the attributes.
 
 Security-group creation and Microsoft 365 group creation are separate settings. Hiding the Entra admin portal does not remove permissions.
 

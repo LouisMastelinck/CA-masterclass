@@ -38,8 +38,6 @@ Exercise 2 assigns licenses through groups. Keep one license with at least five 
 
 Use separate browser profiles for admin, Ethan, Ivan, and Hannah, [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), and PowerShell 7.
 
-For exercise 16 part B, the tenant needs Microsoft Entra ID Governance licences, for example a trial. Without them, the instructor demonstrates part B.
-
 Install these modules before class:
 
 ```powershell

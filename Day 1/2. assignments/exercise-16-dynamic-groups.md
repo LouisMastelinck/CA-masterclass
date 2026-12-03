@@ -1,8 +1,8 @@
 # Exercise 16 Let a rule pick the members
 
-Use the users and groups that `create-lab-population.ps1` created. Before starting, confirm `Finance Team` contains Fiona, Frank and Freya; add Frank back if needed. Part A needs Entra ID P1. Part B needs Microsoft Entra ID Governance.
+Use the users and groups that `create-lab-population.ps1` created. Before starting, confirm `Finance Team` contains Fiona, Frank and Freya; add Frank back if needed. Dynamic groups need Entra ID P1.
 
-## Part A Rules on user attributes
+## Rules on user attributes
 
 Your task is to:
 - Create a dynamic user security group `Dyn Finance` with the rule `user.department -eq "Finance"`. Before you save it, use **Validate Rules** on Fiona Carter and Larry Dawson.
@@ -18,27 +18,7 @@ Your task is to:
 | Larry after his department change | ______ | ______ |
 | Members of `Dyn Managers Central` | ______ | ______ |
 
-## Part B MemberOf: a group built from other groups
-
-Microsoft ended the first `memberOf` preview on 3 November 2026. Its replacement, **MemberOf Next**, uses the same rule syntax but runs on **Standard** priority.
-
-Your task is to:
-- Create `Dyn All Staff` with Standard priority. Its rule includes the members of `All Employees`. Predict the member count before you open the group.
-- Change the rule so it uses the seven department teams as source groups instead. Predict again.
-- Create `Dyn Chicago Finance and Sales` from `Finance Team` and `Sales Team`, limited to users in Chicago.
-- Try to use `Dyn Finance` from part A as a source group.
-
-| | Your prediction | Result |
-|---|---|---|
-| `Dyn All Staff` from `All Employees` | ______ | ______ |
-| `Dyn All Staff` from the seven teams | ______ | ______ |
-| `Dyn Chicago Finance and Sales` | ______ | ______ |
-| `Dyn Finance` as a source group | ______ | ______ |
-
 1. Why can't you add Larry to `Dyn Finance` by hand?
 2. Hugo Ramirez is promoted to `Recruiting Manager`. Which group picks him up by itself: `Dyn Managers Central` or the assigned `Department Managers`?
-3. Why did `Dyn All Staff` stay empty the first time?
-4. Would you use a MemberOf group to remove someone's access on their last day? Why?
-5. What happened on 3 November 2026 to groups that still used the first `memberOf` preview?
 
 [Solution](<../3. solutions/exercise-16-dynamic-groups-solution.md>)
