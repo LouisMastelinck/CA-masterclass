@@ -5,11 +5,13 @@
 1. As **lab admin**, open **Entra ID → App registrations → New registration**. Under **Name**, enter `Profile Viewer - <your first name>`, so your partner recognises it. Under **Supported account types**, choose **Multiple Entra ID tenants**, then select **Allow all tenants**. Under **Redirect URI**, choose **Web**, enter `http://localhost/consent`, then select **Register**.
 2. Under **API permissions**, check for Microsoft Graph **User.Read** (Delegated). If it's missing, select **Add a permission → Microsoft Graph → Delegated permissions**, search for `User.Read`, and add it. Then select **Grant admin consent for <your tenant>** and confirm with **Yes**. The **Status** column changes to a green check, **Granted for <your tenant>**. This approves `User.Read` in your home tenant only. Your partner's tenant still needs its own consent through the link.
 3. On **Overview**, copy the **Application (client) ID**. Note the **Object ID** too. That ID belongs to the registration, not to the app in other tenants.
-4. Put your client ID into the link and post it in the chat:
+4. Copy the URL below and replace only `PASTE-APPLICATION-CLIENT-ID-HERE` with the **Application (client) ID** from your app's **Overview**. Do not use the app registration's **Object ID**. Keep the other URL parts unchanged; they specify that any work or school tenant may consent, that the app requests delegated `User.Read`, and that the browser returns to the registered `http://localhost/consent` address. Post the completed, single-line URL in the chat.
 
 ```text
-https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=22222222-2222-4222-8222-222222222222&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&redirect_uri=http%3A%2F%2Flocalhost%2Fconsent
+https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=PASTE-APPLICATION-CLIENT-ID-HERE&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&redirect_uri=http%3A%2F%2Flocalhost%2Fconsent
 ```
+
+For example, if the Application (client) ID were `22222222-2222-4222-8222-222222222222`, replace the placeholder so the URL begins `...?client_id=22222222-2222-4222-8222-222222222222&scope=...`.
 
 | Part | What it means |
 |---|---|
@@ -18,7 +20,7 @@ https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=2222
 | `scope` | The requested permission, `https://graph.microsoft.com/User.Read` |
 | `redirect_uri` | The registered return address, `http://localhost/consent` |
 
-The link writes `:` as `%3A` and `/` as `%2F` inside parameter values.
+The `scope` and `redirect_uri` values are URL-encoded: `:` appears as `%3A` and `/` as `%2F`. Leave them encoded; don't add spaces or line breaks to the URL.
 
 ## Part B Consent to your partner's app
 

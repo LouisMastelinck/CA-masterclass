@@ -13,11 +13,17 @@ Work in pairs. You publish an app, and your partner consents to it in their tena
 1. As lab admin, register `Profile Viewer - <your first name>` as a **multitenant** app. Under **Supported account types**, choose **Multiple Entra ID tenants**, then select **Allow all tenants**. This lets your partner's admin sign in from their tenant. Under **Redirect URI**, choose **Web** and enter `http://localhost/consent`.
 2. Under **API permissions**, keep only Microsoft Graph → **Delegated** → `User.Read`. Select **Grant admin consent for <your tenant>** so `User.Read` is approved in your own tenant.
 3. On **Overview**, copy the **Application (client) ID**. Note the **Object ID** too.
-4. Replace `CLIENT-ID` in this link and post the link in the chat for your partner.
+4. Build the consent link:
+   1. Copy the full URL below.
+   2. In your app's **Overview**, copy **Application (client) ID** (not **Object ID**).
+   3. Replace only `PASTE-APPLICATION-CLIENT-ID-HERE` in the URL with that client ID. Keep the rest of the URL unchanged, and make sure there are no spaces or line breaks.
+   4. Check that the part after `client_id=` is your client ID, then post the complete URL in the chat for your partner.
 
 ```text
-https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=CLIENT-ID&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&redirect_uri=http%3A%2F%2Flocalhost%2Fconsent
+https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=PASTE-APPLICATION-CLIENT-ID-HERE&scope=https%3A%2F%2Fgraph.microsoft.com%2FUser.Read&redirect_uri=http%3A%2F%2Flocalhost%2Fconsent
 ```
+
+Do not replace `organizations`, the `scope`, or the `redirect_uri`. The `scope` and `redirect_uri` values are URL-encoded already.
 
 ## Part B Consent to your partner's app
 
