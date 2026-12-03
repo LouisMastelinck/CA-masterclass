@@ -42,6 +42,4 @@ Reopen each page and confirm the saved value.
 | **Entra ID → External Identities → External collaboration settings → Guest user access** | Select the **most restrictive** option, which limits guests to their own directory objects. Select **Save**. | Refresh and confirm the same option is selected. |
 | On the same page, **Collaboration restrictions** | Read the selected invitation rule. | Record **any domain**, **allow list**, or **block list**. If a list is selected, check **Target domains**. Leave the rule as found. |
 
-Keep **Finance Access**; Exercise 9 uses it.
-
 Microsoft Learn covers the [user settings](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-user-profile-info), [group creation settings](https://learn.microsoft.com/en-us/entra/identity/users/groups-self-service-management#group-settings), [guest settings](https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure), and [invitation domains](https://learn.microsoft.com/en-us/entra/external-id/allow-deny-list).
