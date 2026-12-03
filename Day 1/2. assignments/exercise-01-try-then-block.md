@@ -15,6 +15,9 @@ Ethan is a member with no admin role. Find out what that allows.
 - Block app registration, security-group creation, and Microsoft 365 group creation by users.
 - Limit guest invitations to users with the required admin roles.
 
+> [!NOTE]
+> Changes may not take effect immediately. Allow 15–30 minutes before retesting; Microsoft says the group creation settings can take up to 15 minutes to apply.
+
 Sign in again as Ethan. Repeat with new app and group names and the second test guest address.
 
 | Action as Ethan | Before | After |

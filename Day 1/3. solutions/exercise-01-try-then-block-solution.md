@@ -23,7 +23,10 @@ Record the original value before changing each setting.
 | **Entra ID → Groups → Settings → General** | **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** | **No → Save**. This is separate from the security-group setting. |
 | **Entra ID → External Identities → External collaboration settings → Guest invite settings** | Who can invite guests | Choose the option for **specific admin roles**, then **Save**. |
 
-Reopen each page and confirm the saved value. Microsoft says the group settings can take up to 15 minutes to take effect.
+Reopen each page and confirm the saved value.
+
+> [!NOTE]
+> Changes may not take effect immediately. Allow 15–30 minutes before retesting; Microsoft says the group creation settings can take up to 15 minutes to apply.
 
 ## Test again
 
