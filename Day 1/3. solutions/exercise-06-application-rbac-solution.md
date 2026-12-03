@@ -28,29 +28,31 @@ If `New-ServicePrincipal` reports that the object ID is already used, the Exchan
 
 **If the role assignment asks for `Enable-OrganizationCustomization`:**
 
-- **Confirm the connection.** Run:
+- **1. Confirm the connection and tenant.** Run:
 
    ```powershell
    Get-ConnectionInformation | Format-List UserPrincipalName, TenantID, Organization
    ```
 
    Check that `UserPrincipalName` is the intended lab admin and `TenantID` matches **Entra ID → Overview** for this lab. `Organization` may be blank on an interactive connection; that alone does not indicate a wrong tenant. If the account or tenant is wrong, disconnect and sign in to the correct account.
-- **Check the customization state.** Run:
+- **2. Confirm the required roles are active.** The connected account needs an active **Exchange Administrator** role in Entra and Exchange authorization to assign the Application RBAC role—by membership in **Organization Management** or an equivalent delegating role assignment. If the Entra role was just activated or assigned, reconnect after it is active.
+- **3. Restore and verify the IDs.** A new PowerShell session clears variables. `$spId` must be the Mail Reader enterprise application's **Object ID**; `$auId` must be the **App Mailboxes** administrative unit's Object ID. Assign them again if needed, then confirm the AU resolves:
+
+   ```powershell
+   $spId = '<mail-reader-enterprise-app-object-id>'
+   $auId = '<app-mailboxes-object-id>'
+   Get-AdministrativeUnit -Identity $auId | Format-List DisplayName, Id
+   ```
+
+   The result should show **App Mailboxes**. If an error says `-App` or `-RecipientAdministrativeUnitScope` is null or empty, stop and restore the corresponding variable before retrying.
+- **4. Check the customization state.** Run:
 
    ```powershell
    Get-OrganizationConfig | Format-List IsDehydrated
    ```
 
    `True` means customization has not been enabled; run `Enable-OrganizationCustomization` once, then check again. `False` means it has already been enabled. Do not keep rerunning the enable command: Microsoft documents it as a one-time organization setting.
-- **Verify the required roles for the connected account.** It needs an active **Exchange Administrator** role in Entra and Exchange authorization to assign the Application RBAC role—by membership in **Organization Management** or an equivalent delegating role assignment. If the Entra role was just activated or assigned, reconnect after it is active.
-- **Recheck variables and object IDs**, especially after opening a new PowerShell session. `$spId` must be the Mail Reader enterprise application's **Object ID**; `$auId` must be the **App Mailboxes** administrative unit's Object ID. Confirm the AU resolves:
-
-   ```powershell
-   Get-AdministrativeUnit -Identity $auId | Format-List DisplayName, Id
-   ```
-
-   If `-App` or `-RecipientAdministrativeUnitScope` reports a null or empty argument, restore the corresponding variable before retrying.
-- If all checks pass and Exchange still returns the customization message while `IsDehydrated` is `False`, don't treat that message as proof that customization is disabled. Reconnect once and retry. Microsoft documents no 24-hour propagation guarantee for this error, and its Application RBAC guide does not identify trial tenants as unsupported. If it persists, record the command output and use a known-working lab or instructor demonstration; don't remove the broad Entra grant until the scoped Exchange assignment has been confirmed.
+- **5. Retry once in a fresh Exchange connection.** If `IsDehydrated` is `False` and the account, roles, and IDs are correct, disconnect and reconnect to Exchange Online, then rerun `New-ManagementRoleAssignment`. The customization error alone does not prove that customization is disabled. Microsoft documents no 24-hour propagation guarantee for this error, and its Application RBAC guide does not identify trial tenants as unsupported. If it still fails, record the exact output and use a known-working lab or instructor demonstration.
 
 Do not revoke the broad Entra `Mail.Read` grant in exercise 7 until the scoped Exchange assignment is confirmed. Otherwise, the app may lose access to **both** mailboxes.
 
