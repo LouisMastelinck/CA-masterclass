@@ -1,0 +1,33 @@
+<section id="privperms">
+<div class="head">
+<p class="eyebrow">High-privilege app permissions</p>
+<h2>Some permissions are a Global Administrator</h2>
+</div>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div class="col grow" style="gap:14px">
+<div class="card orange" style="flex:0"><p class="tb">Tier 0: a path to Global Administrator</p></div>
+<table style="font-size:22px">
+<tr><td class="mono" style="width:52%">RoleManagement.ReadWrite.Directory</td><td>Assigns any Entra role, to itself too</td></tr>
+<tr><td class="mono">AppRoleAssignment.ReadWrite.All</td><td>Grants itself any app permission</td></tr>
+<tr><td class="mono">Application.ReadWrite.All</td><td>Adds a secret to any app, then acts as it</td></tr>
+<tr><td class="mono">DelegatedPermissionGrant.ReadWrite.All</td><td>Grants delegated permissions silently</td></tr>
+<tr><td class="mono">UserAuthenticationMethod.ReadWrite.All</td><td>Adds a sign-in method to any admin</td></tr>
+<tr><td class="mono">Policy.ReadWrite.ConditionalAccess</td><td>Switches Conditional Access off</td></tr>
+<tr><td class="mono">Domain.ReadWrite.All</td><td>Adds a federated domain it controls</td></tr>
+</table>
+</div>
+<div class="col" style="width:680px; gap:14px">
+<div class="card blue" style="flex:0"><p class="tb">Tier 1: all data in the tenant</p></div>
+<table style="font-size:22px">
+<tr><th style="width:52%">Permission</th><th>Narrower option</th></tr>
+<tr><td class="mono">Mail.Read, Mail.Send</td><td>Exchange RBAC for apps</td></tr>
+<tr><td class="mono">Files.ReadWrite.All, Sites.*.All</td><td class="mono">Sites.Selected</td></tr>
+<tr><td class="mono">Chat.Read.All</td><td>Resource-specific consent</td></tr>
+<tr><td class="mono">Directory.Read.All</td><td class="mono">GroupMember.Read.All</td></tr>
+</table>
+</div>
+</div>
+<p class="t"><b>Before you grant:</b> can it be delegated? Can it be narrower? If not, use a certificate, review it often, and treat the app’s owners as admins.</p>
+<div class="foot"><span class="lab">Lab 5: Mail.Read is tier 1. Audit: Enterprise applications → Permissions</span><span class="pg"></span></div>
+<aside>Application permissions work without a signed-in user and reach every object they cover. Microsoft's Graph permissions reference warns about two families: permissions that grant authorization, such as RoleManagement.ReadWrite.Directory, AppRoleAssignment.ReadWrite.All and EntitlementManagement.ReadWrite.All, which let an app give more privileges to itself or anyone; and permissions that manage credentials, such as Application.ReadWrite.All, which let an app act as other apps. Directory.ReadWrite.All is ranked just below Directory.AccessAsUser.All. The authentication-method, Conditional Access and domain rows are our own threat analysis: adding a Temporary Access Pass, switching off policies or federating a domain each lead to account takeover. Tier 1 permissions don't make an app an admin, but one leaked secret exposes every mailbox, file or chat. Only Privileged Role Administrator or Global Administrator can consent to Graph application permissions. Source: Microsoft Learn, Microsoft Graph permissions reference; Overview of Microsoft Graph permissions.</aside>
+</section>

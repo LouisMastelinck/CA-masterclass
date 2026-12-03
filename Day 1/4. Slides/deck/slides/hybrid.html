@@ -1,0 +1,41 @@
+<section id="hybrid" class="alt">
+<div class="head">
+<p class="eyebrow">Hybrid identity</p>
+<h2>One user, two directories, one sync</h2>
+</div>
+<!-- on-prem L 0..760, cloud R 1064..1664, h 500. nodes inset 50px; sync arrows at y 360 (out) and 420 (writeback) -->
+<div style="position:relative; width:1664px; height:500px">
+<div style="position:absolute; left:0; top:0; width:760px; height:500px; box-sizing:border-box; background:#FFFFFF; border:4px solid #4D4766; border-radius:28px"></div>
+<div style="position:absolute; left:1064px; top:0; width:600px; height:500px; box-sizing:border-box; background:#FFFFFF; border:4px solid #0B7FA8; border-radius:28px"></div>
+<p class="tb" style="position:absolute; left:50px; top:24px; width:660px; font-size:30px; color:#4D4766">On-premises <span style="font-weight:400">· your data center</span></p>
+<p class="tb" style="position:absolute; left:1114px; top:24px; width:500px; font-size:30px; color:#0B7FA8">Microsoft Entra ID <span style="font-weight:400">· cloud</span></p>
+
+<div class="node fill" style="position:absolute; left:50px; top:100px; width:660px; height:140px; box-sizing:border-box">
+<p style="font-weight:700">Active Directory (domain controllers)</p>
+<p style="font-size:24px">users, groups, devices, passwords · the source of truth</p>
+</div>
+<div class="node blue" style="position:absolute; left:50px; top:330px; width:660px; height:140px; box-sizing:border-box">
+<p style="font-weight:700">Sync: Entra Connect Sync server or Cloud Sync agent</p>
+<p style="font-size:24px">only objects in the selected OUs</p>
+</div>
+<x-connector x1="380" y1="240" x2="380" y2="330" style="color:#4D4766; border-width:4px"></x-connector>
+<p class="t" style="position:absolute; left:400px; top:266px; width:300px; font-size:24px">reads changes</p>
+
+<div class="node" style="position:absolute; left:1114px; top:100px; width:500px; height:140px; box-sizing:border-box">
+<p style="font-weight:700">Cloud-only users, guests, apps</p>
+<p style="font-size:24px">created and managed in Entra</p>
+</div>
+<div class="node orange" style="position:absolute; left:1114px; top:330px; width:500px; height:140px; box-sizing:border-box">
+<p style="font-weight:700">Synced users and groups</p>
+<p style="font-size:24px">On-premises sync enabled: Yes</p>
+</div>
+
+<x-connector x1="710" y1="360" x2="1114" y2="360" style="color:#5A2CC0; border-width:4px"></x-connector>
+<p class="t" style="position:absolute; left:742px; top:278px; width:340px; text-align:center; font-size:22px"><b style="color:#5A2CC0">sync, outbound HTTPS</b><br>every 2–30 min</p>
+<x-connector x1="1114" y1="420" x2="710" y2="420" style="color:#C40C55; border-width:4px; border-style:dashed"></x-connector>
+<p class="t" style="position:absolute; left:742px; top:432px; width:340px; text-align:center; font-size:22px; color:#C40C55"><b>writeback</b><br>passwords, groups</p>
+</div>
+<p class="t"><b>Change a synced user in AD, not in the portal.</b> The next sync cycle overwrites cloud edits to synced attributes.</p>
+<div class="foot"><span class="lab">Background: the lab tenant is cloud-only</span><span class="pg"></span></div>
+<aside>Most organizations still have Active Directory. They don't create their users twice: a sync engine reads AD and creates matching users and groups in Entra ID. The sync engine is either Microsoft Entra Connect Sync, a full sync server you install and patch yourself, or Microsoft Entra Cloud Sync, where the engine runs in Microsoft's cloud and you only install light provisioning agents. Both talk to Entra over outbound HTTPS, so no inbound firewall ports are needed. For synced objects AD stays the source of authority: in the portal those users show On-premises sync enabled = Yes and most attributes are read-only. Writeback is the way back: password writeback lets a self-service password reset in the cloud change the AD password, and group writeback or Cloud Sync group provisioning brings cloud groups to AD. Timings: Connect Sync runs a delta cycle every 30 minutes by default and password hash sync every 2 minutes; Cloud Sync provisions users and groups roughly every 10–20 minutes and password hashes every 2–5 minutes. Security note: an admin role assigned to a synced account follows that account's AD password — keep admins cloud-only. Our lab tenant has no AD, so every lab user is cloud-only. Source: Microsoft Learn, What is Microsoft Entra Connect; Microsoft Entra Cloud Sync FAQ; Implement password hash synchronization.</aside>
+</section>

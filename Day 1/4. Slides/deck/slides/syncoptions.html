@@ -1,0 +1,28 @@
+<section id="syncoptions">
+<div class="head">
+<p class="eyebrow">Connect Sync vs Cloud Sync</p>
+<h2>Two engines, mostly the same result</h2>
+</div>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div class="col grow" style="gap:14px">
+<table style="font-size:22px">
+<tr><th style="width:40%">What you need</th><th style="width:30%">Connect Sync</th><th>Cloud Sync</th></tr>
+<tr><td>Where the engine runs</td><td>Your Windows server, plus a staging server</td><td>Microsoft cloud; light agents on-prem</td></tr>
+<tr><td>High availability, upgrades</td><td>Staging server, you upgrade</td><td>Several agents, auto-upgrade</td></tr>
+<tr><td>Password hash sync, password writeback</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Exchange hybrid attributes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Filtering</td><td>OU, attribute, custom sync rules</td><td>OU, basic attribute scoping</td></tr>
+<tr><td>Sets up pass-through auth or AD FS</td><td>Yes</td><td>No, set up separately</td></tr>
+<tr><td>Cloud groups provisioned to AD</td><td>Group writeback v1</td><td>Yes, also new groups</td></tr>
+<tr><td>Size</td><td>Very large directories</td><td>&lt; 150,000 objects per domain</td></tr>
+</table>
+</div>
+<div class="col" style="width:520px; gap:20px">
+<div class="card blue" style="flex:0"><p class="tb">How users sign in</p><p class="t"><b>Password hash sync</b>: Entra checks the password. Recommended, and the fallback if AD is down.<br><b>Pass-through auth</b>: an agent asks AD.<br><b>Federation</b>: AD FS does it.</p></div>
+<div class="card orange" style="flex:0"><p class="tb">Not synced</p><p class="t">Cloud-only accounts, guests and app registrations. Keep admin accounts cloud-only.</p></div>
+</div>
+</div>
+<p class="t"><b>New deployment, one forest, standard needs:</b> start with Cloud Sync. Need custom sync rules or a very large directory: Connect Sync.</p>
+<div class="foot"><span class="lab">Background: Entra ID → Entra Connect in the admin center</span><span class="pg"></span></div>
+<aside>Both engines create the same synced users and groups in Entra; the difference is where the engine lives and how much you can customize. Connect Sync is the classic installer: a sync engine with a SQL database on a Windows server you patch and upgrade yourself, with a second server in staging mode for disaster recovery. It has the full rule editor, attribute filtering, and its wizard also configures pass-through authentication, AD FS federation and Seamless SSO. Cloud Sync keeps its configuration in the cloud and runs it in the Microsoft Entra provisioning service; on-premises you only install provisioning agents, several for redundancy, and Microsoft upgrades them automatically. It covers password hash sync, password writeback, Exchange hybrid attributes and OU scoping, and it can provision cloud security groups to AD. It doesn't configure PTA or AD FS (those keep working, set up separately) and has no advanced sync rule engine. Microsoft's decision guide treats fewer than 150,000 objects per domain and groups under 50,000 members as ready for Cloud Sync. The two can run side by side for different domains. Password hash sync is the sign-in method Microsoft recommends: it also enables leaked credential detection in Identity Protection. How Entra validates a password-hash-synced password. Entra never receives the password or the AD hash itself. (1) The sync agent pulls the user's NT hash (MD4) from a domain controller over the directory replication protocol; this is why the sync account needs the Replicate Directory Changes and Replicate Directory Changes All permissions. (2) The agent turns the 16-byte hash into a 64-byte value, adds a random 10-byte salt per user, and runs it through PBKDF2 with HMAC-SHA256, 1,000 iterations. (3) It sends the 32-byte result, plus the salt and the iteration count, to Entra over TLS. Nothing is written to the sync server's database. (4) At sign-in the user types the password on the Entra sign-in page. Entra computes the MD4 hash of what was typed, runs the same PBKDF2 steps with the stored salt, and compares the result with the stored value. If they match, the password is correct; MFA and Conditional Access follow as usual. AD is not contacted at all, so sign-in still works when AD is down. Because Entra holds a hash of the hash, a stolen Entra value can't be used for pass-the-hash against AD. Trade-offs: a password changed on-premises works in the cloud only after the next password sync, about 2 minutes; a user disabled in AD can still sign in to the cloud until the next sync cycle; and AD's "password expired" and "account locked" states are not synced. Pass-through authentication does check AD at sign-in, which closes that gap. Both tools are under Entra ID → Entra Connect in the Microsoft Entra admin center; managing them needs the Hybrid Identity Administrator role. Source: Microsoft Learn, Migrate from Microsoft Entra Connect Sync to Cloud Sync: decision guide; Microsoft Entra Cloud Sync FAQ; Choose the right authentication method.</aside>
+</section>
