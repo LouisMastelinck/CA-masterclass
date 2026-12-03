@@ -28,12 +28,31 @@ If `New-ServicePrincipal` reports that the object ID is already used, the Exchan
 
 **If the role assignment asks for `Enable-OrganizationCustomization`:**
 
-- Check the connected account and tenant with `Get-ConnectionInformation | Format-List UserPrincipalName, TenantID, Organization`. Compare `TenantID` with the tenant ID in **Entra ID → Overview**. `Organization` can be blank for an interactive connection; that alone does not mean the tenant is wrong. If the tenant is wrong, disconnect and reconnect with the correct tenant account.
-- Check `Get-OrganizationConfig | Format-List IsDehydrated`. If it is `True`, run `Enable-OrganizationCustomization` once, then retry the assignment. If it is `False`, customization is already enabled; do not keep rerunning the command.
-- If customization is enabled but the assignment still fails, allow time and retry in a fresh Exchange session. Propagation is a possible cause, not a confirmed diagnosis. Reports of waiting up to 24 hours are unverified community guidance, not a Microsoft-documented guarantee.
-- If enabling customization returns an error, investigate that error. Also verify the signed-in account has an active Exchange Administrator role and the required Exchange delegating role assignment.
+- **Confirm the connection.** Run:
 
-You can revoke the broad Entra `Mail.Read` grant in exercise 7 while waiting, but the app may lose access to **both** mailboxes until the scoped Exchange assignment exists and takes effect. Do not expect the exercise 7 access results before then.
+   ```powershell
+   Get-ConnectionInformation | Format-List UserPrincipalName, TenantID, Organization
+   ```
+
+   Check that `UserPrincipalName` is the intended lab admin and `TenantID` matches **Entra ID → Overview** for this lab. `Organization` may be blank on an interactive connection; that alone does not indicate a wrong tenant. If the account or tenant is wrong, disconnect and sign in to the correct account.
+- **Check the customization state.** Run:
+
+   ```powershell
+   Get-OrganizationConfig | Format-List IsDehydrated
+   ```
+
+   `True` means customization has not been enabled; run `Enable-OrganizationCustomization` once, then check again. `False` means it has already been enabled. Do not keep rerunning the enable command: Microsoft documents it as a one-time organization setting.
+- **Verify the required roles for the connected account.** It needs an active **Exchange Administrator** role in Entra and Exchange authorization to assign the Application RBAC role—by membership in **Organization Management** or an equivalent delegating role assignment. If the Entra role was just activated or assigned, reconnect after it is active.
+- **Recheck variables and object IDs**, especially after opening a new PowerShell session. `$spId` must be the Mail Reader enterprise application's **Object ID**; `$auId` must be the **App Mailboxes** administrative unit's Object ID. Confirm the AU resolves:
+
+   ```powershell
+   Get-AdministrativeUnit -Identity $auId | Format-List DisplayName, Id
+   ```
+
+   If `-App` or `-RecipientAdministrativeUnitScope` reports a null or empty argument, restore the corresponding variable before retrying.
+- If all checks pass and Exchange still returns the customization message while `IsDehydrated` is `False`, don't treat that message as proof that customization is disabled. Reconnect once and retry. Microsoft documents no 24-hour propagation guarantee for this error, and its Application RBAC guide does not identify trial tenants as unsupported. If it persists, record the command output and use a known-working lab or instructor demonstration; don't remove the broad Entra grant until the scoped Exchange assignment has been confirmed.
+
+Do not revoke the broad Entra `Mail.Read` grant in exercise 7 until the scoped Exchange assignment is confirmed. Otherwise, the app may lose access to **both** mailboxes.
 
 4. Run both tests for each mailbox. The first command asks Exchange whether its role covers that mailbox. The second makes a real Graph request as Mail Reader.
 
