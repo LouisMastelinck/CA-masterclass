@@ -11,9 +11,9 @@ Important:
 
 Pattern A - trusted/compliant registration gate
 
-1. Open **Microsoft Entra admin center** > **Protection** > **Conditional Access** > **Policies**.
+1. Open **Microsoft Entra admin center** > **Entra ID** > **Conditional Access** > **Policies**.
 2. Open policy `CA - Registration - Safe Context Only` if it already exists. If not, create it once.
-3. Go to **Protection** > **Conditional Access** > **Named locations** and edit the location from Exercise 5 (for example `Current-WAN-IP`) to mark it as a **Trusted location**.
+3. Go to **Entra ID** > **Conditional Access** > **Named locations** and edit the location from Exercise 5 (for example `Current-WAN-IP`) to mark it as a **Trusted location**.
 4. Under **Users**, include `spiderman` and exclude your break-glass account.
 5. Under **Target resources**, choose **User actions** > **Register security information**.
 6. Under **Conditions** > **Locations**, set:

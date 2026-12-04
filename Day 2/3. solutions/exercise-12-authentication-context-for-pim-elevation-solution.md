@@ -4,12 +4,12 @@
 
 Use this path to implement and verify step-up protection for PIM elevation:
 
-1. Go to **Protection** > **Conditional Access** > **Authentication context**.
+1. Go to **Entra ID** > **Conditional Access** > **Authentication context**.
 2. Create a new authentication context:
 	- Name: `PIM-StepUp-SecAdmin`
 	- Description: `Step-up required for Security Administrator role activation`
 	- Publish the context so it can be selected in Conditional Access.
-3. Go to **Protection** > **Conditional Access** > **Policies** and create a policy named `CA - PIM Activation - Security Administrator`.
+3. Go to **Entra ID** > **Conditional Access** > **Policies** and create a policy named `CA - PIM Activation - Security Administrator`.
 4. Under **Users**, include your eligible test user and exclude your break-glass account.
 5. Under **Target resources**, choose **Authentication context** and select `PIM-StepUp-SecAdmin`.
 6. Under **Grant**, select **Grant access** and require the control your lab uses for step-up (for example **Require multifactor authentication** or a stronger **authentication strength**).

@@ -5,7 +5,7 @@
 Create a custom authentication strength that allows only selected phishing-resistant and bootstrap methods.
 
 Your task is to:
-- Go to **Protection** > **Conditional Access** > **Authentication strengths**.
+- Go to **Entra ID** > **Conditional Access** > **Authentication strengths**.
 - Create a new custom authentication strength named `CustomAuthStrength-Admins`.
 - Allow only these methods:
   - **Windows Hello for Business**

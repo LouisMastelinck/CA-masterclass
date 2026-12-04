@@ -6,7 +6,7 @@ Complete the passkey enablement and registration flow like this:
 
 Microsoft Learn uses the term **synced passkey** rather than **software-bound passkey**. In this lab, treat those as the same idea: a passkey saved in a passkey provider and available across the user's devices.
 
-1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)**.
+1. Go to **Entra ID** > **Authentication methods** > **Policies** > **Passkey (FIDO2)**.
 2. Make sure the profile assigned to your test user allows the passkey type you want to test:
 	 - **Device-bound** if you want a passkey that stays on one device.
 	 - **Synced** if you want a passkey stored in a passkey provider such as iCloud Keychain or Google Password Manager.

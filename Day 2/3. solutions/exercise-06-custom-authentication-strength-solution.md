@@ -5,7 +5,7 @@
 Create the custom authentication strength like this:
 
 1. Open **Microsoft Entra admin center**.
-2. Go to **Protection** > **Conditional Access** > **Authentication strengths**.
+2. Go to **Entra ID** > **Conditional Access** > **Authentication strengths**.
 3. Select **New authentication strength**.
 4. Name it `CustomAuthStrength-Admins`.
 5. In allowed methods, select only:

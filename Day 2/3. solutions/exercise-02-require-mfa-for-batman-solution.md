@@ -4,7 +4,7 @@
 
 Use this exact policy build and validation flow:
 
-1. Go to **Protection** > **Conditional Access** > **Policies** and select **New policy**.
+1. Go to **Entra ID** > **Conditional Access** > **Policies** and select **New policy**.
 2. Name the policy `CA - Require MFA - Batman`.
 3. Under **Users**, include `batman` and exclude your break-glass account.
 4. Under **Target resources**, select **All resources (formerly All cloud apps)**.

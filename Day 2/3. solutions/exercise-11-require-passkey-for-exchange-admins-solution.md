@@ -11,7 +11,7 @@ Use this path to implement and verify the control:
 	- Search for and select `superman`, then choose **Add**.
 	- Confirm that `superman` appears under active assignments for the role.
 2. Do not pre-check **Security info** for passkey registration in this lab. Let sign-in and policy enforcement drive registration behavior.
-3. Go to **Protection** > **Conditional Access** > **Policies** and create a policy named `CA - Exchange Admins - Require Passkey`.
+3. Go to **Entra ID** > **Conditional Access** > **Policies** and create a policy named `CA - Exchange Admins - Require Passkey`.
 4. Under **Users**, include **Directory roles** and select **Exchange Administrator**.
 5. Exclude your break-glass account.
 6. Under **Target resources**, select **All resources (formerly All cloud apps)**.

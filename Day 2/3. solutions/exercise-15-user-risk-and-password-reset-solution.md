@@ -4,7 +4,7 @@
 
 Use this path to implement and test the user risk control:
 
-1. Go to **Protection** > **Conditional Access** > **Policies**.
+1. Go to **Entra ID** > **Conditional Access** > **Policies**.
 2. Create a policy named `CA - User Risk - Require Password Change`.
 3. Under **Users**, include `batman` and exclude your break-glass account.
 4. Under **Target resources**, select **All resources (formerly All cloud apps)**.
@@ -51,7 +51,7 @@ Validate the policy:
 
 Review the logs:
 
-17. Go to **Protection** > **Identity Protection** > **Sign-in risk** or the regular **Sign-in logs**.
+17. Go to **ID Protection** > **Risky sign-ins** or the regular **Sign-in logs**.
 18. Look for the sign-in attempt from `batman`.
 19. In the **Conditional Access** tab, confirm that `CA - User Risk - Require Password Change` was applied.
 20. Verify the user risk level shown in the sign-in record was Medium or High.

@@ -6,7 +6,7 @@ Use this setup and verification flow:
 
 1. Create a security group named `SSPR-Enabled`.
 2. Add `batman` to `SSPR-Enabled`.
-3. Go to **Protection** > **Password reset**.
+3. Go to **Entra ID** > **Password reset**.
 4. In **Properties**, enable self-service password reset for the intended scope and target group `SSPR-Enabled`.
 5. In **Registration**, ensure **Require users to register when signing in** is set to **Yes**.
 6. In **Authentication methods**, set **Number of methods required to reset** to **2**.

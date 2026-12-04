@@ -5,7 +5,7 @@
 Work through the full lab like this:
 
 1. Open **Microsoft Entra admin center**.
-2. Go to **Protection** > **Conditional Access** > **Policies**.
+2. Go to **Entra ID** > **Conditional Access** > **Policies**.
 3. Create a policy named `CA - Time Window - Superman`.
 4. Include `superman`.
 5. Under **Target resources**, select **Office 365** as the test app for this lab.

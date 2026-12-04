@@ -4,7 +4,7 @@
 
 Use passkey profiles to separate who can use which passkey type:
 
-1. Go to **Protection** > **Authentication methods** > **Policies** > **Passkey (FIDO2)** > **Configure**.
+1. Go to **Entra ID** > **Authentication methods** > **Policies** > **Passkey (FIDO2)** > **Configure**.
 2. Make sure passkey profiles are enabled in your tenant.
 3. Create two security groups:
    - `Passkey-DeviceBound-Only`

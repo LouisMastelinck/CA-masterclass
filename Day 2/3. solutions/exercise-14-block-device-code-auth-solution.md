@@ -12,7 +12,7 @@ az login --use-device-code
 ```
 
 2. Complete the browser prompt and confirm Azure CLI sign-in succeeds.
-3. Go to **Protection** > **Conditional Access** > **Policies**.
+3. Go to **Entra ID** > **Conditional Access** > **Policies**.
 4. Create a policy named `CA - Block Device Code Flow`.
 5. Under **Users**, include your lab test users and exclude your break-glass account.
 6. Under **Target resources**, select **All resources (formerly All cloud apps)**.

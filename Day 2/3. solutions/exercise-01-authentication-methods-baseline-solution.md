@@ -5,7 +5,7 @@
 Use this baseline configuration path:
 
 1. Open **Microsoft Entra admin center**.
-2. Go to **Protection** > **Authentication methods** > **Policies**.
+2. Go to **Entra ID** > **Authentication methods** > **Policies**.
 3. Open **Passkey (FIDO2)** and set it to **Enable**, scoped to **All users**.
 4. Open **SMS** and set it to **Enable**, scoped to **All users**.
 5. Open **Microsoft Authenticator** and set it to **Enable**, scoped to **All users**.
