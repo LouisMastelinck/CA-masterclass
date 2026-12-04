@@ -13,22 +13,25 @@ Use this path to implement and verify step-up protection for PIM elevation:
 4. Under **Users**, include your eligible test user and exclude your break-glass account.
 5. Under **Target resources**, choose **Authentication context** and select `PIM-StepUp-SecAdmin`.
 6. Under **Grant**, select **Grant access** and require the control your lab uses for step-up (for example **Require multifactor authentication** or a stronger **authentication strength**).
-7. Enable the policy.
+7. Under **Session**, select **Sign-in frequency**, then select **Every time**.
+8. Enable the policy.
 
 Bind the context to PIM role activation:
 
-8. Go to **Identity Governance** > **Privileged Identity Management** > **Microsoft Entra roles**.
-9. Open **Roles**, select **Security Administrator**, then open **Role settings**.
-10. In activation settings, require Conditional Access authentication context and select `PIM-StepUp-SecAdmin`.
-11. Save the role settings.
+9. Go to **Identity Governance** > **Privileged Identity Management** > **Microsoft Entra roles**.
+10. Open **Roles**, select **Security Administrator**, then open **Role settings**.
+11. In activation settings, require Conditional Access authentication context and select `PIM-StepUp-SecAdmin`.
+12. Save the role settings.
 
 Validate behavior:
 
-12. Sign in as the eligible test user.
-13. Start role activation for **Security Administrator** in PIM.
-14. Confirm you are prompted for the configured step-up control during activation.
-15. Complete the challenge and verify activation succeeds.
-16. Review sign-in logs and confirm the Conditional Access policy `CA - PIM Activation - Security Administrator` was applied.
+13. Sign in as the eligible test user.
+14. Start role activation for **Security Administrator** in PIM.
+15. Confirm you are prompted for the configured step-up control during activation.
+16. Complete the challenge and verify activation succeeds.
+17. Review sign-in logs and confirm the Conditional Access policy `CA - PIM Activation - Security Administrator` was applied.
+
+**Note:** A recent authentication can satisfy the policy without another prompt. Microsoft documents a five-minute tolerance for **Every time**, and a ten-minute window after PIM reauthentication for activating another eligible role. Wait before testing if you just authenticated or activated another role. See [session lifetime policies](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime) and [PIM role settings](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings).
 
 Why this matters:
 
