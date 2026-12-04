@@ -2,7 +2,7 @@
 
 ## Solution
 
-Use this path to implement and verify step-up protection for PIM elevation:
+Use your lab admin account to configure step-up protection, then test PIM elevation as `superman`:
 
 1. Go to **Entra ID** > **Conditional Access** > **Authentication context**.
 2. Create a new authentication context:
@@ -10,7 +10,7 @@ Use this path to implement and verify step-up protection for PIM elevation:
 	- Description: `Step-up required for Security Administrator role activation`
 	- Publish the context so it can be selected in Conditional Access.
 3. Go to **Entra ID** > **Conditional Access** > **Policies** and create a policy named `CA - PIM Activation - Security Administrator`.
-4. Under **Users**, include your eligible test user and exclude your break-glass account.
+4. Under **Users**, include `superman` and exclude your break-glass account.
 5. Under **Target resources**, choose **Authentication context** and select `PIM-StepUp-SecAdmin`.
 6. Under **Grant**, select **Grant access** and require the control your lab uses for step-up (for example **Require multifactor authentication** or a stronger **authentication strength**).
 7. Under **Session**, select **Sign-in frequency**, then select **Every time**.
@@ -22,10 +22,12 @@ Bind the context to PIM role activation:
 10. Open **Roles**, select **Security Administrator**, then open **Role settings**.
 11. In activation settings, require Conditional Access authentication context and select `PIM-StepUp-SecAdmin`.
 12. Save the role settings.
+	- If `superman` is not already eligible, return to **Security Administrator**, select **Add assignments**, select `superman`, then choose **Next** > **Eligible** > **Assign**.
+	- Confirm `superman` is not already actively assigned **Security Administrator** before testing activation.
 
 Validate behavior:
 
-13. Sign in as the eligible test user.
+13. Sign in as `superman`.
 14. Start role activation for **Security Administrator** in PIM.
 15. Confirm you are prompted for the configured step-up control during activation.
 16. Complete the challenge and verify activation succeeds.
