@@ -1,48 +1,104 @@
-# Simple instructions:
-# 1. Open Azure portal -> Cloud Shell
-# 2. If asked, choose PowerShell as the shell type
-# 3. If prompted for storage, choose "No storage account required" 
-# 4. Replace your tenant domain in $Domain below
-# 5. Paste this script into Cloud Shell and run it
+# Run with: pwsh '.\1. Lab Creation\create-labusers.ps1'
+# Requires PowerShell 7 and Azure CLI. Sign in first with: az login --allow-no-subscriptions
+# In Azure Cloud Shell, select PowerShell; it is already signed in to Azure.
+# Only run this in the isolated training tenant. Existing users are reused, not duplicated.
 
-# Edit this value before pasting into Cloud Shell
-$Domain = "xxxxxxxx.onmicrosoft.com" #<-- Replace with your domain name!!!!!!
-$Password = "TECtraining!987"
+[CmdletBinding()]
+param(
+    # Verified domain for the user UPNs. Defaults to the tenant's default domain.
+    [string]$Domain,
 
-az account show --output none 2>$null
-if ($LASTEXITCODE -ne 0) {
-    throw "Not signed in to Azure. Open Cloud Shell and sign in first."
-}
-
-$users = @(
-    @{ DisplayName = "Break Glass Account"; UserPrincipalName = "breakglass@$Domain"; MailNickname = "breakglass" },
-    @{ DisplayName = "Superman"; UserPrincipalName = "superman@$Domain"; MailNickname = "superman" },
-    @{ DisplayName = "Batman"; UserPrincipalName = "batman@$Domain"; MailNickname = "batman" },
-    @{ DisplayName = "Wonder Woman"; UserPrincipalName = "wonderwoman@$Domain"; MailNickname = "wonderwoman" },
-    @{ DisplayName = "Spider-Man"; UserPrincipalName = "spiderman@$Domain"; MailNickname = "spiderman" }
+    # Initial password for every lab user. Prompted securely when omitted.
+    [securestring]$InitialPassword
 )
 
-foreach ($user in $users) {
-    $existingUserId = az ad user show --id $user.UserPrincipalName --query id --output tsv 2>$null
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
 
-    if ($LASTEXITCODE -eq 0 -and $existingUserId) {
-        Write-Host "User already exists: $($user.UserPrincipalName)"
+function Invoke-Az {
+    param([Parameter(Mandatory)][string[]]$Arguments)
+    # az writes warnings to stderr; keep those from becoming terminating errors.
+    $previousEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = az @Arguments 2>&1
+    } finally {
+        $ErrorActionPreference = $previousEap
+    }
+    if ($LASTEXITCODE -ne 0) {
+        throw "az $($Arguments -join ' ') failed: $output"
+    }
+    return $output | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] }
+}
+
+# --- Preconditions -----------------------------------------------------------
+
+$account = az account show --only-show-errors 2>$null | ConvertFrom-Json
+if (-not $account) {
+    throw 'Not signed in. Run: az login --allow-no-subscriptions (use the lab admin account).'
+}
+Write-Host "Signed in to tenant $($account.tenantId) as $($account.user.name)"
+
+if (-not $Domain) {
+    $org = Invoke-Az @('rest', '--method', 'GET',
+        '--url', 'https://graph.microsoft.com/v1.0/organization?$select=verifiedDomains') | ConvertFrom-Json
+    $Domain = ($org.value[0].verifiedDomains | Where-Object isDefault).name
+}
+if (-not $Domain) {
+    throw 'Could not determine the tenant default domain. Rerun with -Domain <verified-domain>.'
+}
+Write-Host "Using UPN domain: $Domain"
+
+if (-not $InitialPassword) {
+    $InitialPassword = Read-Host 'Initial password for all lab users' -AsSecureString
+}
+$plainPassword = [pscredential]::new('x', $InitialPassword).GetNetworkCredential().Password
+if ($plainPassword.Length -lt 8) {
+    throw 'Password too short. Use at least 8 characters that meet the tenant password policy.'
+}
+
+# --- Lab users ---------------------------------------------------------------
+
+$users = @(
+    @{ DisplayName = 'Break Glass Account'; Nickname = 'breakglass' }
+    @{ DisplayName = 'Superman';            Nickname = 'superman' }
+    @{ DisplayName = 'Batman';              Nickname = 'batman' }
+    @{ DisplayName = 'Wonder Woman';        Nickname = 'wonderwoman' }
+    @{ DisplayName = 'Spider-Man';          Nickname = 'spiderman' }
+)
+
+Write-Host "`nCreating users..." -ForegroundColor Cyan
+foreach ($user in $users) {
+    $upn = "$($user.Nickname)@$Domain"
+    $existing = Invoke-Az @('ad', 'user', 'list', '--upn', $upn, '--query', '[0].id', '-o', 'tsv')
+    if ($existing) {
+        Write-Host "  exists: $upn"
         continue
     }
 
-    az ad user create `
-        --display-name $user.DisplayName `
-        --password $Password `
-        --user-principal-name $user.UserPrincipalName `
-        --force-change-password-next-sign-in false `
-        --mail-nickname $user.MailNickname `
-        --output none
-
-    if ($LASTEXITCODE -ne 0) {
-        throw "Failed to create user $($user.UserPrincipalName)"
+    $body = @{
+        accountEnabled    = $true
+        displayName       = $user.DisplayName
+        userPrincipalName = $upn
+        mailNickname      = $user.Nickname
+        passwordProfile   = @{
+            password                      = $plainPassword
+            forceChangePasswordNextSignIn = $false
+        }
     }
 
-    Write-Host "Created user: $($user.UserPrincipalName)"
+    $tempFile = New-TemporaryFile
+    try {
+        $body | ConvertTo-Json -Depth 4 | Set-Content -Path $tempFile -Encoding utf8NoBOM
+        Invoke-Az @('rest', '--method', 'POST',
+            '--url', 'https://graph.microsoft.com/v1.0/users',
+            '--headers', 'Content-Type=application/json',
+            '--body', "@$tempFile") | ConvertFrom-Json | Out-Null
+        Write-Host "  created: $upn"
+    } finally {
+        Remove-Item $tempFile -ErrorAction SilentlyContinue
+    }
 }
 
-Write-Host "Done."
+$plainPassword = $null
+Write-Host "`nDone. Created or verified $($users.Count) lab users." -ForegroundColor Green
