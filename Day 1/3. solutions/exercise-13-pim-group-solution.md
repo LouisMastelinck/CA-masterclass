@@ -1,7 +1,7 @@
 # Exercise 13 Join the admin group through PIM
 
 1. As **admin**, open **Entra ID → Groups → All groups → Support Team**. Check **Members** and **Owners**. Ivan should appear in neither. Under **ID Governance → Privileged Identity Management (PIM) → Microsoft Entra roles → Assignments → Active assignments**, confirm **Support Team** still holds **Helpdesk Administrator**.
-2. Open **PIM → Groups → Discover groups**. Select **Support Team → Manage groups → OK**. Return to **Groups** and open **Support Team**.
+2. In **Entra ID → Groups → All groups → Support Team**, select **Privileged Identity Management**, then **Enable PIM for this group**. Confirm if prompted. Once enabled, the group cannot be removed from PIM management.
 3. Select **Settings → Member → Edit**. On **Activation**, choose a **1-hour** maximum and require MFA, justification, and approval. Choose **Hannah Brooks** as the approver, then **Update**.
 4. Open the group's **Assignments → Add assignments**. Select role **Member**, select **Ivan**, then **Next → Eligible**. Set the start to now and the end to tomorrow. Select **Assign**. Check **Eligible assignments** for Ivan.
 5. As **Ivan**, open **Entra ID → Users → All users → Sara → Reset password** and submit if available. The reset should be unavailable or denied. Then open **PIM → My roles → Groups → Eligible assignments**. On **Support Team / Member**, choose **Activate**, complete MFA if prompted, enter a reason, choose one hour, and select **Activate**.
